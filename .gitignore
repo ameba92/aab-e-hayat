@@ -1,0 +1,30 @@
+# Rust build artifacts
+/target/
+/mobile-android/src-tauri/target/
+**/*.rs.bk
+
+# Node / Frontend build
+/frontend/node_modules/
+/frontend/dist/
+/mobile-android/node_modules/
+
+# Android Gradle build & native compiled .so libs
+/mobile-android/src-tauri/gen/android/.gradle/
+/mobile-android/src-tauri/gen/android/build/
+/mobile-android/src-tauri/gen/android/app/build/
+/mobile-android/src-tauri/gen/android/app/src/main/jniLibs/
+/mobile-android/src-tauri/gen/android/local.properties
+*.apk
+*.apk.idsig
+*.aab
+
+# Private signing keystores & local user runtime state (NEVER commit!)
+*.keystore
+*.jks
+/data/user_state.json
+/promo/*.html
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+*.log

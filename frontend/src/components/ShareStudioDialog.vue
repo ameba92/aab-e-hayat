@@ -1,0 +1,403 @@
+<script setup>
+import { computed, nextTick, ref, watch } from 'vue'
+import Dialog from 'primevue/dialog'
+import Button from 'primevue/button'
+import SelectButton from 'primevue/selectbutton'
+import Tag from 'primevue/tag'
+
+const props = defineProps({
+  visible: { type: Boolean, default: false },
+  commandment: { type: Object, default: null },
+  bgUrl: { type: String, required: true },
+  showArabic: { type: Boolean, default: true }
+})
+
+const emit = defineEmits(['update:visible', 'notify'])
+
+const format = ref('story') // 'story' (1080x1920) | 'square' (1080x1080)
+const formatOptions = [
+  { label: 'اسٹوری (9:16)', value: 'story' },
+  { label: 'پوسٹ (1:1)', value: 'square' }
+]
+const previewUrl = ref('')
+const renderedBlob = ref(null)
+const renderedDataUrl = ref('')
+
+// Always includes BOTH Arabic Ayah & Urdu Commandment + Reference + App Watermark
+const shareText = computed(() => {
+  if (!props.commandment) return ''
+  const lines = [
+    `✨ آبِ حیات (Aab-e-Hayat) — احکامِ قرآن 100 • حکم #${props.commandment.id}`
+  ]
+  if (props.commandment.arabic_ayah) {
+    lines.push(`\n﴿ ${props.commandment.arabic_ayah} ﴾`)
+  }
+  lines.push(`\n"${props.commandment.text_ur}"`)
+  lines.push(`\n📖 حوالہ: ${props.commandment.reference_ur}`)
+  lines.push(`\n— Aab-e-Hayat | آبِ حیات (احکامِ قرآن 100)`)
+  return lines.join('')
+})
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.crossOrigin = 'anonymous'
+    img.onload = () => resolve(img)
+    img.onerror = reject
+    img.src = src
+  })
+}
+
+function wrapText(ctx, text, maxWidth) {
+  const words = text.split(/\s+/)
+  const lines = []
+  let current = ''
+  for (const w of words) {
+    const test = current ? `${current} ${w}` : w
+    if (ctx.measureText(test).width > maxWidth && current) {
+      lines.push(current)
+      current = w
+    } else {
+      current = test
+    }
+  }
+  if (current) lines.push(current)
+  return lines
+}
+
+async function renderPoster() {
+  if (!props.commandment || !props.visible) return
+  try {
+    await document.fonts?.ready
+    const isStory = format.value === 'story'
+    const W = 1080
+    const H = isStory ? 1920 : 1080
+    const canvas = document.createElement('canvas')
+    canvas.width = W
+    canvas.height = H
+    const ctx = canvas.getContext('2d')
+
+    // 1. Unique Commandment Background Artwork
+    ctx.fillStyle = '#04120f'
+    ctx.fillRect(0, 0, W, H)
+    try {
+      const bg = await loadImage(props.bgUrl)
+      const scale = Math.max(W / bg.width, H / bg.height)
+      const dw = bg.width * scale
+      const dh = bg.height * scale
+      ctx.drawImage(bg, (W - dw) / 2, (H - dh) / 2, dw, dh)
+    } catch {
+      // solid deep emerald fallback
+    }
+
+    // 2. Luxury radial vignette for ultra-crisp calligraphy contrast
+    const grad = ctx.createRadialGradient(W / 2, H / 2, W * 0.08, W / 2, H / 2, H * 0.72)
+    grad.addColorStop(0, 'rgba(5, 22, 18, 0.56)')
+    grad.addColorStop(1, 'rgba(3, 12, 10, 0.86)')
+    ctx.fillStyle = grad
+    ctx.fillRect(0, 0, W, H)
+
+    // 3. Double antique gold frame
+    const pad = 52
+    ctx.strokeStyle = 'rgba(243, 215, 125, 0.68)'
+    ctx.lineWidth = 3
+    ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2)
+    ctx.strokeStyle = 'rgba(243, 215, 125, 0.26)'
+    ctx.lineWidth = 1.5
+    ctx.strokeRect(pad + 18, pad + 18, W - (pad + 18) * 2, H - (pad + 18) * 2)
+
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.direction = 'rtl'
+
+    // 4. Header Number + Bismillah
+    const topY = isStory ? 195 : 138
+    ctx.fillStyle = '#f3d77d'
+    ctx.font = '700 34px "Noto Naskh Arabic", serif'
+    ctx.fillText(`حکم نمبر ${props.commandment.id}  •  ${props.commandment.category_ur}`, W / 2, topY)
+
+    ctx.fillStyle = 'rgba(243, 215, 125, 0.86)'
+    ctx.font = '400 42px "Amiri", serif'
+    ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', W / 2, topY + (isStory ? 115 : 78))
+
+    // 5. Arabic Quranic Ayah (always rendered on shared poster)
+    let cursorY = isStory ? 620 : 370
+    if (props.commandment.arabic_ayah) {
+      ctx.fillStyle = '#f3d77d'
+      ctx.font = `700 ${isStory ? 50 : 40}px "Amiri", serif`
+      const arLines = wrapText(ctx, `﴿ ${props.commandment.arabic_ayah} ﴾`, W - 200)
+      for (const line of arLines) {
+        ctx.fillText(line, W / 2, cursorY)
+        cursorY += isStory ? 82 : 62
+      }
+      cursorY += isStory ? 56 : 36
+    }
+
+    // 6. Main Urdu Commandment
+    ctx.fillStyle = '#fcfaf2'
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.6)'
+    ctx.shadowBlur = 18
+    ctx.font = `600 ${isStory ? 60 : 48}px "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif`
+    const urLines = wrapText(ctx, props.commandment.text_ur, W - 210)
+    const lineStep = isStory ? 128 : 98
+    for (const line of urLines) {
+      ctx.fillText(line, W / 2, cursorY)
+      cursorY += lineStep
+    }
+    ctx.shadowBlur = 0
+
+    // 7. Golden Reference Pill
+    const refY = Math.min(H - (isStory ? 340 : 210), cursorY + (isStory ? 64 : 38))
+    ctx.font = `600 ${isStory ? 36 : 30}px "Noto Naskh Arabic", serif`
+    const refW = Math.min(W - 180, ctx.measureText(props.commandment.reference_ur).width + 96)
+    const refH = isStory ? 76 : 64
+    ctx.fillStyle = 'rgba(217, 180, 74, 0.22)'
+    ctx.strokeStyle = 'rgba(243, 215, 125, 0.68)'
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.roundRect((W - refW) / 2, refY - refH / 2, refW, refH, 38)
+    ctx.fill()
+    ctx.stroke()
+
+    ctx.fillStyle = '#f3d77d'
+    ctx.fillText(props.commandment.reference_ur, W / 2, refY + 2)
+
+    // 8. BOTTOM-LEFT App Watermark (Explicit user requirement)
+    const wmX = pad + 42
+    const wmY = H - pad - 54
+    ctx.save()
+    ctx.direction = 'ltr'
+    ctx.textAlign = 'left'
+    ctx.textBaseline = 'middle'
+
+    // Subtle frosted badge behind bottom-left watermark
+    ctx.fillStyle = 'rgba(5, 22, 18, 0.72)'
+    ctx.strokeStyle = 'rgba(243, 215, 125, 0.48)'
+    ctx.lineWidth = 1.5
+    ctx.beginPath()
+    ctx.roundRect(wmX - 16, wmY - 34, 440, 68, 16)
+    ctx.fill()
+    ctx.stroke()
+
+    // Draw app icon thumbnail on left of watermark if available
+    let textStartX = wmX
+    try {
+      const iconImg = await loadImage('/app-icon.png')
+      ctx.drawImage(iconImg, wmX - 4, wmY - 22, 44, 44)
+      textStartX = wmX + 54
+    } catch {
+      // skip icon if unavailable
+    }
+
+    ctx.fillStyle = '#f3d77d'
+    ctx.font = '700 26px "Plus Jakarta Sans", sans-serif'
+    ctx.fillText('Aab-e-Hayat', textStartX, wmY - 10)
+
+    ctx.fillStyle = 'rgba(247, 244, 235, 0.88)'
+    ctx.font = '600 20px "Noto Naskh Arabic", sans-serif'
+    ctx.fillText('آبِ حیات • احکامِ قرآن 100', textStartX, wmY + 15)
+    ctx.restore()
+
+    renderedDataUrl.value = canvas.toDataURL('image/png', 0.95)
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 0.95))
+    renderedBlob.value = blob
+    if (previewUrl.value) URL.revokeObjectURL(previewUrl.value)
+    previewUrl.value = URL.createObjectURL(blob)
+  } catch (err) {
+    emit('notify', { severity: 'error', summary: 'پوسٹر تیار کرنے میں خرابی', detail: String(err) })
+  }
+}
+
+watch(
+  () => [props.visible, props.commandment?.id, format.value, props.bgUrl],
+  () => {
+    if (props.visible) nextTick(() => renderPoster())
+  }
+)
+
+function downloadPoster() {
+  if (!previewUrl.value || !props.commandment) return
+  const a = document.createElement('a')
+  a.href = previewUrl.value
+  a.download = `Aab-e-Hayat-Hukm-${props.commandment.id}-${format.value}.png`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  emit('notify', { severity: 'success', summary: 'پوسٹر محفوظ ہو گیا', detail: 'گیلری / ڈاؤن لوڈز میں محفوظ کر دیا گیا' })
+}
+
+// Primary unified share: shares BOTH Poster Image + Urdu & Arabic text!
+async function sharePosterWithPlatform(targetPackage = '', fallbackWebUrl = '') {
+  if (!props.commandment) return
+  const base64 = renderedDataUrl.value.split(',')[1] || ''
+
+  // 1. Android Native Bridge (Shares PNG Poster + Urdu & Arabic caption natively to WhatsApp/IG/FB/Telegram/X!)
+  if (typeof window !== 'undefined' && typeof window.AabEHayatNative?.sharePoster === 'function' && base64) {
+    try {
+      window.AabEHayatNative.sharePoster(
+        base64,
+        shareText.value,
+        targetPackage,
+        `Aab-e-Hayat-Hukm-${props.commandment.id}.png`
+      )
+      return
+    } catch {
+      // fall through
+    }
+  }
+
+  // 2. Web Share API Level 2 (supports files + text on mobile Chrome/Edge/Safari)
+  if (renderedBlob.value) {
+    const file = new File(
+      [renderedBlob.value],
+      `Aab-e-Hayat-Hukm-${props.commandment.id}.png`,
+      { type: 'image/png' }
+    )
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          title: `Aab-e-Hayat — حکم نمبر ${props.commandment.id}`,
+          text: shareText.value,
+          files: [file]
+        })
+        return
+      } catch (e) {
+        if (e?.name === 'AbortError') return
+      }
+    }
+  }
+
+  // 3. Desktop Web fallback: download poster + open platform share / copy Urdu+Arabic text
+  downloadPoster()
+  try {
+    await navigator.clipboard.writeText(shareText.value)
+  } catch {
+    // ignore
+  }
+  if (fallbackWebUrl) {
+    window.open(fallbackWebUrl, '_blank', 'noopener')
+  }
+  emit('notify', {
+    severity: 'info',
+    summary: 'پوسٹر محفوظ اور اردو/عربی متن کاپی ہو گیا',
+    detail: 'تصویر اٹیچ کریں اور اردو/عربی پیغام پیسٹ کریں۔'
+  })
+}
+
+function shareNativeChooser() {
+  sharePosterWithPlatform('')
+}
+function shareWhatsApp() {
+  sharePosterWithPlatform('com.whatsapp', `https://wa.me/?text=${encodeURIComponent(shareText.value)}`)
+}
+function shareInstagram() {
+  sharePosterWithPlatform('com.instagram.android')
+}
+function shareFacebook() {
+  sharePosterWithPlatform(
+    'com.facebook.katana',
+    `https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(shareText.value)}&u=${encodeURIComponent('https://quran.com')}`
+  )
+}
+function shareTelegram() {
+  sharePosterWithPlatform(
+    'org.telegram.messenger',
+    `https://t.me/share/url?url=${encodeURIComponent('https://quran.com')}&text=${encodeURIComponent(shareText.value)}`
+  )
+}
+function shareX() {
+  sharePosterWithPlatform(
+    'com.twitter.android',
+    `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText.value)}`
+  )
+}
+
+async function copyFormatted() {
+  try {
+    await navigator.clipboard.writeText(shareText.value)
+    emit('notify', { severity: 'success', summary: 'اردو اور عربی متن کاپی ہو گیا', detail: props.commandment?.reference_ur })
+  } catch {
+    emit('notify', { severity: 'warn', summary: 'کاپی دستیاب نہیں', detail: props.commandment?.reference_ur })
+  }
+}
+</script>
+
+<template>
+  <Dialog
+    :visible="visible"
+    modal
+    :style="{ width: 'min(94vw, 540px)' }"
+    header="شیئر اسٹوڈیو — Aab-e-Hayat"
+    @update:visible="(v) => emit('update:visible', v)"
+  >
+    <div v-if="commandment" class="share-studio-body">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+        <Tag :value="`حکم #${commandment.id} • اردو + عربی پوسٹر`" severity="warn" rounded />
+        <SelectButton
+          v-model="format"
+          :options="formatOptions"
+          optionLabel="label"
+          optionValue="value"
+          size="small"
+          :allowEmpty="false"
+        />
+      </div>
+
+      <!-- Live Poster Preview (with bottom-left Aab-e-Hayat watermark) -->
+      <div class="poster-preview-frame">
+        <img
+          v-if="previewUrl"
+          :src="previewUrl"
+          :alt="commandment.text_ur"
+          class="poster-preview-img"
+          :class="{ square: format === 'square' }"
+        />
+        <div v-else style="padding: 40px; color: var(--text-muted)">پوسٹر تیار ہو رہا ہے...</div>
+      </div>
+
+      <!-- Primary Native Share (Poster Image + Urdu & Arabic Text together!) -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+        <Button
+          label="پوسٹر + متن شیئر کریں"
+          icon="pi pi-share-alt"
+          @click="shareNativeChooser"
+        />
+        <Button
+          label="پوسٹر محفوظ کریں"
+          icon="pi pi-download"
+          severity="secondary"
+          outlined
+          @click="downloadPoster"
+        />
+      </div>
+
+      <!-- Social Platforms Grid (Each shares Poster + Urdu & Arabic Text!) -->
+      <div class="social-grid">
+        <button type="button" class="social-btn wa" @click="shareWhatsApp">
+          <i class="pi pi-whatsapp"></i>
+          <span>WhatsApp</span>
+        </button>
+        <button type="button" class="social-btn ig" @click="shareInstagram">
+          <i class="pi pi-instagram"></i>
+          <span>Instagram</span>
+        </button>
+        <button type="button" class="social-btn fb" @click="shareFacebook">
+          <i class="pi pi-facebook"></i>
+          <span>Facebook</span>
+        </button>
+        <button type="button" class="social-btn tg" @click="shareTelegram">
+          <i class="pi pi-send"></i>
+          <span>Telegram</span>
+        </button>
+        <button type="button" class="social-btn tw" @click="shareX">
+          <i class="pi pi-twitter"></i>
+          <span>X / Twitter</span>
+        </button>
+        <button type="button" class="social-btn cp" @click="copyFormatted">
+          <i class="pi pi-copy"></i>
+          <span>متن کاپی</span>
+        </button>
+      </div>
+    </div>
+  </Dialog>
+</template>
