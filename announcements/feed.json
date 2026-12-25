@@ -1,7 +1,15 @@
 {
   "schema_version": 1,
-  "latest_version": "2.2.0",
+  "latest_version": "2.3.0",
   "announcements": [
+    {
+      "id": "welcome-v2-3-beta",
+      "title_ur": "آبِ حیات v2.3 بیٹا — لائیو مواد اپڈیٹ (OTA)!",
+      "body_ur": "اب احکامِ قرآن میں کوئی بھی نئی اصلاح یا بہتری بغیر نئی ایپ ڈاؤن لوڈ کیے خودکار طور پر آپ کے موبائل میں اپڈیٹ ہو جایا کرے گی۔",
+      "url": "https://github.com/ameba92/aab-e-hayat/releases/latest",
+      "date": "2026-12-26",
+      "silent_on_first_install": false
+    },
     {
       "id": "welcome-v2-2-beta",
       "title_ur": "آبِ حیات v2.2 بیٹا میں خوش آمدید!",

@@ -6,6 +6,12 @@ import ProgressSpinner from 'primevue/progressspinner'
 import { api } from './api'
 import { CITIES, calculatePrayerTimes } from './utils/prayerTimes'
 import { APP_VERSION, checkUpdatesAndFeed, recordAnonymousTelemetry } from './utils/telemetry'
+import {
+  getOtaMeta,
+  loadCachedOtaCommandments,
+  mergeOtaIntoCommandments,
+  syncCommandmentsOta
+} from './utils/otaSync'
 import SwipeReader from './components/SwipeReader.vue'
 import DashboardView from './components/DashboardView.vue'
 import FavoritesView from './components/FavoritesView.vue'
@@ -46,6 +52,8 @@ const shareTarget = ref(null)
 const updateInfo = ref(null)
 const updateBannerDismissed = ref(false)
 const remoteAnnouncements = ref([])
+const otaMeta = ref(getOtaMeta())
+const otaSyncing = ref(false)
 
 // Shared persistent location for Qibla & Namaz Timings
 const LOC_STORAGE_KEY = 'aab_e_hayat_location_v1'
@@ -247,7 +255,9 @@ function syncHomeWidget(customNextPrayer = null) {
 async function refreshAll(initial = false) {
   try {
     const [items, st] = await Promise.all([api.getCommandments(), api.getStats()])
-    commandments.value = items
+    const cachedOta = loadCachedOtaCommandments()
+    const { merged } = cachedOta ? mergeOtaIntoCommandments(items, cachedOta) : { merged: items }
+    commandments.value = merged
     stats.value = st
     if (initial) {
       currentId.value = st.last_viewed_id || 1
@@ -260,6 +270,43 @@ async function refreshAll(initial = false) {
     toast.add({ severity: 'error', summary: 'رابطہ ناکام', detail: err.message, life: 4000 })
   } finally {
     loading.value = false
+  }
+}
+
+async function runOtaSync(manual = false) {
+  if (otaSyncing.value || commandments.value.length === 0) return
+  otaSyncing.value = true
+  try {
+    const res = await syncCommandmentsOta(commandments.value)
+    if (res.ok) {
+      otaMeta.value = res.meta
+      if (res.changedCount > 0) {
+        commandments.value = res.merged
+        syncHomeWidget()
+        toast.add({
+          severity: 'success',
+          summary: 'احکامِ قرآن کا مواد اپ ڈیٹ ہو گیا',
+          detail: `${res.changedCount} احکام میں تازہ اصلاحات شامل ہو گئیں۔`,
+          life: 3200
+        })
+      } else if (manual) {
+        toast.add({
+          severity: 'info',
+          summary: 'تمام احکام تازہ ترین ہیں ✓',
+          detail: 'تازہ ترین مواد پہلے سے محفوظ ہے۔',
+          life: 2400
+        })
+      }
+    } else if (manual) {
+      toast.add({
+        severity: 'warn',
+        summary: 'انٹرنیٹ دستیاب نہیں',
+        detail: 'آن لائن ہونے پر احکام خودکار طور پر اپ ڈیٹ ہو جائیں گے۔',
+        life: 2800
+      })
+    }
+  } finally {
+    otaSyncing.value = false
   }
 }
 
@@ -436,9 +483,10 @@ function registerBackHandler() {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   registerBackHandler()
-  refreshAll(true)
+  await refreshAll(true)
+  runOtaSync(false)
   recordAnonymousTelemetry()
   checkUpdatesAndFeed().then((info) => {
     if (!info) return
@@ -606,6 +654,9 @@ onUnmounted(() => {
         :bgMode="bgMode"
         :moods="moods"
         :announcements="remoteAnnouncements"
+        :otaMeta="otaMeta"
+        :otaSyncing="otaSyncing"
+        @sync-ota="runOtaSync(true)"
         @open-in-swipe="openInSwipe"
         @start-category-swipe="startCategorySwipe"
         @start-mood-swipe="startMoodSwipe"

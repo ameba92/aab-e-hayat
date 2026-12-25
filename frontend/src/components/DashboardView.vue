@@ -18,7 +18,9 @@ const props = defineProps({
   activeBackground: { type: String, required: true },
   bgMode: { type: String, default: 'per_commandment' },
   moods: { type: Array, required: true },
-  announcements: { type: Array, default: () => [] }
+  announcements: { type: Array, default: () => [] },
+  otaMeta: { type: Object, default: null },
+  otaSyncing: { type: Boolean, default: false }
 })
 
 const emit = defineEmits([
@@ -32,6 +34,7 @@ const emit = defineEmits([
   'open-share',
   'select-background',
   'set-bg-mode',
+  'sync-ota',
   'notify'
 ])
 
@@ -500,8 +503,20 @@ function onRowClick(event) {
             </div>
           </div>
 
-          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
             <Button label="ٹیسٹ پش نوٹیفکیشن" icon="pi pi-send" size="small" severity="warn" outlined @click="sendTestPush" />
+            <Button
+              :label="otaSyncing ? 'مواد چیک ہو رہا ہے...' : 'احکام اپ ڈیٹ چیک کریں (OTA)'"
+              icon="pi pi-refresh"
+              size="small"
+              severity="success"
+              outlined
+              :loading="otaSyncing"
+              @click="emit('sync-ota')"
+            />
+          </div>
+          <div v-if="otaMeta?.syncedAt" style="font-size: 0.74rem; color: var(--text-muted)">
+            آخری لائیو مواد سنک: {{ new Date(otaMeta.syncedAt).toLocaleString() }}
           </div>
         </div>
       </div>
