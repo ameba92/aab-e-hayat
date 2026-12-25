@@ -1,9 +1,9 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
 import Select from 'primevue/select'
 import Tag from 'primevue/tag'
-import { CITIES, calculateQibla } from '../utils/prayerTimes'
+import { CITIES, calculateQibla, calculateSunPosition } from '../utils/prayerTimes'
 
 const props = defineProps({
   location: { type: Object, required: true }
@@ -12,88 +12,152 @@ const props = defineProps({
 const emit = defineEmits(['update-location', 'detect-gps', 'notify'])
 
 const deviceHeading = ref(null)
+const smoothRingAngle = ref(0)
+const smoothKaabaAngle = ref(0)
 const sensorActive = ref(false)
+const sensorSource = ref('none') // 'native' | 'webkit' | 'absolute_web' | 'none'
+const calibrationAccuracy = ref(3) // 0=unreliable, 1=low, 2=medium, 3=high
+const declinationDeg = ref(0)
 const sensorError = ref('')
-const manualDialAngle = ref(0)
+const now = ref(new Date())
+let clockTimer = null
 let lastAlignedState = false
 
 const qibla = computed(() => calculateQibla(props.location.lat, props.location.lng))
+const sunPos = computed(() => calculateSunPosition(now.value, props.location.lat, props.location.lng))
 
 const effectiveHeading = computed(() =>
-  sensorActive.value && deviceHeading.value !== null ? deviceHeading.value : manualDialAngle.value
+  sensorActive.value && deviceHeading.value !== null ? deviceHeading.value : 0
 )
 
-// Angle the Kaaba pointer should point relative to the top of the phone
-const kaabaPointerAngle = computed(() => {
-  return (qibla.value.bearing - effectiveHeading.value + 360) % 360
-})
+// Shortest-path angular interpolation so dial never whips 360° across 0°/359°
+function shortestStep(current, target) {
+  const curNorm = ((current % 360) + 360) % 360
+  let delta = ((target - curNorm + 540) % 360) - 180
+  return current + delta
+}
 
-const alignmentDiff = computed(() => {
-  const diff = Math.abs(kaabaPointerAngle.value)
-  return Math.min(diff, 360 - diff)
-})
+function applyHeading(trueNorthHeading, accuracy = 3, decl = 0, src = 'native') {
+  sensorActive.value = true
+  sensorSource.value = src
+  calibrationAccuracy.value = accuracy
+  declinationDeg.value = Math.round(decl * 10) / 10
+  deviceHeading.value = Math.round(trueNorthHeading * 10) / 10
 
-const isAligned = computed(() => sensorActive.value && alignmentDiff.value <= 6)
+  const targetRing = -trueNorthHeading
+  const targetKaaba = (qibla.value.bearing - trueNorthHeading + 360) % 360
+  smoothRingAngle.value = shortestStep(smoothRingAngle.value, targetRing)
+  smoothKaabaAngle.value = shortestStep(smoothKaabaAngle.value, targetKaaba)
 
-const directionLabelUr = computed(() => {
-  const b = qibla.value.bearing
-  if (b >= 337.5 || b < 22.5) return 'شمال (North)'
-  if (b < 67.5) return 'شمال مشرق (NE)'
-  if (b < 112.5) return 'مشرق (East)'
-  if (b < 157.5) return 'جنوب مشرق (SE)'
-  if (b < 202.5) return 'جنوب (South)'
-  if (b < 247.5) return 'جنوب مغرب (SW)'
-  if (b < 292.5) return 'مغرب (West)'
-  return 'شمال مغرب (NW)'
-})
-
-function handleOrientation(e) {
-  let heading = null
-  if (typeof e.webkitCompassHeading === 'number' && !Number.isNaN(e.webkitCompassHeading)) {
-    heading = e.webkitCompassHeading
-  } else if (typeof e.alpha === 'number' && !Number.isNaN(e.alpha)) {
-    heading = (360 - e.alpha) % 360
-  }
-  if (heading !== null) {
-    sensorActive.value = true
-    deviceHeading.value = Math.round(heading * 10) / 10
-    const diff = Math.min(
-      Math.abs((qibla.value.bearing - heading + 360) % 360),
-      360 - Math.abs((qibla.value.bearing - heading + 360) % 360)
-    )
-    if (diff <= 6 && !lastAlignedState) {
-      lastAlignedState = true
-      try {
-        navigator.vibrate?.([25, 40, 25])
-      } catch {
-        // ignore
-      }
-    } else if (diff > 10) {
-      lastAlignedState = false
+  const diff = Math.min(targetKaaba, 360 - targetKaaba)
+  if (diff <= 5 && !lastAlignedState) {
+    lastAlignedState = true
+    try {
+      navigator.vibrate?.([30, 45, 30])
+    } catch {
+      // ignore
     }
+  } else if (diff > 9) {
+    lastAlignedState = false
   }
 }
 
-async function enableCompassSensor() {
-  sensorError.value = ''
-  try {
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      const res = await DeviceOrientationEvent.requestPermission()
-      if (res !== 'granted') {
-        sensorError.value = 'کمپاس سینسر کی اجازت نہیں ملی۔'
-        return
-      }
-    }
-    window.addEventListener('deviceorientationabsolute', handleOrientation, true)
-    window.addEventListener('deviceorientation', handleOrientation, true)
-    emit('notify', {
-      severity: 'info',
-      summary: 'کمپاس فعال ہو گیا',
-      detail: 'فون کو ہموار رکھیں اور ہلکا سا 8 کی شکل میں گھما کر کیلیبریٹ کریں۔'
-    })
-  } catch {
-    sensorError.value = 'اس ڈیوائس پر لائیو کمپاس دستیاب نہیں، نیچے دیا گیا زاویہ استعمال کریں۔'
+const alignmentDiff = computed(() => {
+  const rel = (qibla.value.bearing - effectiveHeading.value + 360) % 360
+  return Math.round(Math.min(rel, 360 - rel))
+})
+
+const isAligned = computed(() => sensorActive.value && alignmentDiff.value <= 5)
+
+const turnGuidanceUr = computed(() => {
+  if (!sensorActive.value) return 'کمپاس سینسر شروع ہو رہا ہے...'
+  if (isAligned.value) return 'قبلہ رخ بالکل درست ہے ✓'
+  const rel = (qibla.value.bearing - effectiveHeading.value + 360) % 360
+  if (rel <= 180) {
+    return `دائیں جانب ${Math.round(rel)}° گھمائیں →`
   }
+  return `← بائیں جانب ${Math.round(360 - rel)}° گھمائیں`
+})
+
+const accuracyLabelUr = computed(() => {
+  if (!sensorActive.value) return 'غیر فعال'
+  if (calibrationAccuracy.value >= 3) return 'بہترین (True North) ✓'
+  if (calibrationAccuracy.value === 2) return 'درمیانی'
+  return 'کمزور — 8 کی شکل میں گھمائیں'
+})
+
+const directionLabelUr = computed(() => {
+  const b = qibla.value.bearing
+  if (b >= 337.5 || b < 22.5) return 'شمال (N)'
+  if (b < 67.5) return 'شمال مشرق (NE)'
+  if (b < 112.5) return 'مشرق (E)'
+  if (b < 157.5) return 'جنوب مشرق (SE)'
+  if (b < 202.5) return 'جنوب (S)'
+  if (b < 247.5) return 'جنوب مغرب (SW)'
+  if (b < 292.5) return 'مغرب (W)'
+  return 'شمال مغرب (NW)'
+})
+
+// Sun marker angle relative to phone top (for visual sky cross-check!)
+const sunMarkerAngle = computed(() => {
+  return (sunPos.value.azimuth - effectiveHeading.value + 360) % 360
+})
+
+// ONLY accept genuine True/Magnetic North web events — NEVER relative `deviceorientation`!
+function handleWebAbsoluteOrientation(e) {
+  if (sensorSource.value === 'native') return
+  if (typeof e.webkitCompassHeading === 'number' && !Number.isNaN(e.webkitCompassHeading)) {
+    applyHeading(e.webkitCompassHeading, 3, 0, 'webkit')
+    return
+  }
+  if (e.absolute === true && typeof e.alpha === 'number' && !Number.isNaN(e.alpha)) {
+    const heading = (360 - e.alpha) % 360
+    applyHeading(heading, 2, 0, 'absolute_web')
+  }
+}
+
+function startCompassSensors() {
+  sensorError.value = ''
+  // 1. Prefer Native Android SensorManager (TYPE_ROTATION_VECTOR + GeomagneticField True North!)
+  if (typeof window.AabEHayatNative?.startCompass === 'function') {
+    window.__onNativeCompass = (heading, accuracy, decl) => {
+      applyHeading(heading, accuracy, decl, 'native')
+    }
+    window.AabEHayatNative.startCompass(props.location.lat, props.location.lng)
+    return
+  }
+
+  // 2. Fallback for iOS Safari / Desktop Mobile Web (strictly absolute-only)
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    DeviceOrientationEvent.requestPermission()
+      .then((res) => {
+        if (res === 'granted') {
+          window.addEventListener('deviceorientation', handleWebAbsoluteOrientation, true)
+        } else {
+          sensorError.value = 'کمپاس سینسر کی اجازت نہیں ملی۔'
+        }
+      })
+      .catch(() => {
+        sensorError.value = 'کمپاس سینسر شروع نہیں ہو سکا۔'
+      })
+  } else {
+    window.addEventListener('deviceorientationabsolute', handleWebAbsoluteOrientation, true)
+  }
+}
+
+function stopCompassSensors() {
+  if (typeof window.AabEHayatNative?.stopCompass === 'function') {
+    window.AabEHayatNative.stopCompass()
+  }
+  delete window.__onNativeCompass
+  window.removeEventListener('deviceorientationabsolute', handleWebAbsoluteOrientation, true)
+  window.removeEventListener('deviceorientation', handleWebAbsoluteOrientation, true)
+}
+
+function openQiblaMapVerify() {
+  // Opens Google Maps pointing from current location toward Kaaba coordinates for landmark verification
+  const url = `https://qiblafinder.withgoogle.com/`
+  window.open(url, '_blank', 'noopener')
 }
 
 const cityOptions = computed(() =>
@@ -114,28 +178,41 @@ function onSelectCity(cityName) {
   }
 }
 
+watch(
+  () => [props.location.lat, props.location.lng],
+  () => {
+    smoothKaabaAngle.value = qibla.value.bearing
+    if (typeof window.AabEHayatNative?.startCompass === 'function') {
+      window.AabEHayatNative.startCompass(props.location.lat, props.location.lng)
+    }
+  }
+)
+
 onMounted(() => {
-  window.addEventListener('deviceorientationabsolute', handleOrientation, true)
-  window.addEventListener('deviceorientation', handleOrientation, true)
+  smoothKaabaAngle.value = qibla.value.bearing
+  startCompassSensors()
+  clockTimer = setInterval(() => {
+    now.value = new Date()
+  }, 30000)
 })
 
 onUnmounted(() => {
-  window.removeEventListener('deviceorientationabsolute', handleOrientation, true)
-  window.removeEventListener('deviceorientation', handleOrientation, true)
+  stopCompassSensors()
+  if (clockTimer) clearInterval(clockTimer)
 })
 </script>
 
 <template>
   <section class="dashboard-grid" aria-label="قبلہ نما">
     <!-- Location Header -->
-    <div class="sanctuary-panel panel-section" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px">
+    <div class="sanctuary-panel panel-section" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px">
       <div>
-        <h2 class="section-title" style="font-size: 1.25rem">
+        <h2 class="section-title" style="font-size: 1.18rem">
           <i class="pi pi-compass"></i>
-          قبلہ نما — Qibla Direction Finder
+          قبلہ نما — True North Compass
         </h2>
-        <p style="margin: 4px 0 0; color: var(--text-muted); font-size: 0.88rem">
-          موجودہ مقام: <strong style="color: var(--gold-soft)">{{ location.label_ur }}</strong>
+        <p style="margin: 4px 0 0; color: var(--text-secondary); font-size: 0.84rem">
+          مقام: <strong style="color: var(--gold-soft)">{{ location.label_ur }}</strong>
           ({{ location.lat.toFixed(2) }}°, {{ location.lng.toFixed(2) }}°)
         </p>
       </div>
@@ -149,62 +226,62 @@ onUnmounted(() => {
           filter
           placeholder="شہر منتخب کریں"
           size="small"
-          style="min-width: 210px"
+          style="min-width: 195px"
           @update:modelValue="onSelectCity"
         />
-        <Button
-          label="آٹو GPS"
-          icon="pi pi-map-marker"
-          size="small"
-          severity="warn"
-          outlined
-          @click="emit('detect-gps')"
-        />
+        <Button label="آٹو GPS" icon="pi pi-map-marker" size="small" severity="warn" outlined @click="emit('detect-gps')" />
       </div>
+    </div>
+
+    <!-- Calibration Warning Banner when Magnetic Interference is Detected -->
+    <div
+      v-if="sensorActive && calibrationAccuracy <= 1"
+      class="sanctuary-panel"
+      style="padding: 12px 16px; border-color: rgba(251, 113, 133, 0.7); background: rgba(127, 29, 29, 0.45); display: flex; align-items: center; gap: 10px"
+    >
+      <i class="pi pi-exclamation-triangle" style="color: #fda4af; font-size: 1.2rem"></i>
+      <span style="font-size: 0.84rem; color: #ffe4e6">
+        مقناطیسی خلل کی وجہ سے کمپاس کی دقت کم ہے۔ فون کو دھاتی کور/مقناطیس سے دور کر کے ہوا میں <strong>8</strong> کی شکل میں گھمائیں۔
+      </span>
     </div>
 
     <!-- Main Illuminated Qibla Compass Card -->
     <div class="sanctuary-panel qibla-stage" :class="{ aligned: isAligned }">
       <div class="qibla-status-row">
         <Tag
-          :value="isAligned ? 'قبلہ رخ بالکل درست ہے ✓' : sensorActive ? 'فون کو گھما کر کعبہ کا نشان اوپر لائیں' : 'مقناطیسی کمپاس یا زاویہ دیکھیں'"
+          :value="turnGuidanceUr"
           :severity="isAligned ? 'success' : 'warn'"
           rounded
-        />
-        <Button
-          v-if="!sensorActive"
-          label="لائیو کمپاس آن کریں"
-          icon="pi pi-sync"
-          size="small"
-          outlined
-          @click="enableCompassSensor"
+          style="font-size: 0.92rem; padding: 6px 14px"
         />
       </div>
 
-      <!-- Compass Dial -->
-      <div class="compass-outer">
-        <!-- Fixed Top Alignment Marker -->
+      <!-- True-North Compass Dial -->
+      <div class="compass-outer" dir="ltr">
         <div class="compass-top-notch" :class="{ aligned: isAligned }"></div>
 
-        <!-- Rotating Cardinal Ring -->
-        <div
-          class="compass-ring"
-          :style="{ transform: `rotate(${-effectiveHeading}deg)` }"
-        >
+        <!-- Rotating Cardinal Ring (True North) -->
+        <div class="compass-ring" :style="{ transform: `rotate(${smoothRingAngle}deg)` }">
           <span class="cardinal n">N</span>
           <span class="cardinal e">E</span>
           <span class="cardinal s">S</span>
           <span class="cardinal w">W</span>
-          <div class="compass-ticks"></div>
+        </div>
+
+        <!-- Live Daytime Sun Marker (for instant real-sky cross-check!) -->
+        <div
+          v-if="sunPos.isDaylight"
+          class="sun-marker-wrap"
+          :style="{ transform: `rotate(${sunMarkerAngle}deg)` }"
+          title="موجودہ سورج کی سمت"
+        >
+          <span class="sun-dot" aria-label="سورج کی سمت">☀</span>
         </div>
 
         <!-- Kaaba Pointer Needle -->
-        <div
-          class="qibla-needle-wrap"
-          :style="{ transform: `rotate(${kaabaPointerAngle}deg)` }"
-        >
+        <div class="qibla-needle-wrap" :style="{ transform: `rotate(${smoothKaabaAngle}deg)` }">
           <div class="qibla-kaaba-badge">
-            <svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="24" height="24" aria-hidden="true">
               <rect x="6" y="7" width="24" height="22" rx="3" fill="#111827" stroke="#f3d77d" stroke-width="2" />
               <rect x="6" y="12" width="24" height="3.5" fill="#e5c158" />
               <rect x="19" y="18" width="5" height="9" rx="1" fill="#d9b44a" />
@@ -215,17 +292,19 @@ onUnmounted(() => {
 
         <!-- Center Readout -->
         <div class="compass-center-hub">
-          <div style="font-size: 1.55rem; font-weight: 700; color: var(--gold-soft)">
+          <div style="font-size: 1.48rem; font-weight: 700; color: var(--gold-soft)">
             {{ qibla.bearing }}°
           </div>
-          <div style="font-size: 0.74rem; color: var(--text-secondary)">قبلہ کا زاویہ</div>
+          <div style="font-size: 0.72rem; color: var(--text-secondary)">
+            {{ sensorActive ? `آپ کا رخ: ${effectiveHeading}°` : 'قبلہ کا زاویہ' }}
+          </div>
         </div>
       </div>
 
-      <!-- Metrics Strip -->
+      <!-- Verification Metrics -->
       <div class="qibla-metrics">
         <div class="qibla-metric-box">
-          <span class="kpi-label">سمت (Direction)</span>
+          <span class="kpi-label">سمت (True North)</span>
           <strong style="color: var(--gold-soft)">{{ directionLabelUr }}</strong>
         </div>
         <div class="qibla-metric-box">
@@ -233,14 +312,34 @@ onUnmounted(() => {
           <strong style="color: #6ee7b7">{{ qibla.distanceKm.toLocaleString() }} km</strong>
         </div>
         <div class="qibla-metric-box">
-          <span class="kpi-label">سینسر اسٹیٹس</span>
-          <strong>{{ sensorActive ? `لائیو (${effectiveHeading}°)` : 'دستی / اسٹیک' }}</strong>
+          <span class="kpi-label">کمپاس دقت</span>
+          <strong :style="{ color: calibrationAccuracy >= 2 ? '#6ee7b7' : '#fda4af' }">
+            {{ accuracyLabelUr }}
+          </strong>
         </div>
       </div>
 
-      <p v-if="sensorError" style="margin: 0; color: #fda4af; font-size: 0.85rem">{{ sensorError }}</p>
-      <p style="margin: 0; color: var(--text-muted); font-size: 0.82rem; text-align: center">
-        بہترین نتیجے کے لیے فون کو مقناطیس یا دھاتی کور سے دور اور زمین کے متوازی رکھیں۔
+      <!-- Visual Sun Cross-Check & Map Verification -->
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; text-align: center">
+        <Tag
+          v-if="sunPos.isDaylight"
+          :value="`سورج کا زاویہ (تصدیق): ${sunPos.azimuth}° ☀`"
+          severity="info"
+          rounded
+        />
+        <Button
+          label="Google Qibla AR تصدیق"
+          icon="pi pi-external-link"
+          size="small"
+          severity="secondary"
+          outlined
+          @click="openQiblaMapVerify"
+        />
+      </div>
+
+      <p v-if="sensorError" style="margin: 0; color: #fda4af; font-size: 0.84rem">{{ sensorError }}</p>
+      <p style="margin: 0; color: var(--text-muted); font-size: 0.78rem; text-align: center">
+        نوٹ: درست نتیجے کے لیے اپنا شہر یا GPS لازمی منتخب کریں اور فون کو ہموار رکھ کر ہلکا سا 8 کی شکل میں کیلیبریٹ کریں۔
       </p>
     </div>
   </section>

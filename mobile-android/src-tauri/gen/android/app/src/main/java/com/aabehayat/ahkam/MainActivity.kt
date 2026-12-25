@@ -2,11 +2,16 @@ package com.aabehayat.ahkam
 
 import android.Manifest
 import android.content.ClipData
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.util.Base64
 import android.webkit.JavascriptInterface
@@ -22,10 +27,14 @@ import java.io.File
 import java.util.Locale
 
 class MainActivity : TauriActivity(), TextToSpeech.OnInitListener {
-  private var appWebView: WebView? = null
+  internal var appWebView: WebView? = null
   internal var tts: TextToSpeech? = null
   internal var ttsReady: Boolean = false
   internal var azanPlayer: MediaPlayer? = null
+  internal lateinit var qiblaSensor: QiblaSensorManager
+  private var compassShouldResume = false
+  private var lastCompassLat = 24.8607
+  private var lastCompassLng = 67.0011
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -33,6 +42,16 @@ class MainActivity : TauriActivity(), TextToSpeech.OnInitListener {
     WindowCompat.setDecorFitsSystemWindows(window, true)
     PrayerAlarmReceiver.ensureChannel(this)
     tts = TextToSpeech(this, this)
+
+    qiblaSensor = QiblaSensorManager(this) { heading, accuracy, declination, source ->
+      val wv = appWebView ?: return@QiblaSensorManager
+      runOnUiThread {
+        wv.evaluateJavascript(
+          "window.__onNativeCompass && window.__onNativeCompass($heading, $accuracy, $declination, '$source');",
+          null
+        )
+      }
+    }
 
     val root = findViewById<android.view.View>(android.R.id.content)
     ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
@@ -62,6 +81,30 @@ class MainActivity : TauriActivity(), TextToSpeech.OnInitListener {
     })
   }
 
+  override fun onPause() {
+    super.onPause()
+    qiblaSensor.stop()
+  }
+
+  override fun onResume() {
+    super.onResume()
+    if (compassShouldResume) {
+      qiblaSensor.start(lastCompassLat, lastCompassLng)
+    }
+  }
+
+  internal fun startNativeCompass(lat: Double, lng: Double): Boolean {
+    lastCompassLat = lat
+    lastCompassLng = lng
+    compassShouldResume = true
+    return qiblaSensor.start(lat, lng)
+  }
+
+  internal fun stopNativeCompass() {
+    compassShouldResume = false
+    qiblaSensor.stop()
+  }
+
   override fun onInit(status: Int) {
     ttsReady = (status == TextToSpeech.SUCCESS)
   }
@@ -75,6 +118,7 @@ class MainActivity : TauriActivity(), TextToSpeech.OnInitListener {
 
   override fun onDestroy() {
     try {
+      qiblaSensor.stop()
       azanPlayer?.stop()
       azanPlayer?.release()
       azanPlayer = null
@@ -88,6 +132,98 @@ class MainActivity : TauriActivity(), TextToSpeech.OnInitListener {
 }
 
 class AabEHayatBridge(private val activity: MainActivity) {
+
+  @JavascriptInterface
+  fun startCompass(lat: Double, lng: Double): Boolean {
+    var ok = false
+    activity.runOnUiThread {
+      ok = activity.startNativeCompass(lat, lng)
+    }
+    return true
+  }
+
+  @JavascriptInterface
+  fun stopCompass() {
+    activity.runOnUiThread {
+      activity.stopNativeCompass()
+    }
+  }
+
+  @JavascriptInterface
+  fun requestNativeLocation() {
+    activity.runOnUiThread {
+      val fineGranted = ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+      val coarseGranted = ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+      if (!fineGranted && !coarseGranted) {
+        ActivityCompat.requestPermissions(
+          activity,
+          arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+          902
+        )
+        return@runOnUiThread
+      }
+
+      try {
+        val lm = activity.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        val providers = listOf(
+          LocationManager.GPS_PROVIDER,
+          LocationManager.NETWORK_PROVIDER,
+          LocationManager.PASSIVE_PROVIDER
+        )
+        var best: Location? = null
+        for (p in providers) {
+          if (!lm.isProviderEnabled(p)) continue
+          val loc = lm.getLastKnownLocation(p) ?: continue
+          if (best == null || loc.accuracy < best.accuracy) {
+            best = loc
+          }
+        }
+        if (best != null) {
+          emitLocation(best.latitude, best.longitude)
+        }
+
+        val activeProvider = when {
+          lm.isProviderEnabled(LocationManager.GPS_PROVIDER) -> LocationManager.GPS_PROVIDER
+          lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
+          else -> null
+        }
+
+        if (activeProvider != null) {
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            lm.getCurrentLocation(activeProvider, null, activity.mainExecutor) { loc ->
+              if (loc != null) emitLocation(loc.latitude, loc.longitude)
+            }
+          } else {
+            @Suppress("DEPRECATION")
+            lm.requestSingleUpdate(activeProvider, object : LocationListener {
+              override fun onLocationChanged(location: Location) {
+                emitLocation(location.latitude, location.longitude)
+              }
+            }, Looper.getMainLooper())
+          }
+        } else if (best == null) {
+          activity.appWebView?.evaluateJavascript(
+            "window.__onNativeLocationError && window.__onNativeLocationError('gps_off');",
+            null
+          )
+        }
+      } catch (_: Exception) {
+        activity.appWebView?.evaluateJavascript(
+          "window.__onNativeLocationError && window.__onNativeLocationError('error');",
+          null
+        )
+      }
+    }
+  }
+
+  private fun emitLocation(lat: Double, lng: Double) {
+    activity.runOnUiThread {
+      activity.appWebView?.evaluateJavascript(
+        "window.__onNativeLocation && window.__onNativeLocation($lat, $lng);",
+        null
+      )
+    }
+  }
 
   @JavascriptInterface
   fun sharePoster(base64Png: String, shareText: String, targetPackage: String, fileName: String) {
@@ -136,7 +272,6 @@ class AabEHayatBridge(private val activity: MainActivity) {
     }
   }
 
-  // Native Android Text-to-Speech for Arabic Ayah + Urdu Narration
   @JavascriptInterface
   fun speakCommandment(arabicText: String, urduText: String, includeArabic: Boolean): Boolean {
     val engine = activity.tts ?: return false
@@ -147,16 +282,16 @@ class AabEHayatBridge(private val activity: MainActivity) {
         engine.setSpeechRate(0.9f)
         var queuedFirst = false
         if (includeArabic && arabicText.isNotBlank()) {
-          val arRes = engine.setLanguage(Locale("ar", "SA"))
+          val arRes = engine.setLanguage(Locale.forLanguageTag("ar-SA"))
           if (arRes != TextToSpeech.LANG_MISSING_DATA && arRes != TextToSpeech.LANG_NOT_SUPPORTED) {
             engine.speak(arabicText, TextToSpeech.QUEUE_FLUSH, null, "aab_ar")
             queuedFirst = true
           }
         }
         if (urduText.isNotBlank()) {
-          val urRes = engine.setLanguage(Locale("ur", "PK"))
+          val urRes = engine.setLanguage(Locale.forLanguageTag("ur-PK"))
           if (urRes == TextToSpeech.LANG_MISSING_DATA || urRes == TextToSpeech.LANG_NOT_SUPPORTED) {
-            engine.setLanguage(Locale("hi", "IN"))
+            engine.setLanguage(Locale.forLanguageTag("hi-IN"))
           }
           val mode = if (queuedFirst) TextToSpeech.QUEUE_ADD else TextToSpeech.QUEUE_FLUSH
           engine.speak(urduText, mode, null, "aab_ur")
@@ -177,7 +312,6 @@ class AabEHayatBridge(private val activity: MainActivity) {
     }
   }
 
-  // Custom Offline Azan Selection & Audio Preview
   @JavascriptInterface
   fun setAzanSound(soundKey: String) {
     PrayerAlarmReceiver.setSelectedAzanKey(activity, soundKey)
@@ -216,7 +350,6 @@ class AabEHayatBridge(private val activity: MainActivity) {
     }
   }
 
-  // Sync Home Screen Widget (Daily Commandment + Next Prayer)
   @JavascriptInterface
   fun updateHomeWidget(dailyId: Int, dailyTextUr: String, dailyRefUr: String, nextPrayerLabel: String) {
     AabEHayatWidgetProvider.saveWidgetData(
@@ -282,10 +415,10 @@ class AabEHayatBridge(private val activity: MainActivity) {
           perms.add(Manifest.permission.POST_NOTIFICATIONS)
         }
       }
-      if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION)
+      if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION)
         != PackageManager.PERMISSION_GRANTED
       ) {
-        perms.add(Manifest.permission.ACCESS_COARSE_LOCATION)
+        perms.add(Manifest.permission.ACCESS_FINE_LOCATION)
       }
       if (perms.isNotEmpty()) {
         ActivityCompat.requestPermissions(activity, perms.toTypedArray(), 901)

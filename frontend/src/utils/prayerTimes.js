@@ -91,6 +91,41 @@ export function calculateQibla(lat, lng) {
   }
 }
 
+// Live Solar Azimuth & Altitude for real-world visual compass verification against the Sun
+export function calculateSunPosition(date, lat, lng) {
+  const jd = date.getTime() / 86400000 + 2440587.5
+  const D = jd - 2451545.0
+  const g = fixAngle(357.529 + 0.98560028 * D)
+  const q = fixAngle(280.459 + 0.98564736 * D)
+  const L = fixAngle(q + 1.915 * Math.sin(g * D2R) + 0.02 * Math.sin(2 * g * D2R))
+  const e = 23.439 - 0.00000036 * D
+  const RA = Math.atan2(Math.cos(e * D2R) * Math.sin(L * D2R), Math.cos(L * D2R)) * R2D
+  const decl = Math.asin(Math.sin(e * D2R) * Math.sin(L * D2R)) * R2D
+
+  const gmst = fixAngle(280.46061837 + 360.98564736629 * D)
+  const lst = fixAngle(gmst + lng)
+  let ha = lst - fixAngle(RA)
+  if (ha < -180) ha += 360
+  if (ha > 180) ha -= 360
+
+  const phi = lat * D2R
+  const decR = decl * D2R
+  const haR = ha * D2R
+
+  const sinAlt = Math.sin(phi) * Math.sin(decR) + Math.cos(phi) * Math.cos(decR) * Math.cos(haR)
+  const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt))) * R2D
+
+  const y = -Math.sin(haR) * Math.cos(decR)
+  const x = Math.cos(phi) * Math.sin(decR) - Math.sin(phi) * Math.cos(decR) * Math.cos(haR)
+  const azimuth = (Math.atan2(y, x) * R2D + 360) % 360
+
+  return {
+    azimuth: Math.round(azimuth * 10) / 10,
+    altitude: Math.round(alt * 10) / 10,
+    isDaylight: alt > 1
+  }
+}
+
 function fixAngle(a) {
   let r = a - 360 * Math.floor(a / 360)
   return r < 0 ? r + 360 : r

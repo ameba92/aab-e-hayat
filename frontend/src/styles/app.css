@@ -866,6 +866,8 @@ html[dir='rtl'] .p-paginator-last svg {
 .cardinal.w { left: 10px; top: 50%; transform: translateY(-50%); }
 
 .qibla-needle-wrap { position: absolute; inset: 16px; display: flex; flex-direction: column; align-items: center; transition: transform 0.14s linear; pointer-events: none; }
+.sun-marker-wrap { position: absolute; inset: 4px; display: flex; justify-content: center; align-items: flex-start; transition: transform 0.14s linear; pointer-events: none; z-index: 3; }
+.sun-dot { font-size: 1.05rem; color: #fde047; filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.85)); }
 .qibla-kaaba-badge { width: 38px; height: 38px; border-radius: 11px; background: rgba(6, 24, 20, 0.96); border: 1.5px solid var(--gold-soft); display: grid; place-items: center; }
 .qibla-needle-shaft { width: 3px; height: 52px; background: linear-gradient(180deg, var(--gold-soft), rgba(16, 185, 129, 0.15)); border-radius: 999px; }
 

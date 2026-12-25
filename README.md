@@ -7,7 +7,7 @@
 
 **A 100% offline-first Rust + Tauri v2 + Vue 3 + PrimeVue 4 Android & Web Spiritual Companion**
 
-[![Status](https://img.shields.io/badge/Release-v2.0.0--beta-D4AF37?style=flat-square)](https://github.com/ameba92/aab-e-hayat)
+[![Status](https://img.shields.io/badge/Release-v2.1.0--beta-D4AF37?style=flat-square)](https://github.com/ameba92/aab-e-hayat/releases/tag/v2.1.0-beta)
 [![Rust](https://img.shields.io/badge/Rust-1.96%2B-orange?logo=rust&style=flat-square)](https://www.rust-lang.org/)
 [![Tauri v2](https://img.shields.io/badge/Tauri-v2%20Android-24C8DB?logo=tauri&style=flat-square)](https://v2.tauri.app/)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vuedotjs&style=flat-square)](https://vuejs.org/)
@@ -78,9 +78,10 @@ Every single commandment (`#1` through `#100`) features its own **thematically m
 - **100% Offline Calligraphic Fonts:** Bundled local `.woff2` **Noto Nastaliq Urdu**, **Amiri**, and **Noto Naskh Arabic** fonts (`672 KB`) — renders identically in airplane mode.
 - **Audio Urdu / Arabic Narration:** Tap the speaker button on any commandment to hear Urdu narration (and optional Arabic Ayah) via Android's native `TextToSpeech` engine.
 
-### 4. قبلہ — Live Qibla Direction Finder
-- Computes exact great-circle bearing and distance (`km`) to the Holy Kaaba (`21.4225° N, 39.8262° E`) from GPS or selected city.
-- Live magnetic compass dial with emerald alignment glow and haptic confirmation within `±6°`.
+### 4. قبلہ — True-North Native Android Qibla Compass (`QiblaSensorManager.kt`)
+- **Native Hardware-Fused Sensor (`TYPE_ROTATION_VECTOR` + Magnetometer fallback):** Replaces unreliable WebView orientation events with Android's native `SensorManager`, tilt-compensation, circular low-pass smoothing, and **`GeomagneticField` True-North magnetic declination correction**.
+- **Real-Time Calibration & Visual Sun Cross-Check:** Displays magnetometer accuracy status (with Figure-8 interference alert), live **daytime Sun azimuth marker (`☀`)** on the dial for instant sky verification, and a 1-tap **Google Qibla AR** check.
+- **Native Android GPS (`LocationManager`):** Reliable 1-tap GPS fix for both Qibla and Namaz timings.
 
 ### 5. ڈیش بورڈ و پسندیدہ — Custom PrimeVue 4 Dashboard & Favorites
 - **Top 4 Clickable KPI Cards:** Favorites count, Practiced count, Studied/Notes count, and radial completion `Knob` + daily reflection streak (`مسلسل دن`).
@@ -125,10 +126,10 @@ quran-100-ahkam/
 ## 🚀 Installation & Build Guide
 
 ### Install Pre-Built Android APK
-Download or transfer `Aab-e-Hayat-2.0.0-arm64.apk` to your Android device (Android 7.0+ / API 24+, ARM64) or install via ADB:
+Download or transfer `Aab-e-Hayat-2.1.0-arm64.apk` from [GitHub Releases](https://github.com/ameba92/aab-e-hayat/releases/latest) to your Android device (Android 7.0+ / API 24+, ARM64) or install via ADB:
 
 ```powershell
-adb install -r Aab-e-Hayat-2.0.0-arm64.apk
+adb install -r Aab-e-Hayat-2.1.0-arm64.apk
 ```
 
 ### Build Frontend (Vue 3 + PrimeVue 4)

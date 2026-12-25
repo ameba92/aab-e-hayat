@@ -80,9 +80,37 @@ function handleUpdateLocation(loc) {
 }
 
 function handleDetectGps() {
-  if (typeof window.AabEHayatNative?.requestNotificationPermission === 'function') {
-    window.AabEHayatNative.requestNotificationPermission()
+  // Prefer Native Android LocationManager (reliable even when WebView geolocation is blocked!)
+  if (typeof window.AabEHayatNative?.requestNativeLocation === 'function') {
+    toast.add({
+      severity: 'info',
+      summary: 'GPS مقام تلاش کیا جا رہا ہے...',
+      detail: 'براہِ کرم لوکیشن آن رکھیں۔',
+      life: 2000
+    })
+    window.__onNativeLocation = (lat, lng) => {
+      const tz = -new Date().getTimezoneOffset() / 60
+      handleUpdateLocation({
+        mode: 'gps',
+        name: 'GPS',
+        label_ur: `GPS مقام (${lat.toFixed(2)}°, ${lng.toFixed(2)}°)`,
+        lat,
+        lng,
+        tz
+      })
+    }
+    window.__onNativeLocationError = () => {
+      toast.add({
+        severity: 'warn',
+        summary: 'موبائل GPS بند ہے',
+        detail: 'براہِ کرم Location آن کریں یا فہرست سے اپنا شہر منتخب کریں۔',
+        life: 3200
+      })
+    }
+    window.AabEHayatNative.requestNativeLocation()
+    return
   }
+
   if (!navigator.geolocation) {
     toast.add({
       severity: 'warn',
