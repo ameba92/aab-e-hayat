@@ -14,7 +14,6 @@
 [![All 3 APK Variants](https://img.shields.io/badge/All%203%20Builds-arm--v8%20%7C%20arm--v7%20%7C%20universal-D4AF37?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ameba92/aab-e-hayat/releases/tag/v2.2.0-beta)
 
 [![Status](https://img.shields.io/badge/Release-v2.2.0--beta-D4AF37?style=flat-square)](https://github.com/ameba92/aab-e-hayat/releases/tag/v2.2.0-beta)
-[![Live Stats](https://img.shields.io/badge/Webmaster-Live%20Install%20Stats-10B981?style=flat-square)](https://ameba92.github.io/aab-e-hayat/webmaster.html)
 [![100% Offline](https://img.shields.io/badge/Works-100%25%20Offline-059669?style=flat-square)](#)
 [![Zero Ads](https://img.shields.io/badge/Ads-None%20%E2%80%A2%20Free%20Forever-10B981?style=flat-square)](#)
 [![Android](https://img.shields.io/badge/Android-7.0%2B%20(ARM64)-3DDC84?logo=android&style=flat-square)](#)
@@ -121,22 +120,16 @@ Anyone can download and install the complete signed Android APK directly — **a
 ---
 
 <details>
-<summary><strong>🛠️ For Developers & Webmasters: Tech Stack, FCM Push Setup & Live Analytics</strong></summary>
+<summary><strong>🛠️ For Developers: Tech Stack & Building from Source</strong></summary>
 
-### Live Webmaster & Install Dashboard
-- **Public Landing Page (SEO / Open Graph / Schema.org):** https://ameba92.github.io/aab-e-hayat/
-- **Live Webmaster & Install Analytics:** https://ameba92.github.io/aab-e-hayat/webmaster.html
-- **Sitemap:** `https://ameba92.github.io/aab-e-hayat/sitemap.xml` (ready for Google Search Console & Bing Webmaster Tools)
+### Website & SEO
+- **Official Landing Page:** https://ameba92.github.io/aab-e-hayat/
+- **Sitemap:** `https://ameba92.github.io/aab-e-hayat/sitemap.xml`
 
-### Activating Live Firebase Cloud Messaging (FCM) Broadcasts
-The Android app (`com.aabehayat.ahkam`) already includes the Firebase Messaging SDK, `AabEHayatFirebaseMessagingService`, notification channels, and automatic topic subscriptions (`all_users`, `beta_testers`, `ramadan_alerts`). To activate live Firebase pushes:
-1. Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com) and register Android app `com.aabehayat.ahkam`.
-2. Download `google-services.json` and place it at:
-   `mobile-android/src-tauri/gen/android/app/google-services.json`
-3. Rebuild the Android APK — Gradle automatically detects `google-services.json` and activates the `com.google.gms.google-services` plugin.
-4. Send broadcasts anytime from **Firebase Console → Messaging** targeting topic `all_users`, `beta_testers`, or `ramadan_alerts`.
-
-*(Even before adding `google-services.json`, you can broadcast in-app announcements and update banners to all users immediately by editing `announcements/feed.json`.)*
+### Activating Firebase Cloud Messaging (FCM) Locally
+The Android app (`com.aabehayat.ahkam`) includes the Firebase Messaging SDK, `AabEHayatFirebaseMessagingService`, and notification channels. To build with your own Firebase project:
+1. Place your `google-services.json` (gitignored) at `mobile-android/src-tauri/gen/android/app/google-services.json`.
+2. Rebuild the Android APK — Gradle automatically detects `google-services.json` and activates `com.google.gms.google-services`.
 
 ### Stack
 - **Core / Offline Engine:** Rust + Tauri v2 (`mobile-android/`) & Axum (`src/main.rs` for desktop web mode)

@@ -266,7 +266,7 @@
         <a href="#preview">Preview</a>
         <a href="#install">Install</a>
         <a href="https://github.com/ameba92/aab-e-hayat" target="_blank" rel="noopener">GitHub</a>
-        <a href="webmaster.html" class="nav-pill">📊 Webmaster Stats</a>
+        <a href="#install" class="nav-pill">⬇️ Download APK</a>
       </nav>
     </div>
   </header>
@@ -303,27 +303,24 @@
         >
           📱 ARM-v7 (32-bit)
         </a>
-        <a class="btn-secondary" href="webmaster.html">
-          📊 Live Install Stats
-        </a>
       </div>
 
       <div class="stats-bar">
-        <div class="stat-card">
-          <div class="stat-val" id="stat-installs">…</div>
-          <div class="stat-lbl">App Installs (Live)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val" id="stat-downloads">…</div>
-          <div class="stat-lbl">GitHub APK Downloads</div>
-        </div>
         <div class="stat-card">
           <div class="stat-val">100</div>
           <div class="stat-lbl">Quranic Commandments</div>
         </div>
         <div class="stat-card">
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">Works Offline</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">3 Voices</div>
+          <div class="stat-lbl">Built-in Azan Alarms</div>
+        </div>
+        <div class="stat-card">
           <div class="stat-val">0 Ads</div>
-          <div class="stat-lbl">100% Free &amp; Offline</div>
+          <div class="stat-lbl">Free Forever</div>
         </div>
       </div>
     </section>
@@ -405,59 +402,19 @@
         <a href="https://github.com/ameba92/aab-e-hayat" target="_blank" rel="noopener">GitHub Repository</a>
         <a href="https://github.com/ameba92/aab-e-hayat/releases" target="_blank" rel="noopener">All Releases</a>
         <a href="https://github.com/ameba92/aab-e-hayat/issues" target="_blank" rel="noopener">Report Bug / Feedback</a>
-        <a href="webmaster.html">Webmaster Analytics</a>
       </div>
       <p><strong>آبِ حیات — احکامِ قرآن 100</strong> • 100% Free, Ad-Free &amp; Privacy-First • Built as Sadaqah Jariyah</p>
     </div>
   </footer>
 
   <script>
-    (async function loadPublicStats() {
+    (function trackDownloadClicks() {
       const NS = 'aab-e-hayat-ameba92';
-      const setTxt = (id, v) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = v;
-      };
-
-      // Track download button clicks anonymously
-      const dlBtn = document.getElementById('apk-download-btn');
-      if (dlBtn) {
-        dlBtn.addEventListener('click', () => {
+      document.querySelectorAll('a[href$=".apk"]').forEach((link) => {
+        link.addEventListener('click', () => {
           fetch(`https://api.counterapi.dev/v1/${NS}/web-apk-clicks/up`, { mode: 'cors', keepalive: true }).catch(() => {});
         });
-      }
-
-      // Live unique install count
-      try {
-        const r = await fetch(`https://api.counterapi.dev/v1/${NS}/installs`, { cache: 'no-store' });
-        if (r.ok) {
-          const d = await r.json();
-          setTxt('stat-installs', (d.count ?? 0).toLocaleString());
-        } else {
-          setTxt('stat-installs', '0');
-        }
-      } catch {
-        setTxt('stat-installs', '—');
-      }
-
-      // Live GitHub Releases total APK downloads
-      try {
-        const r = await fetch('https://api.github.com/repos/ameba92/aab-e-hayat/releases', { cache: 'no-store' });
-        if (r.ok) {
-          const releases = await r.json();
-          let total = 0;
-          for (const rel of releases) {
-            for (const asset of rel.assets || []) {
-              total += asset.download_count || 0;
-            }
-          }
-          setTxt('stat-downloads', total.toLocaleString());
-        } else {
-          setTxt('stat-downloads', '0');
-        }
-      } catch {
-        setTxt('stat-downloads', '—');
-      }
+      });
     })();
   </script>
 </body>
