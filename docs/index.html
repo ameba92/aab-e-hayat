@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آبِ حیات (Aab-e-Hayat) — 100 Quranic Commandments in Urdu | Free Offline Android App</title>
+  <meta name="description" content="Download آبِ حیات (Aab-e-Hayat — احکامِ قرآن 100): 100% offline, free & ad-free Islamic Android app featuring 100 Quranic Commandments in Urdu Nastaliq, True-North Qibla Finder, Offline Azan Alarms, Ramadan Sehri/Iftar & Digital Tasbeeh." />
+  <meta name="keywords" content="Aab-e-Hayat, آب حیات, 100 Quranic Commandments, احکام قرآن 100, Islamic Android App, Urdu Quran App, Offline Azan App, Qibla Finder, Tasbeeh Counter, Ramadan App" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ameba92.github.io/aab-e-hayat/" />
+  <link rel="icon" type="image/png" href="screenshots/app-icon.png" />
+
+  <!-- Webmaster Verification Slots: Paste your verification codes here when connecting Search Console / Bing -->
+  <!-- <meta name="google-site-verification" content="PASTE_GOOGLE_SEARCH_CONSOLE_CODE" /> -->
+  <!-- <meta name="msvalidate.01" content="PASTE_BING_WEBMASTER_CODE" /> -->
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ameba92.github.io/aab-e-hayat/" />
+  <meta property="og:title" content="آبِ حیات (Aab-e-Hayat) — احکامِ قرآن 100 | Free Offline Android App" />
+  <meta property="og:description" content="100 Direct Commandments of the Holy Quran in Urdu Nastaliq, True-North Qibla Finder, Offline Azan Alarms, Ramadan & Tasbeeh Companion. 100% Free & Ad-Free." />
+  <meta property="og:image" content="https://ameba92.github.io/aab-e-hayat/screenshots/poster-facebook-beta.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="آبِ حیات (Aab-e-Hayat) — 100 Quranic Commandments in Urdu" />
+  <meta name="twitter:description" content="Serene, 100% offline, ad-free Islamic Android companion with 100 Quranic Commandments, Qibla Compass, Azan Alarms & Share Studio." />
+  <meta name="twitter:image" content="https://ameba92.github.io/aab-e-hayat/screenshots/poster-facebook-beta.png" />
+
+  <!-- Schema.org Structured Data for Rich Google Search Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Aab-e-Hayat — آبِ حیات (احکامِ قرآن 100)",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "LifestyleApplication",
+    "softwareVersion": "2.2.0-beta",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://ameba92.github.io/aab-e-hayat/",
+    "downloadUrl": "https://github.com/ameba92/aab-e-hayat/releases/download/v2.2.0-beta/Aab-e-Hayat-2.2.0-arm64.apk",
+    "image": "https://ameba92.github.io/aab-e-hayat/screenshots/app-icon.png",
+    "description": "100% offline, free & ad-free Android companion featuring 100 Quranic Commandments in Urdu Nastaliq, True-North Qibla direction finder, offline Azan alarms, Ramadan companion, and digital Tasbeeh."
+  }
+  </script>
+
+  <!-- Optional Google Analytics 4 (GA4): Uncomment and replace G-XXXXXXXXXX -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #031511;
+      --bg-card: rgba(7, 36, 29, 0.78);
+      --border: rgba(212, 175, 55, 0.24);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --gold: #d4af37;
+      --gold-light: #f3dc8b;
+      --text: #eef7f4;
+      --muted: #9bc0b4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.18), transparent 42%),
+        radial-gradient(circle at 82% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
+        linear-gradient(180deg, #031511 0%, #05221b 55%, #02110e 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      line-height: 2.1;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(3, 21, 17, 0.85);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+    .brand img { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--border); }
+    .brand-title { font-size: 1.05rem; color: var(--gold-light); }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-pill {
+      padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light) !important;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 62px 0 42px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 15px; border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 0.84rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero-icon {
+      width: 112px; height: 112px; border-radius: 26px;
+      border: 2px solid var(--border);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 36px rgba(16, 185, 129, 0.22);
+      margin-bottom: 18px;
+    }
+    .hero h1.urdu {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero-sub {
+      font-size: 1.15rem; font-weight: 600; color: #b7ebd6;
+      margin-bottom: 16px;
+    }
+    .hero p.lead {
+      max-width: 720px; margin: 0 auto 28px;
+      color: var(--muted); font-size: 1.04rem;
+    }
+    .cta-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+      margin-bottom: 30px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 28px; border-radius: 14px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff; font-weight: 700; font-size: 1.02rem;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(16, 185, 129, 0.45); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 15px 24px; border-radius: 14px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border);
+      color: var(--gold-light); font-weight: 600; font-size: 0.98rem;
+      transition: background 0.18s ease;
+    }
+    .btn-secondary:hover { background: rgba(212, 175, 55, 0.22); }
+
+    /* Live Metrics Bar */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; max-width: 820px; margin: 0 auto 14px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px 14px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.55rem; font-weight: 800; color: var(--gold-light); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head { text-align: center; margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(1.5rem, 3.2vw, 2rem); color: var(--gold-light); margin-bottom: 8px; }
+    .section-head p { color: var(--muted); max-width: 640px; margin: 0 auto; }
+
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 18px; padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: rgba(212, 175, 55, 0.45); transform: translateY(-2px); }
+    .card-ico { font-size: 1.7rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1.08rem; color: #e2faf0; margin-bottom: 8px; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+
+    /* Gallery */
+    .posters {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; align-items: center;
+    }
+    .posters img {
+      border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      max-width: 100%; height: auto;
+    }
+    .poster-fb { width: 420px; }
+    .poster-wa { width: 295px; }
+
+    .themes-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .themes-grid img {
+      width: 100%; border-radius: 16px; border: 1px solid var(--border);
+      aspect-ratio: 16 / 10; object-fit: cover;
+    }
+
+    /* Install Steps */
+    .steps-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px; max-width: 780px; margin: 0 auto;
+    }
+    .steps-box ol { padding-left: 20px; color: var(--muted); }
+    .steps-box li { margin-bottom: 10px; }
+    .steps-box strong { color: var(--text); }
+
+    footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      padding: 32px 0 44px; text-align: center;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 12px; }
+    footer a:hover { color: var(--gold-light); }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-pill) { display: none; }
+      .hero { padding: 40px 0 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./" class="brand">
+        <img src="screenshots/app-icon.png" alt="Aab-e-Hayat Icon" />
+        <span class="brand-title">آبِ حیات • Aab-e-Hayat</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/ameba92/aab-e-hayat" target="_blank" rel="noopener">GitHub</a>
+        <a href="webmaster.html" class="nav-pill">📊 Webmaster Stats</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">✨ Public Beta v2.2.0 • 100% Free, Offline &amp; Ad-Free</div>
+      <div>
+        <img class="hero-icon" src="screenshots/app-icon.png" alt="Aab-e-Hayat Android App Icon" />
+      </div>
+      <h1 class="urdu">آبِ حیات</h1>
+      <div class="hero-sub">احکامِ قرآن 100 • 100 Direct Commandments of the Holy Quran in Urdu</div>
+      <p class="lead">
+        A peaceful, completely offline Islamic Android companion built to bring the 100 practical commandments of the Holy Quran into daily life — complete with Urdu Nastaliq calligraphy, True-North Qibla Finder, Offline Azan Alarms, Ramadan Companion, Digital Tasbeeh &amp; Social Share Studio.
+      </p>
+
+      <div class="cta-row">
+        <a
+          id="apk-download-btn"
+          class="btn-primary"
+          href="https://github.com/ameba92/aab-e-hayat/releases/download/v2.2.0-beta/Aab-e-Hayat-2.2.0-arm64.apk"
+        >
+          ⬇️ Download Android APK (v2.2.0-beta)
+        </a>
+        <a
+          class="btn-secondary"
+          href="https://github.com/ameba92/aab-e-hayat/raw/main/releases/Aab-e-Hayat-2.2.0-arm64.apk"
+        >
+          📦 Direct Mirror APK
+        </a>
+        <a class="btn-secondary" href="webmaster.html">
+          📊 Live Install Stats
+        </a>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-installs">…</div>
+          <div class="stat-lbl">App Installs (Live)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-downloads">…</div>
+          <div class="stat-lbl">GitHub APK Downloads</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">100</div>
+          <div class="stat-lbl">Quranic Commandments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">0 Ads</div>
+          <div class="stat-lbl">100% Free &amp; Offline</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>Everything Inside آبِ حیات</h2>
+        <p>Thoughtfully designed for quiet daily reflection, prayer discipline, and effortless Sadaqah Jariyah sharing.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-ico">📖</div>
+          <h3>100 Quranic Commandments (احکام)</h3>
+          <p>One commandment per screen with crisp offline Noto Nastaliq Urdu, verified Surah &amp; Ayah references, 100 unique atmospheric backgrounds, optional Arabic toggle, audio narration, favorites, practice tracking &amp; private notes.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">🎨</div>
+          <h3>Calligraphic Share Studio</h3>
+          <p>Export any commandment as a 9:16 Story or 1:1 Post poster with Urdu + Arabic text and the آبِ حیات watermark, and share both poster + caption directly to WhatsApp, Instagram, or Facebook in one tap.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">🕌</div>
+          <h3>Offline Namaz &amp; Real Azan Alarms</h3>
+          <p>Accurate daily prayer times using GPS or 45+ built-in cities, Hanafi &amp; Shafi'i options, bundled Makkah, Madinah &amp; Mishary Azan voices, exact Android alarms that survive reboots, and a 5-second test button.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">🧭</div>
+          <h3>True-North Qibla Compass</h3>
+          <p>Hardware Rotation Vector + automatic magnetic declination correction, tilt compensation, clear Urdu turn guidance, Kaaba distance in km, and a daytime Sun azimuth marker (☀) for visual cross-checking.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">🌙</div>
+          <h3>Ramadan &amp; Haptic Digital Tasbeeh</h3>
+          <p>Live Sehri &amp; Iftar countdowns with Arabic/Urdu Duas plus a tactile 6-preset Digital Tasbeeh counter with gentle vibration per bead and lifetime Zikr tally.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">🔔</div>
+          <h3>Daily Reminders, Push Alerts &amp; Widget</h3>
+          <p>Schedule a daily morning Hukm reminder, receive future updates &amp; Ramadan announcements via FCM push notifications, see in-app update notices, and pin the 4×2 Home Screen Widget.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="section-head">
+        <h2>Beta Posters &amp; Sanctuary Themes</h2>
+        <p>Share the announcement with family &amp; friends, or explore the serene offline backgrounds built into the app.</p>
+      </div>
+      <div class="posters" style="margin-bottom: 28px;">
+        <img class="poster-fb" src="screenshots/poster-facebook-beta.png" alt="Aab-e-Hayat Facebook Announcement Poster" loading="lazy" />
+        <img class="poster-wa" src="screenshots/poster-whatsapp-beta.png" alt="Aab-e-Hayat WhatsApp Status Poster" loading="lazy" />
+      </div>
+      <div class="themes-grid">
+        <img src="screenshots/theme-emerald-sanctuary.jpg" alt="Emerald Sanctuary Theme" loading="lazy" />
+        <img src="screenshots/theme-fajr-courtyard.jpg" alt="Fajr Courtyard Theme" loading="lazy" />
+        <img src="screenshots/theme-ottoman-night.jpg" alt="Ottoman Night Theme" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-head">
+        <h2>How to Install on Android</h2>
+        <p>Android 7.0+ (ARM64) • ~22 MB • Works offline immediately after installation</p>
+      </div>
+      <div class="steps-box">
+        <ol>
+          <li>Tap <strong>Download Android APK (v2.2.0-beta)</strong> above.</li>
+          <li>Open the downloaded <code>Aab-e-Hayat-2.2.0-arm64.apk</code> file on your phone.</li>
+          <li>If Android prompts for unknown apps, enable <strong>Install from this source</strong> and tap <strong>Install</strong>.</li>
+          <li>Launch <strong>آبِ حیات</strong> — all 100 commandments, backgrounds, fonts, Azan voices, and Qibla compass work offline!</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="links">
+        <a href="https://github.com/ameba92/aab-e-hayat" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://github.com/ameba92/aab-e-hayat/releases" target="_blank" rel="noopener">All Releases</a>
+        <a href="https://github.com/ameba92/aab-e-hayat/issues" target="_blank" rel="noopener">Report Bug / Feedback</a>
+        <a href="webmaster.html">Webmaster Analytics</a>
+      </div>
+      <p><strong>آبِ حیات — احکامِ قرآن 100</strong> • 100% Free, Ad-Free &amp; Privacy-First • Built as Sadaqah Jariyah</p>
+    </div>
+  </footer>
+
+  <script>
+    (async function loadPublicStats() {
+      const NS = 'aab-e-hayat-ameba92';
+      const setTxt = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = v;
+      };
+
+      // Track download button clicks anonymously
+      const dlBtn = document.getElementById('apk-download-btn');
+      if (dlBtn) {
+        dlBtn.addEventListener('click', () => {
+          fetch(`https://api.counterapi.dev/v1/${NS}/web-apk-clicks/up`, { mode: 'cors', keepalive: true }).catch(() => {});
+        });
+      }
+
+      // Live unique install count
+      try {
+        const r = await fetch(`https://api.counterapi.dev/v1/${NS}/installs`, { cache: 'no-store' });
+        if (r.ok) {
+          const d = await r.json();
+          setTxt('stat-installs', (d.count ?? 0).toLocaleString());
+        } else {
+          setTxt('stat-installs', '0');
+        }
+      } catch {
+        setTxt('stat-installs', '—');
+      }
+
+      // Live GitHub Releases total APK downloads
+      try {
+        const r = await fetch('https://api.github.com/repos/ameba92/aab-e-hayat/releases', { cache: 'no-store' });
+        if (r.ok) {
+          const releases = await r.json();
+          let total = 0;
+          for (const rel of releases) {
+            for (const asset of rel.assets || []) {
+              total += asset.download_count || 0;
+            }
+          }
+          setTxt('stat-downloads', total.toLocaleString());
+        } else {
+          setTxt('stat-downloads', '0');
+        }
+      } catch {
+        setTxt('stat-downloads', '—');
+      }
+    })();
+  </script>
+</body>
+</html>

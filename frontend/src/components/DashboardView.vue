@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
 import Knob from 'primevue/knob'
 import MeterGroup from 'primevue/metergroup'
@@ -7,7 +7,9 @@ import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 import InputText from 'primevue/inputtext'
 import Select from 'primevue/select'
+import ToggleSwitch from 'primevue/toggleswitch'
 import Tag from 'primevue/tag'
+import { APP_VERSION } from '../utils/telemetry'
 
 const props = defineProps({
   commandments: { type: Array, required: true },
@@ -15,7 +17,8 @@ const props = defineProps({
   backgrounds: { type: Array, required: true },
   activeBackground: { type: String, required: true },
   bgMode: { type: String, default: 'per_commandment' },
-  moods: { type: Array, required: true }
+  moods: { type: Array, required: true },
+  announcements: { type: Array, default: () => [] }
 })
 
 const emit = defineEmits([
@@ -28,11 +31,107 @@ const emit = defineEmits([
   'toggle-practiced',
   'open-share',
   'select-background',
-  'set-bg-mode'
+  'set-bg-mode',
+  'notify'
 ])
 
-// Internal Dashboard sub-tabs for clean mobile navigation without endless scrolling
-const dashSection = ref('overview') // 'overview' | 'topics' | 'list'
+// Internal Dashboard sub-tabs: overview | topics | list | alerts
+const dashSection = ref('overview')
+const PUSH_PREFS_KEY = 'aab_e_hayat_push_ui_v1'
+function loadPushPrefs() {
+  try {
+    const raw = localStorage.getItem(PUSH_PREFS_KEY)
+    if (raw) return JSON.parse(raw)
+  } catch {
+    // ignore
+  }
+  return { remoteEnabled: true, dailyEnabled: true, dailyHour: 8, dailyMinute: 0 }
+}
+const pushPrefs = ref(loadPushPrefs())
+const fcmStatus = ref({ fcm_configured: false, has_token: false, token_preview: '' })
+const fcmInbox = ref([])
+
+const dailyTimeOptions = [
+  { label: 'صبح 06:00 بجے', value: 6 },
+  { label: 'صبح 07:00 بجے', value: 7 },
+  { label: 'صبح 08:00 بجے', value: 8 },
+  { label: 'صبح 09:00 بجے', value: 9 },
+  { label: 'صبح 10:00 بجے', value: 10 },
+  { label: 'رات 08:00 بجے', value: 20 },
+  { label: 'رات 09:00 بجے', value: 21 }
+]
+
+const combinedInbox = computed(() => {
+  const map = new Map()
+  for (const item of [...fcmInbox.value, ...(props.announcements || [])]) {
+    if (item?.id && !map.has(item.id)) map.set(item.id, item)
+  }
+  return Array.from(map.values())
+})
+
+function syncPushToAndroid() {
+  try {
+    localStorage.setItem(PUSH_PREFS_KEY, JSON.stringify(pushPrefs.value))
+  } catch {
+    // ignore
+  }
+  if (typeof window.AabEHayatNative?.configurePushNotifications === 'function') {
+    window.AabEHayatNative.configurePushNotifications(
+      !!pushPrefs.value.remoteEnabled,
+      !!pushPrefs.value.dailyEnabled,
+      Number(pushPrefs.value.dailyHour),
+      Number(pushPrefs.value.dailyMinute || 0)
+    )
+  }
+}
+
+function sendTestPush() {
+  if (typeof window.AabEHayatNative?.sendTestPushNotification === 'function') {
+    window.AabEHayatNative.sendTestPushNotification()
+    emit('notify', { severity: 'success', summary: 'ٹیسٹ پش نوٹیفکیشن بھیج دیا گیا', detail: 'اپنے موبائل کے نوٹیفکیشن بار میں چیک کریں۔' })
+  } else {
+    emit('notify', { severity: 'info', summary: 'آبِ حیات — پش نوٹیفکیشن ٹیسٹ ✓', detail: 'اینڈرائیڈ ایپ میں حقیقی FCM اور روزانہ نوٹیفکیشن فعال ہیں۔' })
+  }
+}
+
+function openFeedback(channel) {
+  const subject = `Aab-e-Hayat Beta v${APP_VERSION} Feedback`
+  const body = `Assalam-o-Alaikum,\n\nApp Version: v${APP_VERSION}-beta\nMy feedback / bug report:\n`
+  if (channel === 'github') {
+    window.open(
+      `https://github.com/ameba92/aab-e-hayat/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      '_blank',
+      'noopener'
+    )
+  } else if (channel === 'email') {
+    window.open(
+      `mailto:me@abdulqadoos.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      '_blank'
+    )
+  } else if (channel === 'whatsapp') {
+    window.open(`https://wa.me/?text=${encodeURIComponent(body)}`, '_blank', 'noopener')
+  }
+}
+
+watch(pushPrefs, () => syncPushToAndroid(), { deep: true })
+
+onMounted(() => {
+  if (typeof window.AabEHayatNative?.getFcmStatus === 'function') {
+    try {
+      fcmStatus.value = JSON.parse(window.AabEHayatNative.getFcmStatus())
+    } catch {
+      // ignore
+    }
+  }
+  if (typeof window.AabEHayatNative?.getFcmInbox === 'function') {
+    try {
+      fcmInbox.value = JSON.parse(window.AabEHayatNative.getFcmInbox())
+    } catch {
+      // ignore
+    }
+  }
+  syncPushToAndroid()
+})
 const searchQuery = ref('')
 const selectedCategory = ref('all')
 const selectedSurah = ref('')
@@ -169,18 +268,22 @@ function onRowClick(event) {
     </div>
 
     <!-- 2. Clean Internal Dashboard Section Navigation Pills -->
-    <div class="dash-subnav" role="tablist">
+    <div class="dash-subnav four-tabs" role="tablist">
       <button type="button" class="dash-subnav-btn" :class="{ active: dashSection === 'overview' }" @click="dashSection = 'overview'">
         <i class="pi pi-sun"></i>
-        <span>حکمِ روز و کیفیت</span>
+        <span>حکمِ روز</span>
       </button>
       <button type="button" class="dash-subnav-btn" :class="{ active: dashSection === 'topics' }" @click="dashSection = 'topics'">
         <i class="pi pi-th-large"></i>
-        <span>موضوعات و سورتیں</span>
+        <span>موضوعات</span>
       </button>
       <button type="button" class="dash-subnav-btn" :class="{ active: dashSection === 'list' }" @click="dashSection = 'list'">
         <i class="pi pi-list"></i>
-        <span>مکمل 100 فہرست</span>
+        <span>100 فہرست</span>
+      </button>
+      <button type="button" class="dash-subnav-btn" :class="{ active: dashSection === 'alerts' }" @click="dashSection = 'alerts'">
+        <i class="pi pi-bell"></i>
+        <span>نوٹیفکیشن</span>
       </button>
     </div>
 
@@ -347,6 +450,106 @@ function onRowClick(event) {
               <div style="font-size: 0.72rem">{{ bg.label }}</div>
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION D: PUSH NOTIFICATIONS, INBOX & BETA FEEDBACK -->
+    <div v-else-if="dashSection === 'alerts'" class="dashboard-grid">
+      <div class="sanctuary-panel panel-section">
+        <div class="section-heading">
+          <h3 class="section-title">
+            <i class="pi pi-bell"></i>
+            پش نوٹیفکیشن اور روزانہ یاد دہانی (Push Settings)
+          </h3>
+          <Tag
+            :value="fcmStatus.fcm_configured ? 'FCM فعال ✓' : 'FCM SDK تیار'"
+            :severity="fcmStatus.fcm_configured ? 'success' : 'warn'"
+            rounded
+          />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div class="prayer-time-card">
+            <div>
+              <div style="font-weight: 700; font-size: 0.96rem">پش نوٹیفکیشن (Firebase FCM)</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted)">
+                اہم اسلامی مواقع، رمضان اعلانات اور نئی اپڈیٹس کی اطلاع
+              </div>
+            </div>
+            <ToggleSwitch v-model="pushPrefs.remoteEnabled" aria-label="پش نوٹیفکیشن" />
+          </div>
+
+          <div class="prayer-time-card" style="flex-wrap: wrap">
+            <div>
+              <div style="font-weight: 700; font-size: 0.96rem">روزانہ حکمِ روز نوٹیفکیشن</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted)">
+                روزانہ منتخب وقت پر ایک قرآنی حکم کا الرٹ
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <Select
+                v-model="pushPrefs.dailyHour"
+                :options="dailyTimeOptions"
+                optionLabel="label"
+                optionValue="value"
+                size="small"
+                :disabled="!pushPrefs.dailyEnabled"
+              />
+              <ToggleSwitch v-model="pushPrefs.dailyEnabled" aria-label="روزانہ حکمِ روز" />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <Button label="ٹیسٹ پش نوٹیفکیشن" icon="pi pi-send" size="small" severity="warn" outlined @click="sendTestPush" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Announcements Inbox -->
+      <div class="sanctuary-panel panel-section">
+        <div class="section-heading">
+          <h3 class="section-title">
+            <i class="pi pi-inbox"></i>
+            اعلانات اور پیغامات ({{ combinedInbox.length }})
+          </h3>
+        </div>
+        <div v-if="combinedInbox.length > 0" style="display: flex; flex-direction: column; gap: 10px">
+          <div v-for="msg in combinedInbox" :key="msg.id" class="prayer-time-card" style="flex-direction: column; align-items: flex-start; gap: 6px">
+            <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; gap: 8px">
+              <strong style="color: var(--gold-soft)">{{ msg.title_ur }}</strong>
+              <span style="font-size: 0.72rem; color: var(--text-muted)">{{ msg.date || '' }}</span>
+            </div>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7">{{ msg.body_ur }}</p>
+            <a
+              v-if="msg.url"
+              :href="msg.url"
+              target="_blank"
+              rel="noopener"
+              style="color: #6ee7b7; font-size: 0.8rem; font-weight: 600"
+            >
+              تفصیل دیکھیں ←
+            </a>
+          </div>
+        </div>
+        <p v-else style="margin: 0; color: var(--text-muted); font-size: 0.88rem">فی الحال کوئی نیا اعلان موجود نہیں ہے۔</p>
+      </div>
+
+      <!-- 1-Tap Beta Feedback & Bug Report -->
+      <div class="sanctuary-panel panel-section">
+        <div class="section-heading">
+          <h3 class="section-title">
+            <i class="pi pi-comments"></i>
+            بیٹا رائے / مسئلہ بتائیں (Beta Feedback • v{{ APP_VERSION }})
+          </h3>
+        </div>
+        <p style="margin: 0 0 12px; font-size: 0.86rem; color: var(--text-secondary)">
+          آبِ حیات بیٹا ورژن کو مزید بہتر بنانے کے لیے اپنی تجویز یا کسی بھی مسئلے کی اطلاع ہمیں ایک کلک میں بھیجیں:
+        </p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <Button label="GitHub Issue" icon="pi pi-github" size="small" outlined @click="openFeedback('github')" />
+          <Button label="ای میل بھیجیں" icon="pi pi-envelope" size="small" severity="warn" outlined @click="openFeedback('email')" />
+          <Button label="WhatsApp پیغام" icon="pi pi-whatsapp" size="small" severity="success" outlined @click="openFeedback('whatsapp')" />
         </div>
       </div>
     </div>

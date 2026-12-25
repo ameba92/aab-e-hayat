@@ -5,6 +5,7 @@ import { useToast } from 'primevue/usetoast'
 import ProgressSpinner from 'primevue/progressspinner'
 import { api } from './api'
 import { CITIES, calculatePrayerTimes } from './utils/prayerTimes'
+import { APP_VERSION, checkUpdatesAndFeed, recordAnonymousTelemetry } from './utils/telemetry'
 import SwipeReader from './components/SwipeReader.vue'
 import DashboardView from './components/DashboardView.vue'
 import FavoritesView from './components/FavoritesView.vue'
@@ -42,6 +43,9 @@ const showArabic = ref(false) // Disabled by default as requested
 
 const shareVisible = ref(false)
 const shareTarget = ref(null)
+const updateInfo = ref(null)
+const updateBannerDismissed = ref(false)
+const remoteAnnouncements = ref([])
 
 // Shared persistent location for Qibla & Namaz Timings
 const LOC_STORAGE_KEY = 'aab_e_hayat_location_v1'
@@ -435,6 +439,14 @@ function registerBackHandler() {
 onMounted(() => {
   registerBackHandler()
   refreshAll(true)
+  recordAnonymousTelemetry()
+  checkUpdatesAndFeed().then((info) => {
+    if (!info) return
+    remoteAnnouncements.value = info.announcements || []
+    if (info.updateAvailable) {
+      updateInfo.value = info
+    }
+  })
 })
 
 onUnmounted(() => {
@@ -517,6 +529,36 @@ onUnmounted(() => {
 
     <!-- Main View -->
     <main class="main-content" :class="{ 'is-reader-view': activeTab === 'swipe' }">
+      <!-- Non-intrusive In-App Update Banner -->
+      <div
+        v-if="updateInfo?.updateAvailable && !updateBannerDismissed"
+        class="sanctuary-panel"
+        style="margin-bottom: 12px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-color: rgba(243, 215, 125, 0.7); background: linear-gradient(135deg, rgba(217, 180, 74, 0.22), rgba(16, 185, 129, 0.22))"
+      >
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: #fcfaf2">
+          <i class="pi pi-download" style="color: #f3d77d"></i>
+          <span>نیا ورژن <strong>v{{ updateInfo.latestVersion }}</strong> دستیاب ہے! (موجودہ: v{{ APP_VERSION }})</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px">
+          <a
+            :href="updateInfo.releaseUrl"
+            target="_blank"
+            rel="noopener"
+            style="background: #f3d77d; color: #061814; padding: 5px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; text-decoration: none"
+          >
+            اپڈیٹ ڈاؤن لوڈ کریں
+          </a>
+          <button
+            type="button"
+            style="border: none; background: transparent; color: #c5d4ce; cursor: pointer; padding: 4px"
+            aria-label="بند کریں"
+            @click="updateBannerDismissed = true"
+          >
+            <i class="pi pi-times"></i>
+          </button>
+        </div>
+      </div>
+
       <div v-if="loading" style="min-height: 60vh; display: grid; place-items: center">
         <ProgressSpinner />
       </div>
@@ -563,6 +605,7 @@ onUnmounted(() => {
         :activeBackground="activeBackground"
         :bgMode="bgMode"
         :moods="moods"
+        :announcements="remoteAnnouncements"
         @open-in-swipe="openInSwipe"
         @start-category-swipe="startCategorySwipe"
         @start-mood-swipe="startMoodSwipe"
@@ -573,6 +616,7 @@ onUnmounted(() => {
         @open-share="openShare"
         @select-background="handleSelectBackground"
         @set-bg-mode="handleSetBgMode"
+        @notify="(msg) => toast.add({ ...msg, life: 2600 })"
       />
 
       <FavoritesView

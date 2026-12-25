@@ -631,6 +631,10 @@ body {
   border: 1px solid var(--glass-border);
 }
 
+.dash-subnav.four-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .dash-subnav-btn {
   border: none;
   background: transparent;

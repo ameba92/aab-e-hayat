@@ -7,11 +7,14 @@
 
 **A serene, 100% offline, completely free & ad-free Islamic Android companion designed to bring the timeless guidance of the Holy Quran into everyday life.**
 
-[![Download Beta APK](https://img.shields.io/badge/Download%20Android%20APK-v2.1.0--beta%20(20%20MB)-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ameba92/aab-e-hayat/releases/download/v2.1.0-beta/Aab-e-Hayat-2.1.0-arm64.apk)
+[![Download Beta APK](https://img.shields.io/badge/Download%20Android%20APK-v2.2.0--beta-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ameba92/aab-e-hayat/releases/download/v2.2.0-beta/Aab-e-Hayat-2.2.0-arm64.apk)
 &nbsp;
-[![Direct Repo APK](https://img.shields.io/badge/Direct%20APK%20Mirror-releases%2FAab--e--Hayat.apk-D4AF37?style=for-the-badge&logo=github&logoColor=white)](releases/Aab-e-Hayat-2.1.0-arm64.apk)
+[![Official Landing Page](https://img.shields.io/badge/Website-ameba92.github.io%2Faab--e--hayat-059669?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ameba92.github.io/aab-e-hayat/)
+&nbsp;
+[![Direct Repo APK](https://img.shields.io/badge/Direct%20APK%20Mirror-releases%2FAab--e--Hayat.apk-D4AF37?style=for-the-badge&logo=github&logoColor=white)](releases/Aab-e-Hayat-2.2.0-arm64.apk)
 
-[![Status](https://img.shields.io/badge/Release-v2.1.0--beta-D4AF37?style=flat-square)](https://github.com/ameba92/aab-e-hayat/releases/tag/v2.1.0-beta)
+[![Status](https://img.shields.io/badge/Release-v2.2.0--beta-D4AF37?style=flat-square)](https://github.com/ameba92/aab-e-hayat/releases/tag/v2.2.0-beta)
+[![Live Stats](https://img.shields.io/badge/Webmaster-Live%20Install%20Stats-10B981?style=flat-square)](https://ameba92.github.io/aab-e-hayat/webmaster.html)
 [![100% Offline](https://img.shields.io/badge/Works-100%25%20Offline-059669?style=flat-square)](#)
 [![Zero Ads](https://img.shields.io/badge/Ads-None%20%E2%80%A2%20Free%20Forever-10B981?style=flat-square)](#)
 [![Android](https://img.shields.io/badge/Android-7.0%2B%20(ARM64)-3DDC84?logo=android&style=flat-square)](#)
@@ -28,17 +31,18 @@ Instead of cluttered menus, distracting pop-up ads, or walls of dense text, **Aa
 
 Whether you want to control your anger, honor your parents, maintain honesty in business, find comfort during moments of despair, check accurate prayer times with real Azan alerts, find the exact Qibla direction, or do quiet Zikr on a digital Tasbeeh — **Aab-e-Hayat brings it all together in one private, lightweight, 100% offline companion.**
 
-> **Public Beta (`v2.1.0-beta`):** Aab-e-Hayat is currently in open Android Beta testing. Install it, experience it in your daily routine, and share your feedback or suggestions via [GitHub Issues](https://github.com/ameba92/aab-e-hayat/issues) so we can continue improving it together.
+> **Public Beta (`v2.2.0-beta`):** Aab-e-Hayat is in open Android Beta testing. Visit the **[Official App Page](https://ameba92.github.io/aab-e-hayat/)**, install it, and share your feedback or suggestions via the in-app **Beta Feedback** buttons or [GitHub Issues](https://github.com/ameba92/aab-e-hayat/issues).
 
 ---
 
 ## 📥 Download & Install (Android)
 
-Anyone can download and install the complete signed Android APK directly — **no internet connection is needed after installation:**
+Anyone can download and install the complete signed Android APK directly — **all 100 commandments, backgrounds, fonts, Qibla compass, and Azan alarms work offline immediately:**
 
 1. **Download the APK:**
-   - **Recommended (GitHub Release):** [Download Aab-e-Hayat-2.1.0-arm64.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.1.0-beta/Aab-e-Hayat-2.1.0-arm64.apk)
-   - **Direct Repository Copy:** [releases/Aab-e-Hayat-2.1.0-arm64.apk](releases/Aab-e-Hayat-2.1.0-arm64.apk) *(click **View raw** / Download)*
+   - **Recommended (GitHub Release):** [Download Aab-e-Hayat-2.2.0-arm64.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.2.0-beta/Aab-e-Hayat-2.2.0-arm64.apk)
+   - **Direct Repository Copy:** [releases/Aab-e-Hayat-2.2.0-arm64.apk](releases/Aab-e-Hayat-2.2.0-arm64.apk) *(click **View raw** / Download)*
+   - **Official Website:** [ameba92.github.io/aab-e-hayat](https://ameba92.github.io/aab-e-hayat/)
 2. Open the downloaded `.apk` file on your Android phone (Android 7.0 or newer).
 3. If prompted, allow **"Install from this source"** in Android settings and tap **Install**.
 4. Open **آبِ حیات** — everything works immediately offline!
@@ -85,9 +89,10 @@ Anyone can download and install the complete signed Android APK directly — **n
 - **Ramadan Sehri & Iftar Mode (`رمضان سحر/افطار`):** Live countdown to Sehri Ends or Iftar, with Arabic & Urdu Sehri and Iftar Duas.
 - **Haptic Digital Tasbeeh (`تسبیح کاؤنٹر`):** 6 beloved Zikr presets (`سُبْحَانَ اللَّهِ`, `الْحَمْدُ لِلَّهِ`, `اللَّهُ أَكْبَرُ`, `أَسْتَغْفِرُ اللَّهَ`, `لَا إِلَٰهَ إِلَّا اللَّهُ`, `دُرودِ پاک ﷺ`) with a smooth circular progress tap-ring, gentle vibration per bead, cycle tracking, and lifetime counter.
 
-### 📊 Personal Spiritual Dashboard (`ڈیش بورڈ`)
+### 📊 Personal Spiritual Dashboard & Push Center (`ڈیش بورڈ`)
 - **4 Top Quick-Summary Cards:** Instantly view your Favorites, Practiced count, Studied/Notes count, and overall Completion % alongside your daily reading streak (`مسلسل دن`).
 - **Mood & Situation Finder (`آج کی کیفیت`):** Feeling angry, anxious, worried about sustenance, or seeking family harmony? Tap your current mood to immediately open the exact Quranic commandments that speak to your heart.
+- **Push Notifications, Daily Reminder & Announcements Inbox (`نوٹیفکیشن`):** Schedule a daily morning Quranic commandment reminder at your preferred time, receive future announcements & Ramadan messages, send a quick Test Push, get automatic **In-App Update Banners (`نیا ورژن دستیاب ہے`)**, and share feedback in 1 tap via GitHub Issues, Email, or WhatsApp.
 - **Complete Searchable Index:** Search all 100 commandments by keyword, Surah name, number, or your own notes.
 
 ---
@@ -104,19 +109,34 @@ Anyone can download and install the complete signed Android APK directly — **n
 
 ## 🔒 Privacy & Transparency
 
-- **100% Private & Local:** Your favorites, notes, reading progress, and prayer settings never leave your device.
-- **Zero Ads & Zero Trackers:** No analytics SDKs, no logins, no subscriptions.
-- **Minimal Permissions:** Location is used strictly on-device for Namaz timings and Qibla direction; Notifications/Alarms are used strictly for your enabled prayer alerts.
+- **100% Private & Local:** Your favorites, notes, reading progress, GPS location, and prayer settings never leave your device.
+- **Privacy-First Anonymous Install Counter:** To understand overall community adoption, the app sends only a simple anonymous install & daily-open counter increment (no device IDs, no personal data, no ads, no third-party ad trackers).
+- **Minimal Permissions:** Location is used strictly on-device for Namaz timings and Qibla direction; Notifications/Alarms are used strictly for your enabled prayer alerts, daily reminders, and app announcements.
 
 ---
 
 <details>
-<summary><strong>🛠️ For Developers: Tech Stack & Building from Source</strong></summary>
+<summary><strong>🛠️ For Developers & Webmasters: Tech Stack, FCM Push Setup & Live Analytics</strong></summary>
+
+### Live Webmaster & Install Dashboard
+- **Public Landing Page (SEO / Open Graph / Schema.org):** https://ameba92.github.io/aab-e-hayat/
+- **Live Webmaster & Install Analytics:** https://ameba92.github.io/aab-e-hayat/webmaster.html
+- **Sitemap:** `https://ameba92.github.io/aab-e-hayat/sitemap.xml` (ready for Google Search Console & Bing Webmaster Tools)
+
+### Activating Live Firebase Cloud Messaging (FCM) Broadcasts
+The Android app (`com.aabehayat.ahkam`) already includes the Firebase Messaging SDK, `AabEHayatFirebaseMessagingService`, notification channels, and automatic topic subscriptions (`all_users`, `beta_testers`, `ramadan_alerts`). To activate live Firebase pushes:
+1. Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com) and register Android app `com.aabehayat.ahkam`.
+2. Download `google-services.json` and place it at:
+   `mobile-android/src-tauri/gen/android/app/google-services.json`
+3. Rebuild the Android APK — Gradle automatically detects `google-services.json` and activates the `com.google.gms.google-services` plugin.
+4. Send broadcasts anytime from **Firebase Console → Messaging** targeting topic `all_users`, `beta_testers`, or `ramadan_alerts`.
+
+*(Even before adding `google-services.json`, you can broadcast in-app announcements and update banners to all users immediately by editing `announcements/feed.json`.)*
 
 ### Stack
 - **Core / Offline Engine:** Rust + Tauri v2 (`mobile-android/`) & Axum (`src/main.rs` for desktop web mode)
 - **UI Framework:** Vue 3 + PrimeVue 4 (Custom Emerald & Gold Aura theme)
-- **Native Android Bridges:** Kotlin (`MainActivity.kt`, `QiblaSensorManager.kt`, `PrayerAlarmReceiver.kt`, `BootCompletedReceiver.kt`, `AabEHayatWidgetProvider.kt`)
+- **Native Android Bridges:** Kotlin (`MainActivity.kt`, `QiblaSensorManager.kt`, `PrayerAlarmReceiver.kt`, `PushNotificationManager.kt`, `AabEHayatFirebaseMessagingService.kt`, `BootCompletedReceiver.kt`, `AabEHayatWidgetProvider.kt`)
 
 ### Build Frontend
 ```bash

@@ -41,6 +41,8 @@ class MainActivity : TauriActivity(), TextToSpeech.OnInitListener {
 
     WindowCompat.setDecorFitsSystemWindows(window, true)
     PrayerAlarmReceiver.ensureChannel(this)
+    PushNotificationManager.restoreAllPushSchedules(this)
+    AabEHayatFirebaseMessagingService.syncTopics(this, PushNotificationManager.isRemotePushEnabled(this))
     tts = TextToSpeech(this, this)
 
     qiblaSensor = QiblaSensorManager(this) { heading, accuracy, declination, source ->
@@ -392,6 +394,57 @@ class AabEHayatBridge(private val activity: MainActivity) {
       requestNotificationPermission()
       PrayerAlarmReceiver.showPrayerNotification(activity, 2999, title, body)
     }
+  }
+
+  @JavascriptInterface
+  fun configurePushNotifications(remoteEnabled: Boolean, dailyEnabled: Boolean, dailyHour: Int, dailyMinute: Int) {
+    PushNotificationManager.setRemotePushEnabled(activity, remoteEnabled)
+    PushNotificationManager.scheduleDailyHukmReminder(activity, dailyEnabled, dailyHour, dailyMinute)
+    AabEHayatFirebaseMessagingService.syncTopics(activity, remoteEnabled)
+  }
+
+  @JavascriptInterface
+  fun getFcmStatus(): String {
+    return AabEHayatFirebaseMessagingService.getStatusJson(activity)
+  }
+
+  @JavascriptInterface
+  fun getFcmInbox(): String {
+    val prefs = activity.getSharedPreferences(PushNotificationManager.PREFS, Context.MODE_PRIVATE)
+    return prefs.getString(AabEHayatFirebaseMessagingService.KEY_FCM_INBOX, "[]") ?: "[]"
+  }
+
+  @JavascriptInterface
+  fun checkPushAnnouncementsNow() {
+    PushNotificationManager.checkRemoteAnnouncementsNow(activity, false) { status ->
+      activity.runOnUiThread {
+        activity.appWebView?.evaluateJavascript(
+          "window.__onPushSyncResult && window.__onPushSyncResult('$status');",
+          null
+        )
+      }
+    }
+  }
+
+  @JavascriptInterface
+  fun sendTestPushNotification() {
+    activity.runOnUiThread {
+      requestNotificationPermission()
+      PushNotificationManager.showPushNotification(
+        context = activity,
+        channelId = PushNotificationManager.CHANNEL_REMOTE,
+        notifId = 3999,
+        title = "آبِ حیات — پش نوٹیفکیشن فعال ہے ✓",
+        body = "آپ کو مستقبل کی تمام اہم اپڈیٹس، اسلامی اعلانات اور روزانہ حکمِ روز بروقت موصول ہوں گے۔",
+        actionUrl = null
+      )
+    }
+  }
+
+  @JavascriptInterface
+  fun getCachedAnnouncements(): String {
+    val prefs = activity.getSharedPreferences(PushNotificationManager.PREFS, Context.MODE_PRIVATE)
+    return prefs.getString(PushNotificationManager.KEY_CACHED_FEED, "") ?: ""
   }
 
   @JavascriptInterface

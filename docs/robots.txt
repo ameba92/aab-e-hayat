@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /webmaster.html
+
+Sitemap: https://ameba92.github.io/aab-e-hayat/sitemap.xml
