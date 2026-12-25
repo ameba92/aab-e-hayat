@@ -19,9 +19,10 @@
 *.apk.idsig
 *.aab
 
-# Private signing keystores & local user runtime state (NEVER commit!)
+# Private signing keystores, Firebase config & local user runtime state (NEVER commit!)
 *.keystore
 *.jks
+google-services.json
 /data/user_state.json
 /promo/*.html
 
