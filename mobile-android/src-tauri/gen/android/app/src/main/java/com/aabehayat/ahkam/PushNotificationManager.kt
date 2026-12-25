@@ -301,8 +301,8 @@ class DailyHukmReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
     val widgetPrefs = context.getSharedPreferences(AabEHayatWidgetProvider.WIDGET_PREFS, Context.MODE_PRIVATE)
     val dailyId = widgetPrefs.getInt("daily_id", 1)
-    val textUr = widgetPrefs.getString("daily_text_ur", "گفتگو کے دوران بدتمیزی نہ کیا کرو۔")
-      ?: "گفتگو کے دوران بدتمیزی نہ کیا کرو۔"
+    val textUr = widgetPrefs.getString("daily_text_ur", "لوگوں سے اچھی بات کہو")
+      ?: "لوگوں سے اچھی بات کہو"
     val refUr = widgetPrefs.getString("daily_ref_ur", "سورۃ البقرۃ، آیت 83")
       ?: "سورۃ البقرۃ، آیت 83"
 

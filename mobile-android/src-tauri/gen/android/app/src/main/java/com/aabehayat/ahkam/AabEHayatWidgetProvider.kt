@@ -55,8 +55,8 @@ class AabEHayatWidgetProvider : AppWidgetProvider() {
     ) {
       val prefs = context.getSharedPreferences(WIDGET_PREFS, Context.MODE_PRIVATE)
       val dailyId = prefs.getInt("daily_id", 1)
-      val textUr = prefs.getString("daily_text_ur", "گفتگو کے دوران بدتمیزی نہ کیا کرو۔")
-        ?: "گفتگو کے دوران بدتمیزی نہ کیا کرو۔"
+      val textUr = prefs.getString("daily_text_ur", "لوگوں سے اچھی بات کہو")
+        ?: "لوگوں سے اچھی بات کہو"
       val refUr = prefs.getString("daily_ref_ur", "سورۃ البقرۃ، آیت 83")
         ?: "سورۃ البقرۃ، آیت 83"
       val nextPrayer = prefs.getString("next_prayer_label", "اوقاتِ نماز")
