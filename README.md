@@ -1,30 +1,49 @@
 <div align="center">
 
-<img src="docs/screenshots/app-icon.png" alt="Aab-e-Hayat App Icon" width="136" />
+<img src="docs/screenshots/app-icon.png" alt="Aab-e-Hayat App Icon" width="144" />
 
 # آبِ حیات — Aab-e-Hayat
-### **احکامِ قرآن 100** • *100 Direct Quranic Commandments in Urdu*
+### **احکامِ قرآن 100** • *100 Direct Commandments of the Holy Quran in Urdu*
 
-**A 100% offline-first Rust + Tauri v2 + Vue 3 + PrimeVue 4 Android & Web Spiritual Companion**
+**A serene, 100% offline, completely free & ad-free Islamic Android companion designed to bring the timeless guidance of the Holy Quran into everyday life.**
+
+[![Download Beta APK](https://img.shields.io/badge/Download%20Android%20APK-v2.1.0--beta%20(20%20MB)-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ameba92/aab-e-hayat/releases/download/v2.1.0-beta/Aab-e-Hayat-2.1.0-arm64.apk)
+&nbsp;
+[![Direct Repo APK](https://img.shields.io/badge/Direct%20APK%20Mirror-releases%2FAab--e--Hayat.apk-D4AF37?style=for-the-badge&logo=github&logoColor=white)](releases/Aab-e-Hayat-2.1.0-arm64.apk)
 
 [![Status](https://img.shields.io/badge/Release-v2.1.0--beta-D4AF37?style=flat-square)](https://github.com/ameba92/aab-e-hayat/releases/tag/v2.1.0-beta)
-[![Rust](https://img.shields.io/badge/Rust-1.96%2B-orange?logo=rust&style=flat-square)](https://www.rust-lang.org/)
-[![Tauri v2](https://img.shields.io/badge/Tauri-v2%20Android-24C8DB?logo=tauri&style=flat-square)](https://v2.tauri.app/)
-[![Vue 3](https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vuedotjs&style=flat-square)](https://vuejs.org/)
-[![PrimeVue 4](https://img.shields.io/badge/PrimeVue-4%20Aura-10B981&style=flat-square)](https://primevue.org/)
-[![Android](https://img.shields.io/badge/Android-API%2024%2B%20ARM64-3DDC84?logo=android&style=flat-square)](https://developer.android.com/)
-
-> **Public Beta Notice (`v2.0.0-beta`):** Aab-e-Hayat is currently in **Android Beta Testing**. Feedback, bug reports, and feature suggestions are warmly welcomed via GitHub Issues!
+[![100% Offline](https://img.shields.io/badge/Works-100%25%20Offline-059669?style=flat-square)](#)
+[![Zero Ads](https://img.shields.io/badge/Ads-None%20%E2%80%A2%20Free%20Forever-10B981?style=flat-square)](#)
+[![Android](https://img.shields.io/badge/Android-7.0%2B%20(ARM64)-3DDC84?logo=android&style=flat-square)](#)
 
 </div>
 
 ---
 
-## 📖 Introduction
+## 🌿 About آبِ حیات (Aab-e-Hayat)
 
-**آبِ حیات (Aab-e-Hayat — احکامِ قرآن 100)** brings together **100 essential, actionable commandments from the Holy Quran** in clear, refined **Urdu Nastaliq** alongside verified Surah & Ayah references and optional Quranic Arabic highlights — crafted into a tranquil, distraction-free mobile & desktop experience.
+In the rush of daily life, we often long for a quiet moment to reconnect with the direct words and practical commandments of Allah Almighty. **آبِ حیات (Aab-e-Hayat — احکامِ قرآن 100)** was created with one heartfelt purpose: **to make the 100 core, practical commandments of the Holy Quran effortless to read, reflect upon, practice, and share every single day.**
 
-Built with **Rust** at its core (embedded inside the Android APK via **Tauri v2** and runnable locally as a standalone **Axum** web server), the app operates **100% offline** with zero ads, zero tracking, and zero external backend requirements.
+Instead of cluttered menus, distracting pop-up ads, or walls of dense text, **Aab-e-Hayat** presents **one Quranic commandment per page** in graceful **Urdu Nastaliq** calligraphy with its verified Surah and Ayah reference — surrounded by calm, bespoke Islamic artwork so every swipe feels peaceful and meaningful.
+
+Whether you want to control your anger, honor your parents, maintain honesty in business, find comfort during moments of despair, check accurate prayer times with real Azan alerts, find the exact Qibla direction, or do quiet Zikr on a digital Tasbeeh — **Aab-e-Hayat brings it all together in one private, lightweight, 100% offline companion.**
+
+> **Public Beta (`v2.1.0-beta`):** Aab-e-Hayat is currently in open Android Beta testing. Install it, experience it in your daily routine, and share your feedback or suggestions via [GitHub Issues](https://github.com/ameba92/aab-e-hayat/issues) so we can continue improving it together.
+
+---
+
+## 📥 Download & Install (Android)
+
+Anyone can download and install the complete signed Android APK directly — **no internet connection is needed after installation:**
+
+1. **Download the APK:**
+   - **Recommended (GitHub Release):** [Download Aab-e-Hayat-2.1.0-arm64.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.1.0-beta/Aab-e-Hayat-2.1.0-arm64.apk)
+   - **Direct Repository Copy:** [releases/Aab-e-Hayat-2.1.0-arm64.apk](releases/Aab-e-Hayat-2.1.0-arm64.apk) *(click **View raw** / Download)*
+2. Open the downloaded `.apk` file on your Android phone (Android 7.0 or newer).
+3. If prompted, allow **"Install from this source"** in Android settings and tap **Install**.
+4. Open **آبِ حیات** — everything works immediately offline!
+
+*(Optional: Long-press your Android home screen → **Widgets** → **آبِ حیات — حکمِ روز و نماز** to pin today's Quranic Commandment and Next Prayer right on your home screen.)*
 
 ---
 
@@ -38,9 +57,42 @@ Built with **Rust** at its core (embedded inside the Android APK via **Tauri v2*
 
 ---
 
-## 🎨 Visual Atmosphere Showcase
+## ✨ What's Inside Aab-e-Hayat
 
-Every single commandment (`#1` through `#100`) features its own **thematically matched, unique WebP background** (`bg-001.webp` – `bg-100.webp`) alongside three curated Sanctuary themes:
+### 📖 100 Quranic Commandments (`احکام`)
+- **One Commandment Per Page:** Read calmly without clutter — swipe left or right, or tap **اگلا حکم** / **پچھلا حکم**, jump to any number (`#1`–`#100`), or discover a random commandment.
+- **100 Unique Atmospheric Backgrounds:** Every single commandment has its own matching Islamic scene, plus 3 classic Sanctuary themes you can switch to anytime.
+- **Crisp Offline Urdu Calligraphy:** Works in complete airplane mode with bundled **Noto Nastaliq Urdu** & **Amiri** typography.
+- **Optional Arabic Ayah Highlight (`عربی`):** Clean Urdu view by default, with a 1-tap toggle to display the original Quranic Arabic phrase above the Urdu commandment.
+- **Audio Narration:** Tap the speaker icon on any commandment to listen to the Urdu narration (and Arabic Ayah when enabled).
+- **Personal Growth Tools:** Save your **Favorites (`پسندیدہ`)**, check off **"آج عمل کیا" (Practiced Today)**, and write **Private Reflection Notes (`ذاتی نوٹ`)** stored safely on your own device.
+
+### 🎨 Calligraphic Social Share Studio (`شیئر اسٹوڈیو`)
+- Turn any Quranic commandment into a ready-to-share **Story (`9:16`)** or **Square Post (`1:1`)** poster featuring its background artwork, Arabic Ayah, Urdu Nastaliq text, Surah & Ayah reference, and the **آبِ حیات** watermark.
+- Share **both the poster image and the formatted Urdu + Arabic caption together** in one tap directly to **WhatsApp, Instagram, Facebook, Telegram, X**, or save it to your gallery.
+
+### 🕌 Offline Namaz Timings & Real Azan Alarms (`نماز`)
+- **Accurate Daily Prayer Schedule:** Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha with a live countdown to the next prayer.
+- **Custom Offline Azan Voices:** Choose between **Makkah (Masjid al-Haram)**, **Madinah (Masjid an-Nabawi)**, **Sheikh Mishary Alafasy**, or your phone's default alarm — with live in-app preview.
+- **Your Location, Your Fiqh:** Use 1-tap **Auto GPS**, choose from **45+ built-in cities**, or enter custom coordinates; supports **Karachi**, **MWL**, **Umm al-Qura**, **ISNA**, and **Egypt** methods with **Hanafi** & **Shafi'i** Asr options.
+- **Reliable Exact Alarms:** Uses Android's alarm clock scheduling so prayer alerts ring on time (even after restarting your phone), plus a built-in **5-Second Test Azan** button.
+
+### 🧭 True-North Qibla Direction Finder (`قبلہ`)
+- Uses your phone's native True-North compass with automatic magnetic declination correction and tilt stability.
+- Shows clear Urdu turn guidance (*"دائیں / بائیں گھمائیں"*), exact Kaaba bearing & distance (`km`), live calibration warning if magnets are nearby, and a **live daytime Sun marker (`☀`)** so you can visually cross-check the compass against the real sun in the sky.
+
+### 🌙 Ramadan & Digital Tasbeeh Companion
+- **Ramadan Sehri & Iftar Mode (`رمضان سحر/افطار`):** Live countdown to Sehri Ends or Iftar, with Arabic & Urdu Sehri and Iftar Duas.
+- **Haptic Digital Tasbeeh (`تسبیح کاؤنٹر`):** 6 beloved Zikr presets (`سُبْحَانَ اللَّهِ`, `الْحَمْدُ لِلَّهِ`, `اللَّهُ أَكْبَرُ`, `أَسْتَغْفِرُ اللَّهَ`, `لَا إِلَٰهَ إِلَّا اللَّهُ`, `دُرودِ پاک ﷺ`) with a smooth circular progress tap-ring, gentle vibration per bead, cycle tracking, and lifetime counter.
+
+### 📊 Personal Spiritual Dashboard (`ڈیش بورڈ`)
+- **4 Top Quick-Summary Cards:** Instantly view your Favorites, Practiced count, Studied/Notes count, and overall Completion % alongside your daily reading streak (`مسلسل دن`).
+- **Mood & Situation Finder (`آج کی کیفیت`):** Feeling angry, anxious, worried about sustenance, or seeking family harmony? Tap your current mood to immediately open the exact Quranic commandments that speak to your heart.
+- **Complete Searchable Index:** Search all 100 commandments by keyword, Surah name, number, or your own notes.
+
+---
+
+## 🎨 Atmospheric Themes Preview
 
 <p align="center">
   <img src="docs/screenshots/theme-emerald-sanctuary.jpg" alt="Emerald Sanctuary Theme" width="31%" />
@@ -50,128 +102,46 @@ Every single commandment (`#1` through `#100`) features its own **thematically m
 
 ---
 
-## ✨ Key Features
+## 🔒 Privacy & Transparency
 
-### 1. احکام — One Commandment Per Page (Swipe Reader)
-- **Single-Viewport Mobile Design:** Smooth left/right touch swipe physics, visible **`اگلا حکم`** / **`پچھلا حکم`** navigation buttons, and instant jump (`#1`–`#100`) or random shuffle (`R`).
-- **100 Unique Backgrounds:** Each commandment loads its own vibrant, context-matched background image with automatic neighbor preloading.
-- **Optional Arabic Ayah Highlight (`عربی`):** Cleanly disabled by default for uncluttered Urdu reading, with a 1-tap toggle to display the Quranic Arabic phrase in calligraphic **Amiri** script.
-- **Practice Tracker (`آج عمل کیا`) & Private Notes (`ذاتی نوٹ`):** Mark commandments you practiced today and jot private Urdu/English reflections persisted natively on-device.
-
-### 2. شیئر اسٹوڈیو — Calligraphic Poster & Social Media Share Studio
-- Renders crisp **1080×1920 Story (9:16)** and **1080×1080 Square (1:1)** PNG posters on-device featuring:
-  - The commandment's unique background artwork & double antique-gold frame
-  - Bismillah, **Arabic Ayah**, **Urdu Nastaliq Commandment**, and **Surah/Ayah Reference**
-  - Dedicated **bottom-left `Aab-e-Hayat • آبِ حیات | احکامِ قرآن 100` watermark** with app icon
-- **Native Android `FileProvider` Share Bridge (`MainActivity.kt`):** Shares **both the PNG poster AND the Urdu + Arabic text caption together** directly to **WhatsApp, Instagram, Facebook, Telegram, X**, or the Android system share sheet.
-
-### 3. نماز، رمضان اور تسبیح — Offline Namaz, Custom Real Azan, Ramadan & Digital Tasbeeh
-- **Offline Astronomical Solar Calculation:** Computes accurate Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha timings with a live next-prayer countdown timer.
-- **Custom Real Offline Azan Audio:** Choose between bundled offline **Makkah**, **Madinah**, **Sheikh Mishary Alafasy**, or system alarm sounds with live in-app preview.
-- **Flexible Location:** Supports **Auto GPS**, **45+ built-in cities**, and **manual Latitude/Longitude + UTC Offset**; Karachi / MWL / Umm al-Qura / ISNA / Egypt methods & Hanafi / Shafi'i Asr.
-- **Reliable Native Alarms (`AlarmManager.setAlarmClock`):** Per-prayer alarm toggles, configurable lead time (`0 / 5 / 10 / 15` mins), automatic reboot restoration (`BootCompletedReceiver.kt`), and a **5-Second Real Azan Alarm Test**.
-- **Ramadan Sehri & Iftar Mode (`رمضان سحر/افطار`):** Live Sehri/Iftar countdown with Arabic & Urdu Sehri/Iftar Duas.
-- **Digital Tasbeeh Companion (`تسبیح کاؤنٹر`):** 6 Zikr presets (`33`/`34`/`100`), radial SVG progress tap-ring, haptic pulse per bead, celebratory completion pulse, optional click tone, and persistent cycle/total counters.
-
-### 4. Android Home Screen Widget, Offline Fonts & Audio Narration
-- **4×2 Android Home Screen Widget (`AabEHayatWidgetProvider.kt`):** Glanceable emerald & gold widget displaying today's **حکمِ روز** and the next Namaz time right on your home screen.
-- **100% Offline Calligraphic Fonts:** Bundled local `.woff2` **Noto Nastaliq Urdu**, **Amiri**, and **Noto Naskh Arabic** fonts (`672 KB`) — renders identically in airplane mode.
-- **Audio Urdu / Arabic Narration:** Tap the speaker button on any commandment to hear Urdu narration (and optional Arabic Ayah) via Android's native `TextToSpeech` engine.
-
-### 4. قبلہ — True-North Native Android Qibla Compass (`QiblaSensorManager.kt`)
-- **Native Hardware-Fused Sensor (`TYPE_ROTATION_VECTOR` + Magnetometer fallback):** Replaces unreliable WebView orientation events with Android's native `SensorManager`, tilt-compensation, circular low-pass smoothing, and **`GeomagneticField` True-North magnetic declination correction**.
-- **Real-Time Calibration & Visual Sun Cross-Check:** Displays magnetometer accuracy status (with Figure-8 interference alert), live **daytime Sun azimuth marker (`☀`)** on the dial for instant sky verification, and a 1-tap **Google Qibla AR** check.
-- **Native Android GPS (`LocationManager`):** Reliable 1-tap GPS fix for both Qibla and Namaz timings.
-
-### 5. ڈیش بورڈ و پسندیدہ — Custom PrimeVue 4 Dashboard & Favorites
-- **Top 4 Clickable KPI Cards:** Favorites count, Practiced count, Studied/Notes count, and radial completion `Knob` + daily reflection streak (`مسلسل دن`).
-- **8 Mood / Situation Finder Chips (`آج کی کیفیت`):** Jump directly to curated Quranic decks for *غصہ و صبر*, *مایوسی و امید*, *والدین و خاندان*, *رزق و معاملات*, *معاشرہ و صلح*, *حق و انصاف*, *پاکیزگی و اخلاق*, and *ایمان و حکمت*.
-- **Favorites Collection (`پسندیدہ`):** Searchable favorites gallery with per-card background artwork, one-tap Share, and **Favorites-Only Swipe Mode**.
+- **100% Private & Local:** Your favorites, notes, reading progress, and prayer settings never leave your device.
+- **Zero Ads & Zero Trackers:** No analytics SDKs, no logins, no subscriptions.
+- **Minimal Permissions:** Location is used strictly on-device for Namaz timings and Qibla direction; Notifications/Alarms are used strictly for your enabled prayer alerts.
 
 ---
 
-## 🏗️ Architecture
+<details>
+<summary><strong>🛠️ For Developers: Tech Stack & Building from Source</strong></summary>
 
-```
-quran-100-ahkam/
-├── data/
-│   └── commandments.json         # All 100 Urdu commandments, Arabic ayahs, moods, references
-├── src/
-│   └── main.rs                   # Standalone Rust Axum web server (desktop/browser mode)
-├── frontend/                     # Vue 3 + PrimeVue 4 (Custom Emerald & Gold Aura preset)
-│   ├── public/backgrounds/cards/ # 100 unique compressed WebP backgrounds (bg-001..bg-100)
-│   └── src/
-│       ├── api.js                # Dual-mode bridge (Tauri IPC on Android / HTTP on Web)
-│       ├── utils/prayerTimes.js  # Offline astronomical Namaz & Qibla math engine
-│       └── components/
-│           ├── SwipeReader.vue
-│           ├── ShareStudioDialog.vue
-│           ├── PrayerTimesView.vue
-│           ├── QiblaView.vue
-│           ├── DashboardView.vue
-│           └── FavoritesView.vue
-├── mobile-android/               # Tauri v2 Android project
-│   └── src-tauri/
-│       ├── src/lib.rs            # Offline Rust IPC backend + native on-device persistence
-│       └── gen/android/.../
-│           ├── MainActivity.kt         # System insets, back handler, FileProvider Share bridge
-│           ├── PrayerAlarmReceiver.kt  # Exact AlarmManager.setAlarmClock notifications
-│           └── BootCompletedReceiver.kt # Restores daily alarms after phone reboot
-└── scripts/
-    └── build_100_backgrounds.py  # WebP background & Android adaptive icon pipeline
-```
+### Stack
+- **Core / Offline Engine:** Rust + Tauri v2 (`mobile-android/`) & Axum (`src/main.rs` for desktop web mode)
+- **UI Framework:** Vue 3 + PrimeVue 4 (Custom Emerald & Gold Aura theme)
+- **Native Android Bridges:** Kotlin (`MainActivity.kt`, `QiblaSensorManager.kt`, `PrayerAlarmReceiver.kt`, `BootCompletedReceiver.kt`, `AabEHayatWidgetProvider.kt`)
 
----
-
-## 🚀 Installation & Build Guide
-
-### Install Pre-Built Android APK
-Download or transfer `Aab-e-Hayat-2.1.0-arm64.apk` from [GitHub Releases](https://github.com/ameba92/aab-e-hayat/releases/latest) to your Android device (Android 7.0+ / API 24+, ARM64) or install via ADB:
-
-```powershell
-adb install -r Aab-e-Hayat-2.1.0-arm64.apk
-```
-
-### Build Frontend (Vue 3 + PrimeVue 4)
-```powershell
+### Build Frontend
+```bash
 cd frontend
 npm install
 npm run build
 ```
 
-### Build Signed Android APK (Tauri v2 + Rust)
-Requires **Rust** (`aarch64-linux-android` target), **JDK 17**, **Android SDK**, and **NDK 27**:
-
-```powershell
+### Build Android APK (requires Rust `aarch64-linux-android`, JDK 17, Android SDK & NDK)
+```bash
 cd mobile-android
 npm install
 npx tauri android build --apk --target aarch64
 ```
 
-Then zipalign and sign with Android `apksigner` (V2/V3 signature scheme).
-
-### Run Desktop Web Version (Rust Axum)
-```powershell
+### Run Desktop Web Version
+```bash
 cargo run --release
-# Opens on http://127.0.0.1:3080
+# Open http://127.0.0.1:3080
 ```
 
----
-
-## 🛡️ Android Security & Google Play Readiness
-
-- **Strict Release Security:** `android:usesCleartextTraffic="false"`, non-debuggable release binary, explicit `android:exported` declarations for Android 12–15, and 4KB zipaligned V2/V3 APK signing.
-- **Minimal Permissions:** Only requests location (for GPS Namaz/Qibla), notifications/alarms (for Namaz alerts), and vibration — zero access to contacts, SMS, call logs, camera, or microphone.
-- **Google Play Distribution:** Sideloaded APKs signed with a local keystore always display Google Play Protect's unknown-developer scan notice on Android. Publishing an `.aab` bundle (`npx tauri android build --aab`) via **Google Play Console** (even on an *Internal Testing* track) registers the app with Google Play App Signing so installs proceed smoothly without unknown-developer warnings.
-
----
-
-## 📜 Source Attribution
-
-The 100 Quranic Commandments Urdu compilation is based on *"Quran Ke 100 Ahkamat | By Meraj Afzaly"* (Markaz e Afzaliya), cross-checked against the Holy Quran for Surah & Ayah accuracy.
+</details>
 
 ---
 
 <div align="center">
-  <sub>Built with Rust, Tauri v2, Vue 3 & PrimeVue 4 • <strong>آبِ حیات — احکامِ قرآن 100</strong></sub>
+  <sub><strong>آبِ حیات — احکامِ قرآن 100</strong> • Free, Offline & Built as Sadaqah Jariyah</sub>
 </div>

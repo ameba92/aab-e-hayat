@@ -15,6 +15,7 @@
 /mobile-android/src-tauri/gen/android/app/src/main/jniLibs/
 /mobile-android/src-tauri/gen/android/local.properties
 *.apk
+!releases/*.apk
 *.apk.idsig
 *.aab
 
