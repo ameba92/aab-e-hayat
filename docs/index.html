@@ -76,6 +76,8 @@
       --muted: #9bc0b4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 78px; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background:
@@ -382,12 +384,32 @@
 
     <section id="install">
       <div class="section-head">
-        <h2>How to Install on Android</h2>
+        <h2>Download &amp; Install on Android</h2>
         <p>Android 7.0+ • Choose ARM Universal (all devices), ARM-v8 (64-bit), or ARM-v7 (32-bit)</p>
       </div>
       <div class="steps-box">
+        <div class="cta-row" style="margin-bottom: 24px;">
+          <a
+            class="btn-primary"
+            href="https://github.com/ameba92/aab-e-hayat/releases/download/v2.2.0-beta/Aab-e-Hayat-2.2.0-arm-universal.apk"
+          >
+            ⬇️ ARM Universal APK (35 MB • Recommended)
+          </a>
+          <a
+            class="btn-secondary"
+            href="https://github.com/ameba92/aab-e-hayat/releases/download/v2.2.0-beta/Aab-e-Hayat-2.2.0-arm-v8.apk"
+          >
+            📱 ARM-v8 • 64-bit (20 MB)
+          </a>
+          <a
+            class="btn-secondary"
+            href="https://github.com/ameba92/aab-e-hayat/releases/download/v2.2.0-beta/Aab-e-Hayat-2.2.0-arm-v7.apk"
+          >
+            📱 ARM-v7 • 32-bit (17.5 MB)
+          </a>
+        </div>
         <ol>
-          <li>Tap <strong>Download ARM Universal APK</strong> above (or pick <strong>ARM-v8</strong> for modern 64-bit / <strong>ARM-v7</strong> for older 32-bit phones).</li>
+          <li>Tap your preferred <strong>Download APK</strong> button above (pick <strong>ARM Universal</strong> if you're unsure).</li>
           <li>Open the downloaded <code>Aab-e-Hayat-2.2.0-*.apk</code> file on your phone.</li>
           <li>If Android prompts for unknown apps, enable <strong>Install from this source</strong> and tap <strong>Install</strong>.</li>
           <li>Launch <strong>آبِ حیات</strong> — all 100 commandments, backgrounds, fonts, Azan voices, and Qibla compass work offline!</li>
