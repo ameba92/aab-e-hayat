@@ -8,7 +8,8 @@ import { CITIES } from '../utils/prayerTimes'
 const props = defineProps({
   visible: { type: Boolean, default: false },
   location: { type: Object, required: true },
-  fontScale: { type: Number, default: 1.0 }
+  fontScale: { type: Number, default: 1.0 },
+  uiTheme: { type: String, default: 'primevue' }
 })
 
 const emit = defineEmits([
@@ -16,6 +17,7 @@ const emit = defineEmits([
   'update-location',
   'detect-gps',
   'update-font-scale',
+  'update-ui-theme',
   'finish'
 ])
 
@@ -161,6 +163,25 @@ function finishOnboarding() {
           :severity="Math.abs(fontScale - opt.value) < 0.05 ? 'warn' : 'secondary'"
           :outlined="Math.abs(fontScale - opt.value) >= 0.05"
           @click="emit('update-font-scale', opt.value)"
+        />
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px">
+        <Button
+          label="زمرد محراب (ڈارک)"
+          icon="pi pi-moon"
+          size="small"
+          :severity="uiTheme !== 'midone' ? 'warn' : 'secondary'"
+          :outlined="uiTheme === 'midone'"
+          @click="emit('update-ui-theme', 'primevue')"
+        />
+        <Button
+          label="میڈون کلین (روشن)"
+          icon="pi pi-sun"
+          size="small"
+          :severity="uiTheme === 'midone' ? 'warn' : 'secondary'"
+          :outlined="uiTheme !== 'midone'"
+          @click="emit('update-ui-theme', 'midone')"
         />
       </div>
 

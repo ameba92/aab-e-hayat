@@ -1560,3 +1560,285 @@ html[dir='rtl'] .p-paginator-last svg {
 .worship-shortcuts {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+
+
+/* ==================== v2.6.0 THEME SWITCHER & MIDONE CLEAN DAYLIGHT ==================== */
+.theme-toggle-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(243, 215, 125, 0.38);
+  background: rgba(217, 180, 74, 0.16);
+  color: var(--gold-soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+.theme-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.theme-pick-card {
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(5, 22, 18, 0.58);
+  color: var(--text-primary);
+  border-radius: 16px;
+  padding: 12px;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.theme-pick-card.active {
+  border-color: var(--gold-soft);
+  box-shadow: 0 0 0 1px var(--gold-soft);
+}
+
+.theme-pick-card strong { font-size: 0.88rem; }
+.theme-pick-card span { font-size: 0.72rem; color: var(--text-muted); }
+
+.theme-swatch {
+  width: 100%;
+  height: 34px;
+  border-radius: 10px;
+  margin-bottom: 2px;
+}
+
+.swatch-primevue {
+  background: linear-gradient(135deg, #042019, #0c4a3a 60%, #d4af37);
+  border: 1px solid rgba(243, 215, 125, 0.6);
+}
+
+.swatch-midone {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 58%, #1e3a5f 100%);
+  border: 1px solid #94a3b8;
+}
+
+/* Midone Clean Daylight Skin (Pure CSS tokens, zero asset overhead) */
+[data-ui-theme='midone'] {
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --gold-soft: #0f766e;
+  --glass-bg: #ffffff;
+  --glass-bg-card: rgba(255, 255, 255, 0.94);
+  --glass-border: #cbd5e1;
+  color: #0f172a;
+}
+
+[data-ui-theme='midone'] .bg-overlay {
+  background: linear-gradient(180deg, rgba(238, 242, 246, 0.9) 0%, rgba(248, 250, 252, 0.94) 100%) !important;
+}
+
+[data-ui-theme='midone'] .top-nav-wrap {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+[data-ui-theme='midone'] .brand-title {
+  color: #1e3a5f !important;
+}
+
+[data-ui-theme='midone'] .brand-sub {
+  color: #64748b !important;
+}
+
+[data-ui-theme='midone'] .nav-pill {
+  color: #475569 !important;
+}
+
+[data-ui-theme='midone'] .nav-pill.active {
+  background: #1e3a5f !important;
+  color: #ffffff !important;
+}
+
+[data-ui-theme='midone'] .theme-toggle-btn {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+[data-ui-theme='midone'] .bg-switcher {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+[data-ui-theme='midone'] .bg-mode-btn {
+  background: #e2e8f0;
+  color: #1e3a5f;
+  border-color: #cbd5e1;
+}
+
+[data-ui-theme='midone'] .sanctuary-panel,
+[data-ui-theme='midone'] .kpi-card,
+[data-ui-theme='midone'] .commandment-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .card-with-bg {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.94) 100%),
+    var(--card-bg) center / cover no-repeat !important;
+}
+
+[data-ui-theme='midone'] .swipe-header-bar.design-a-bar {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+[data-ui-theme='midone'] .design-a-pill {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+[data-ui-theme='midone'] .design-a-counter {
+  color: #0f766e;
+}
+
+[data-ui-theme='midone'] .design-a-btn {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+[data-ui-theme='midone'] .design-a-btn.active,
+[data-ui-theme='midone'] .design-a-btn.jump-pill {
+  background: #1e3a5f;
+  border-color: #1e3a5f;
+  color: #ffffff;
+}
+
+[data-ui-theme='midone'] .commandment-urdu,
+[data-ui-theme='midone'] .hero-quote,
+[data-ui-theme='midone'] .section-title,
+[data-ui-theme='midone'] .tasbeeh-big-count,
+[data-ui-theme='midone'] .worship-arabic-text,
+[data-ui-theme='midone'] .dua-arabic {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+[data-ui-theme='midone'] .arabic-ayah-highlight,
+[data-ui-theme='midone'] .bismillah-accent,
+[data-ui-theme='midone'] .number-medallion,
+[data-ui-theme='midone'] .reference-ribbon,
+[data-ui-theme='midone'] .asma-arabic,
+[data-ui-theme='midone'] .tasbeeh-active-arabic,
+[data-ui-theme='midone'] .ramadan-big-time {
+  color: #0f766e !important;
+}
+
+[data-ui-theme='midone'] .reference-ribbon,
+[data-ui-theme='midone'] .number-medallion {
+  background: #f0fdfa !important;
+  border-color: #99f6e4 !important;
+}
+
+[data-ui-theme='midone'] .prayer-time-card,
+[data-ui-theme='midone'] .mood-chip,
+[data-ui-theme='midone'] .category-tile,
+[data-ui-theme='midone'] .azan-choice-pill,
+[data-ui-theme='midone'] .tasbeeh-preset-btn,
+[data-ui-theme='midone'] .asma-card,
+[data-ui-theme='midone'] .amal-pill,
+[data-ui-theme='midone'] .worship-shortcut-card,
+[data-ui-theme='midone'] .theme-pick-card,
+[data-ui-theme='midone'] .milestone-chip,
+[data-ui-theme='midone'] .fav-card {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .prayer-time-card.is-next,
+[data-ui-theme='midone'] .azan-choice-pill.active,
+[data-ui-theme='midone'] .tasbeeh-preset-btn.active,
+[data-ui-theme='midone'] .amal-pill.done,
+[data-ui-theme='midone'] .theme-pick-card.active,
+[data-ui-theme='midone'] .milestone-chip.unlocked {
+  background: #ecfdf5 !important;
+  border-color: #0f766e !important;
+  color: #065f46 !important;
+}
+
+[data-ui-theme='midone'] .dash-subnav-btn {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #475569 !important;
+}
+
+[data-ui-theme='midone'] .dash-subnav-btn.active {
+  background: #1e3a5f !important;
+  border-color: #1e3a5f !important;
+  color: #ffffff !important;
+}
+
+[data-ui-theme='midone'] .kpi-value {
+  color: #0f766e !important;
+}
+
+[data-ui-theme='midone'] .kpi-icon-box {
+  background: #f0fdfa !important;
+  border-color: #99f6e4 !important;
+  color: #0f766e !important;
+}
+
+[data-ui-theme='midone'] .tasbeeh-tap-ring {
+  background: radial-gradient(circle, #f0fdfa 0%, #e2e8f0 85%) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-ui-theme='midone'] .mobile-bottom-nav {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-ui-theme='midone'] .mobile-nav-item {
+  color: #64748b !important;
+}
+
+[data-ui-theme='midone'] .mobile-nav-item.active {
+  background: #1e3a5f !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+[data-ui-theme='midone'] .khushu-overlay {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%) !important;
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .p-dialog,
+[data-ui-theme='midone'] .p-select-overlay {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+[data-ui-theme='midone'] .p-dialog-title,
+[data-ui-theme='midone'] .p-inputtext,
+[data-ui-theme='midone'] .p-select-label {
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .p-inputtext,
+[data-ui-theme='midone'] .p-select {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}

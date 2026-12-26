@@ -85,6 +85,45 @@ function loadFontScale() {
 }
 const fontScale = ref(loadFontScale())
 
+const UI_THEME_KEY = 'aab_e_hayat_ui_theme_v1'
+function loadUiTheme() {
+  try {
+    const t = localStorage.getItem(UI_THEME_KEY)
+    if (t === 'midone' || t === 'primevue') return t
+  } catch {
+    // ignore
+  }
+  return 'primevue'
+}
+const uiTheme = ref(loadUiTheme())
+
+function applyThemeToDoc(theme) {
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-ui-theme', theme)
+  }
+}
+applyThemeToDoc(uiTheme.value)
+
+function setUiTheme(theme) {
+  uiTheme.value = theme === 'midone' ? 'midone' : 'primevue'
+  applyThemeToDoc(uiTheme.value)
+  try {
+    localStorage.setItem(UI_THEME_KEY, uiTheme.value)
+  } catch {
+    // ignore
+  }
+  toast.add({
+    severity: 'success',
+    summary: uiTheme.value === 'midone' ? 'میڈون کلین تھیم فعال ✓' : 'زمرد محراب تھیم فعال ✓',
+    detail: uiTheme.value === 'midone' ? 'روشن اور صاف ڈے لائٹ ڈیزائن' : 'کلاسک سنہری و زمرد ڈیزائن',
+    life: 1800
+  })
+}
+
+function toggleUiTheme() {
+  setUiTheme(uiTheme.value === 'midone' ? 'primevue' : 'midone')
+}
+
 function setFontScale(scale) {
   fontScale.value = scale
   try {
@@ -559,7 +598,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="app-shell" :style="{ '--urdu-scale': fontScale }">
+  <div class="app-shell" :data-ui-theme="uiTheme" :style="{ '--urdu-scale': fontScale }">
     <Toast position="top-center" style="margin-top: 66px" />
 
     <!-- Luminous Per-Commandment Unique Islamic Background -->
@@ -606,6 +645,15 @@ onUnmounted(() => {
         </div>
 
         <div class="nav-tools">
+          <button
+            type="button"
+            class="theme-toggle-btn"
+            :title="uiTheme === 'midone' ? 'زمرد محراب (ڈارک) پر جائیں' : 'میڈون کلین (روشن) پر جائیں'"
+            :aria-label="uiTheme === 'midone' ? 'زمرد محراب تھیم' : 'میڈون کلین تھیم'"
+            @click="toggleUiTheme"
+          >
+            <i :class="uiTheme === 'midone' ? 'pi pi-moon' : 'pi pi-sun'"></i>
+          </button>
           <div class="bg-switcher" aria-label="پس منظر منتخب کریں">
             <button
               type="button"
@@ -716,8 +764,10 @@ onUnmounted(() => {
         :otaMeta="otaMeta"
         :otaSyncing="otaSyncing"
         :fontScale="fontScale"
+        :uiTheme="uiTheme"
         @sync-ota="runOtaSync(true)"
         @update-font-scale="setFontScale"
+        @update-ui-theme="setUiTheme"
         @open-worship="openWorshipSection"
         @open-in-swipe="openInSwipe"
         @start-category-swipe="startCategorySwipe"
@@ -785,9 +835,11 @@ onUnmounted(() => {
       v-model:visible="onboardingVisible"
       :location="userLocation"
       :fontScale="fontScale"
+      :uiTheme="uiTheme"
       @update-location="handleUpdateLocation"
       @detect-gps="handleDetectGps"
       @update-font-scale="setFontScale"
+      @update-ui-theme="setUiTheme"
       @finish="completeOnboarding"
     />
   </div>

@@ -23,7 +23,8 @@ const props = defineProps({
   announcements: { type: Array, default: () => [] },
   otaMeta: { type: Object, default: null },
   otaSyncing: { type: Boolean, default: false },
-  fontScale: { type: Number, default: 1.0 }
+  fontScale: { type: Number, default: 1.0 },
+  uiTheme: { type: String, default: 'primevue' }
 })
 
 const emit = defineEmits([
@@ -39,6 +40,7 @@ const emit = defineEmits([
   'set-bg-mode',
   'sync-ota',
   'update-font-scale',
+  'update-ui-theme',
   'open-worship',
   'notify'
 ])
@@ -596,6 +598,38 @@ function onRowClick(event) {
             <i class="pi pi-calculator"></i>
             <strong>ذاتی دعائیں و زکوٰۃ</strong>
             <span>دعا ڈائری اور زکوٰۃ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- App UI Theme Switcher (Default Emerald Sanctuary + Midone Clean Daylight) -->
+      <div class="sanctuary-panel panel-section">
+        <div class="section-heading">
+          <h3 class="section-title">
+            <i class="pi pi-palette"></i>
+            ایپ تھیم منتخب کریں (ڈیزائن اسٹائل)
+          </h3>
+        </div>
+        <div class="theme-picker-grid">
+          <button
+            type="button"
+            class="theme-pick-card"
+            :class="{ active: uiTheme !== 'midone' }"
+            @click="emit('update-ui-theme', 'primevue')"
+          >
+            <div class="theme-swatch swatch-primevue"></div>
+            <strong>زمرد محراب (کلاسک)</strong>
+            <span>گہرا سنہری و زمرد ڈیزائن</span>
+          </button>
+          <button
+            type="button"
+            class="theme-pick-card"
+            :class="{ active: uiTheme === 'midone' }"
+            @click="emit('update-ui-theme', 'midone')"
+          >
+            <div class="theme-swatch swatch-midone"></div>
+            <strong>میڈون کلین (روشن)</strong>
+            <span>صاف سفید ڈے لائٹ ڈیزائن</span>
           </button>
         </div>
       </div>
