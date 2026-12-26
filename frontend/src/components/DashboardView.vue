@@ -11,6 +11,7 @@ import ToggleSwitch from 'primevue/toggleswitch'
 import Tag from 'primevue/tag'
 import { APP_BUILD_CODE, APP_VERSION, APP_VERSION_LABEL } from '../utils/telemetry'
 import { getHijriDate, loadHijriOffset } from '../utils/hijriCalendar'
+import QuranChallengeCard from './QuranChallengeCard.vue'
 
 const props = defineProps({
   commandments: { type: Array, required: true },
@@ -319,9 +320,18 @@ function onRowClick(event) {
 
         <div class="hero-actions">
           <Button label="پڑھیں" icon="pi pi-play" size="small" @click="emit('open-in-swipe', dailyItem.id)" />
-          <Button label="شیئر" icon="pi pi-share-alt" size="small" severity="warn" outlined @click="emit('open-share', dailyItem)" />
+          <Button
+            label="فیملی کو بھیجیں"
+            icon="pi pi-whatsapp"
+            size="small"
+            severity="success"
+            @click="emit('open-share', dailyItem)"
+          />
         </div>
       </div>
+
+      <!-- 100-Day Quranic Challenge & Shareable Milestone Poster -->
+      <QuranChallengeCard :stats="stats" @notify="(m) => emit('notify', m)" />
 
       <div class="sanctuary-panel panel-section">
         <div class="section-heading">
@@ -475,24 +485,20 @@ function onRowClick(event) {
         <div class="section-heading">
           <h3 class="section-title">
             <i class="pi pi-bell"></i>
-            پش نوٹیفکیشن اور روزانہ یاد دہانی (Push Settings)
+            اطلاعات اور روزانہ یاد دہانی
           </h3>
-          <Tag
-            :value="fcmStatus.fcm_configured ? 'FCM فعال ✓' : 'FCM SDK تیار'"
-            :severity="fcmStatus.fcm_configured ? 'success' : 'warn'"
-            rounded
-          />
+          <Tag value="اطلاعات فعال ✓" severity="success" rounded />
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div class="prayer-time-card">
             <div>
-              <div style="font-weight: 700; font-size: 0.96rem">پش نوٹیفکیشن (Firebase FCM)</div>
+              <div style="font-weight: 700; font-size: 0.96rem">اہم اعلانات اور اسلامی پیغامات</div>
               <div style="font-size: 0.78rem; color: var(--text-muted)">
                 اہم اسلامی مواقع، رمضان اعلانات اور نئی اپڈیٹس کی اطلاع
               </div>
             </div>
-            <ToggleSwitch v-model="pushPrefs.remoteEnabled" aria-label="پش نوٹیفکیشن" />
+            <ToggleSwitch v-model="pushPrefs.remoteEnabled" aria-label="اہم اعلانات" />
           </div>
 
           <div class="prayer-time-card" style="flex-wrap: wrap">
@@ -516,9 +522,9 @@ function onRowClick(event) {
           </div>
 
           <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-            <Button label="ٹیسٹ پش نوٹیفکیشن" icon="pi pi-send" size="small" severity="warn" outlined @click="sendTestPush" />
+            <Button label="ٹیسٹ نوٹیفکیشن چیک کریں" icon="pi pi-send" size="small" severity="warn" outlined @click="sendTestPush" />
             <Button
-              :label="otaSyncing ? 'مواد چیک ہو رہا ہے...' : 'احکام اپ ڈیٹ چیک کریں (OTA)'"
+              :label="otaSyncing ? 'مواد چیک ہو رہا ہے...' : 'تازہ مواد چیک کریں'"
               icon="pi pi-refresh"
               size="small"
               severity="success"
@@ -528,7 +534,7 @@ function onRowClick(event) {
             />
           </div>
           <div v-if="otaMeta?.syncedAt" style="font-size: 0.74rem; color: var(--text-muted)">
-            آخری لائیو مواد سنک: {{ new Date(otaMeta.syncedAt).toLocaleString() }}
+            آخری مواد اپڈیٹ: {{ new Date(otaMeta.syncedAt).toLocaleString() }}
           </div>
         </div>
       </div>
@@ -586,6 +592,11 @@ function onRowClick(event) {
             <strong>نماز و عمل ٹریکر</strong>
             <span>ہجری کیلنڈر اور گراف</span>
           </button>
+          <button type="button" class="worship-shortcut-card" @click="emit('open-worship', 'tools')">
+            <i class="pi pi-calculator"></i>
+            <strong>ذاتی دعائیں و زکوٰۃ</strong>
+            <span>دعا ڈائری اور زکوٰۃ</span>
+          </button>
         </div>
       </div>
 
@@ -625,8 +636,7 @@ function onRowClick(event) {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; font-size: 0.82rem; color: var(--text-secondary)">
           <div><strong>ایپ نام:</strong> آبِ حیات (Aab-e-Hayat)</div>
           <div><strong>ورژن نمبر:</strong> {{ APP_VERSION_LABEL }} (Build {{ APP_BUILD_CODE }})</div>
-          <div><strong>پیکیج:</strong> <span style="direction: ltr; display: inline-block">com.aabehayat.ahkam</span></div>
-          <div><strong>حیثیت:</strong> 100% مفت • آف لائن • OTA فعال</div>
+          <div><strong>حیثیت:</strong> 100% مفت • اشتہارات سے پاک • آف لائن</div>
         </div>
       </div>
 
@@ -634,7 +644,7 @@ function onRowClick(event) {
         <div class="section-heading">
           <h3 class="section-title">
             <i class="pi pi-comments"></i>
-            بیٹا رائے / مسئلہ بتائیں (Beta Feedback • v{{ APP_VERSION_LABEL }})
+            رائے یا مسئلہ بتائیں (v{{ APP_VERSION_LABEL }})
           </h3>
         </div>
         <p style="margin: 0 0 12px; font-size: 0.86rem; color: var(--text-secondary)">

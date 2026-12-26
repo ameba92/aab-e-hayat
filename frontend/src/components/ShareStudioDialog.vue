@@ -4,6 +4,7 @@ import Dialog from 'primevue/dialog'
 import Button from 'primevue/button'
 import SelectButton from 'primevue/selectbutton'
 import Tag from 'primevue/tag'
+import { getHijriDate, loadHijriOffset } from '../utils/hijriCalendar'
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
@@ -23,18 +24,20 @@ const previewUrl = ref('')
 const renderedBlob = ref(null)
 const renderedDataUrl = ref('')
 
-// Always includes BOTH Arabic Ayah & Urdu Commandment + Reference + App Watermark
+const hijriStr = computed(() => getHijriDate(new Date(), loadHijriOffset()).formattedUr)
+
+// Always includes BOTH Arabic Ayah & Urdu Commandment + Hijri Date + Reference + App Watermark
 const shareText = computed(() => {
   if (!props.commandment) return ''
   const lines = [
-    `✨ آبِ حیات (Aab-e-Hayat) — احکامِ قرآن 100 • حکم #${props.commandment.id}`
+    `✨ آبِ حیات (Aab-e-Hayat) — حکم #${props.commandment.id} • ${hijriStr.value}`
   ]
   if (props.commandment.arabic_ayah) {
     lines.push(`\n﴿ ${props.commandment.arabic_ayah} ﴾`)
   }
   lines.push(`\n"${props.commandment.text_ur}"`)
   lines.push(`\n📖 حوالہ: ${props.commandment.reference_ur}`)
-  lines.push(`\n— Aab-e-Hayat | آبِ حیات (احکامِ قرآن 100)`)
+  lines.push(`\n— Aab-e-Hayat | آبِ حیات • https://ameba92.github.io/aab-e-hayat/`)
   return lines.join('')
 })
 
@@ -110,15 +113,19 @@ async function renderPoster() {
     ctx.textBaseline = 'middle'
     ctx.direction = 'rtl'
 
-    // 4. Header Number + Bismillah
-    const topY = isStory ? 195 : 138
+    // 4. Header Number + Hijri Date Stamp + Bismillah
+    const topY = isStory ? 182 : 124
     ctx.fillStyle = '#f3d77d'
     ctx.font = '700 34px "Noto Naskh Arabic", serif'
     ctx.fillText(`حکم نمبر ${props.commandment.id}  •  ${props.commandment.category_ur}`, W / 2, topY)
 
+    ctx.fillStyle = '#6ee7b7'
+    ctx.font = '600 26px "Noto Naskh Arabic", serif'
+    ctx.fillText(hijriStr.value, W / 2, topY + (isStory ? 54 : 42))
+
     ctx.fillStyle = 'rgba(243, 215, 125, 0.86)'
     ctx.font = '400 42px "Amiri", serif'
-    ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', W / 2, topY + (isStory ? 115 : 78))
+    ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', W / 2, topY + (isStory ? 132 : 94))
 
     // 5. Arabic Quranic Ayah (always rendered on shared poster)
     let cursorY = isStory ? 620 : 370

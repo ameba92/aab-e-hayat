@@ -39,11 +39,15 @@ const flyOpacity = ref(1)
 
 const noteDialogVisible = ref(false)
 const noteDraft = ref('')
+const jumpDialogVisible = ref(false)
+const khushuMode = ref(false)
+const autoPlayActive = ref(false)
 const isSpeaking = ref(false)
 let speakTimer = null
 
-function stopAudioRecitation() {
+function stopAudioRecitation(stopAuto = true) {
   isSpeaking.value = false
+  if (stopAuto) autoPlayActive.value = false
   if (speakTimer) {
     clearTimeout(speakTimer)
     speakTimer = null
@@ -56,12 +60,21 @@ function stopAudioRecitation() {
   }
 }
 
-function toggleAudioRecitation() {
-  if (!currentItem.value) return
-  if (isSpeaking.value) {
-    stopAudioRecitation()
-    return
+function advanceAutoPlayIfActive() {
+  if (!autoPlayActive.value) return
+  if (currentIndex.value < props.deck.length - 1) {
+    goNext()
+    speakTimer = setTimeout(() => {
+      if (autoPlayActive.value) startCurrentAudio(true)
+    }, 650)
+  } else {
+    autoPlayActive.value = false
+    isSpeaking.value = false
   }
+}
+
+function startCurrentAudio(isFromAuto = false) {
+  if (!currentItem.value) return
   const item = currentItem.value
   const urduSpoken = `${item.text_ur} حوالہ: ${item.reference_ur}`
   isSpeaking.value = true
@@ -73,9 +86,11 @@ function toggleAudioRecitation() {
       !!props.showArabic
     )
     if (started) {
+      const estMs = Math.max(5500, Math.min(12000, urduSpoken.length * 105))
       speakTimer = setTimeout(() => {
         isSpeaking.value = false
-      }, 9500)
+        if (isFromAuto || autoPlayActive.value) advanceAutoPlayIfActive()
+      }, estMs)
       return
     }
   }
@@ -94,9 +109,11 @@ function toggleAudioRecitation() {
       uUr.rate = 0.92
       uUr.onend = () => {
         isSpeaking.value = false
+        if (isFromAuto || autoPlayActive.value) advanceAutoPlayIfActive()
       }
       uUr.onerror = () => {
         isSpeaking.value = false
+        autoPlayActive.value = false
       }
       window.speechSynthesis.speak(uUr)
       return
@@ -105,6 +122,25 @@ function toggleAudioRecitation() {
     }
   }
   isSpeaking.value = false
+  autoPlayActive.value = false
+}
+
+function toggleAudioRecitation() {
+  if (!currentItem.value) return
+  if (isSpeaking.value) {
+    stopAudioRecitation(true)
+    return
+  }
+  startCurrentAudio(false)
+}
+
+function toggleAutoPlay() {
+  if (autoPlayActive.value) {
+    stopAudioRecitation(true)
+    return
+  }
+  autoPlayActive.value = true
+  startCurrentAudio(true)
 }
 
 const currentIndex = computed(() => {
@@ -283,60 +319,130 @@ onUnmounted(() => {
 
 <template>
   <section class="swipe-stage" aria-label="احکامِ قرآن">
-    <!-- Compact Top Deck Strip -->
-    <div class="swipe-header-bar">
-      <div class="deck-status">
-        <Tag :value="deckTitle" severity="warn" rounded />
-        <span style="font-size: 0.84rem; color: var(--text-primary); font-weight: 600">
-          {{ currentIndex + 1 }} / {{ deck.length }}
-        </span>
-        <Button
+    <!-- Design A: Clean Locked Single-Row Header Bar (Zero wrapping from #1 to #100!) -->
+    <div class="swipe-header-bar design-a-bar">
+      <div class="deck-status" style="flex-shrink: 0; gap: 5px">
+        <span class="design-a-pill">{{ deckTitle }}</span>
+        <span class="design-a-counter">{{ currentIndex + 1 }}/{{ deck.length }}</span>
+        <button
           v-if="isFiltered"
-          icon="pi pi-times"
-          label="سب"
-          size="small"
-          severity="secondary"
-          text
+          type="button"
+          class="design-a-btn"
+          aria-label="فلٹر ہٹائیں"
           @click="emit('clear-filter')"
-        />
+        >
+          <i class="pi pi-times"></i>
+        </button>
       </div>
 
-      <div class="deck-mini-tools">
-        <Button
-          :label="showArabic ? 'عربی ✓' : 'عربی'"
-          size="small"
-          :severity="showArabic ? 'warn' : 'secondary'"
-          :outlined="!showArabic"
+      <div class="deck-mini-tools" style="flex-shrink: 0; gap: 4px">
+        <button
+          type="button"
+          class="design-a-btn"
+          :class="{ active: showArabic }"
           @click="emit('toggle-arabic')"
-        />
+        >
+          عربی
+        </button>
+        <button
+          type="button"
+          class="design-a-btn"
+          :class="{ active: autoPlayActive }"
+          :aria-label="autoPlayActive ? 'آٹو پلے روکیں' : 'آٹو پلے تلاوت'"
+          title="آٹو پلے"
+          @click="toggleAutoPlay"
+        >
+          <i :class="autoPlayActive ? 'pi pi-stop' : 'pi pi-play'"></i>
+        </button>
+        <button
+          type="button"
+          class="design-a-btn"
+          :class="{ active: khushuMode }"
+          aria-label="خشوع فل اسکرین موڈ"
+          title="خشوع موڈ"
+          @click="khushuMode = true"
+        >
+          <i class="pi pi-eye"></i>
+        </button>
+        <button
+          type="button"
+          class="design-a-btn"
+          :class="{ active: fontScale > 1.05 }"
+          aria-label="اردو خط کا سائز"
+          title="خط کا سائز"
+          @click="emit('cycle-font-scale')"
+        >
+          خط
+        </button>
+        <button
+          type="button"
+          class="design-a-btn jump-pill"
+          aria-label="حکم نمبر منتخب کریں"
+          @click="jumpDialogVisible = true"
+        >
+          #{{ currentItem?.id || 1 }} ▾
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean Jump-to-Commandment Dialog -->
+    <Dialog
+      v-model:visible="jumpDialogVisible"
+      modal
+      header="حکم نمبر منتخب کریں"
+      :style="{ width: 'min(92vw, 380px)' }"
+    >
+      <div style="display: flex; flex-direction: column; gap: 12px">
         <Select
           :modelValue="currentItem?.id"
           :options="jumpOptions"
           optionLabel="label"
           optionValue="value"
           filter
-          placeholder="حکم #"
-          size="small"
-          class="jump-select"
-          @update:modelValue="(val) => val && emit('update:currentId', val)"
+          placeholder="حکم نمبر یا عبارت تلاش کریں..."
+          style="width: 100%"
+          @update:modelValue="(val) => { if (val) { emit('update:currentId', val); jumpDialogVisible = false } }"
         />
         <Button
-          label="خط"
-          icon="pi pi-search-plus"
-          size="small"
-          :severity="fontScale > 1.05 ? 'warn' : 'secondary'"
-          outlined
-          aria-label="اردو خط کا سائز بدلیں"
-          @click="emit('cycle-font-scale')"
-        />
-        <Button
+          label="کوئی بھی بے ترتیب حکم کھولیں"
           icon="pi pi-sparkles"
-          size="small"
-          severity="secondary"
+          severity="warn"
           outlined
-          aria-label="بے ترتیب حکم"
-          @click="goRandom"
+          @click="goRandom(); jumpDialogVisible = false"
         />
+      </div>
+    </Dialog>
+
+    <!-- Distraction-Free Khushu Full-Screen Reading Mode -->
+    <div v-if="khushuMode && currentItem" class="khushu-overlay" @click.self="khushuMode = false">
+      <div class="khushu-top-bar">
+        <span class="design-a-pill">حکم {{ currentItem.id }} / {{ deck.length }}</span>
+        <div style="display: flex; gap: 6px">
+          <button type="button" class="design-a-btn" :class="{ active: autoPlayActive }" @click="toggleAutoPlay">
+            <i :class="autoPlayActive ? 'pi pi-stop' : 'pi pi-play'"></i>
+          </button>
+          <button type="button" class="design-a-btn" @click="emit('cycle-font-scale')">خط</button>
+          <button type="button" class="design-a-btn jump-pill" @click="khushuMode = false">
+            بند کریں ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="khushu-body">
+        <div class="bismillah-accent" style="margin-bottom: 12px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <p v-if="showArabic && currentItem.arabic_ayah" class="arabic-ayah-highlight">
+          ﴿ {{ currentItem.arabic_ayah }} ﴾
+        </p>
+        <h1 class="commandment-urdu" style="margin: 12px 0">{{ currentItem.text_ur }}</h1>
+        <div class="reference-ribbon">
+          <i class="pi pi-book"></i>
+          <span>{{ currentItem.reference_ur }}</span>
+        </div>
+      </div>
+
+      <div class="khushu-nav-bar">
+        <Button label="پچھلا" icon="pi pi-arrow-right" severity="secondary" outlined size="small" :disabled="currentIndex === 0" @click="goPrev" />
+        <Button label="اگلا حکم" icon="pi pi-arrow-left" iconPos="right" severity="warn" size="small" :disabled="currentIndex >= deck.length - 1" @click="goNext" />
       </div>
     </div>
 

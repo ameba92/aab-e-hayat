@@ -1,21 +1,23 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Keep Tauri / WebView JS bridge & all Android BroadcastReceivers / FCM Service intact under R8
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+-keep class com.aabehayat.ahkam.AabEHayatBridge {
+    @android.webkit.JavascriptInterface <methods>;
+    public *;
+}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+-keep class com.aabehayat.ahkam.AabEHayatFirebaseMessagingService { *; }
+-keep class com.aabehayat.ahkam.PushNotificationManager { *; }
+-keep class com.aabehayat.ahkam.PushNotificationManager$* { *; }
+-keep class com.aabehayat.ahkam.PrayerAlarmReceiver { *; }
+-keep class com.aabehayat.ahkam.BootCompletedReceiver { *; }
+-keep class com.aabehayat.ahkam.DailyHukmReceiver { *; }
+-keep class com.aabehayat.ahkam.RemotePushSyncReceiver { *; }
+-keep class com.aabehayat.ahkam.AabEHayatWidgetProvider { *; }
+-keep class com.aabehayat.ahkam.QiblaSensorManager { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Keep Firebase Messaging & Google Play Services core reflection hooks
+-keep class com.google.firebase.messaging.** { *; }
+-keep class com.google.firebase.provider.FirebaseInitProvider { *; }
+-keep class com.google.firebase.components.** { *; }
+-dontwarn com.google.firebase.**

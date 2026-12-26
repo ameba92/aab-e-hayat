@@ -18,6 +18,7 @@ import FavoritesView from './components/FavoritesView.vue'
 import QiblaView from './components/QiblaView.vue'
 import PrayerTimesView from './components/PrayerTimesView.vue'
 import ShareStudioDialog from './components/ShareStudioDialog.vue'
+import OnboardingModal from './components/OnboardingModal.vue'
 
 const toast = useToast()
 
@@ -49,6 +50,21 @@ const showArabic = ref(false) // Disabled by default as requested
 
 const shareVisible = ref(false)
 const shareTarget = ref(null)
+const ONBOARD_KEY = 'aab_e_hayat_onboarded_v1'
+const onboardingVisible = ref(false)
+try {
+  onboardingVisible.value = !localStorage.getItem(ONBOARD_KEY)
+} catch {
+  onboardingVisible.value = false
+}
+function completeOnboarding() {
+  onboardingVisible.value = false
+  try {
+    localStorage.setItem(ONBOARD_KEY, '1')
+  } catch {
+    // ignore
+  }
+}
 const updateInfo = ref(null)
 const updateBannerDismissed = ref(false)
 const remoteAnnouncements = ref([])
@@ -262,7 +278,7 @@ const swipeDeckTitle = computed(() => {
     const found = moods.find((m) => m.key === swipeFilter.value.value)
     return found ? `کیفیت: ${found.label_ur}` : 'کیفیت'
   }
-  return 'احکامِ قرآن 100'
+  return 'احکامِ قرآن'
 })
 
 function switchTab(tab) {
@@ -561,7 +577,7 @@ onUnmounted(() => {
           <img src="/app-icon.png" alt="آبِ حیات" class="brand-icon-img" />
           <div class="brand-titles">
             <span class="brand-title">آبِ حیات</span>
-            <span class="brand-sub">احکامِ قرآن 100</span>
+            <span class="brand-sub">احکامِ قرآن</span>
           </div>
         </div>
 
@@ -762,6 +778,17 @@ onUnmounted(() => {
       :bgUrl="shareTargetBgUrl"
       :showArabic="showArabic"
       @notify="(msg) => toast.add({ ...msg, life: 2400 })"
+    />
+
+    <!-- Friendly 10-Second First-Launch Onboarding -->
+    <OnboardingModal
+      v-model:visible="onboardingVisible"
+      :location="userLocation"
+      :fontScale="fontScale"
+      @update-location="handleUpdateLocation"
+      @detect-gps="handleDetectGps"
+      @update-font-scale="setFontScale"
+      @finish="completeOnboarding"
     />
   </div>
 </template>

@@ -41,8 +41,10 @@ class MainActivity : TauriActivity(), TextToSpeech.OnInitListener {
 
     WindowCompat.setDecorFitsSystemWindows(window, true)
     PrayerAlarmReceiver.ensureChannel(this)
+    PushNotificationManager.ensureChannels(this)
     PushNotificationManager.restoreAllPushSchedules(this)
     AabEHayatFirebaseMessagingService.syncTopics(this, PushNotificationManager.isRemotePushEnabled(this))
+    requestStartupNotificationPermission()
     tts = TextToSpeech(this, this)
 
     qiblaSensor = QiblaSensorManager(this) { heading, accuracy, declination, source ->
@@ -88,8 +90,25 @@ class MainActivity : TauriActivity(), TextToSpeech.OnInitListener {
     qiblaSensor.stop()
   }
 
+  private fun requestStartupNotificationPermission() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      val granted = ContextCompat.checkSelfPermission(
+        this,
+        Manifest.permission.POST_NOTIFICATIONS
+      ) == PackageManager.PERMISSION_GRANTED
+      if (!granted) {
+        ActivityCompat.requestPermissions(
+          this,
+          arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+          1002
+        )
+      }
+    }
+  }
+
   override fun onResume() {
     super.onResume()
+    AabEHayatFirebaseMessagingService.syncTopics(this, PushNotificationManager.isRemotePushEnabled(this))
     if (compassShouldResume) {
       qiblaSensor.start(lastCompassLat, lastCompassLng)
     }

@@ -1424,3 +1424,139 @@ html[dir='rtl'] .p-paginator-last svg {
   font-size: 0.72rem;
   color: var(--text-muted);
 }
+
+
+/* ==================== v2.5.0 DESIGN A MENU, KHUSHU MODE & CHALLENGE ==================== */
+.swipe-header-bar.design-a-bar {
+  flex-wrap: nowrap !important;
+  overflow: hidden;
+  padding: 6px 9px;
+  gap: 6px;
+}
+
+.design-a-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(217, 180, 74, 0.22);
+  border: 1px solid rgba(243, 215, 125, 0.42);
+  color: var(--gold-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.design-a-counter {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #a7f3d0;
+  white-space: nowrap;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+.design-a-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  border-radius: 9px;
+  padding: 4px 7px;
+  min-height: 29px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.design-a-btn.active {
+  background: rgba(217, 180, 74, 0.24);
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
+}
+
+.design-a-btn.jump-pill {
+  background: rgba(217, 180, 74, 0.18);
+  border-color: rgba(243, 215, 125, 0.48);
+  color: var(--gold-soft);
+  font-weight: 700;
+  direction: ltr;
+}
+
+.khushu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: radial-gradient(circle at 50% 35%, rgba(6, 32, 26, 0.88), rgba(2, 12, 10, 0.97));
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 18px 26px;
+}
+
+.khushu-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.khushu-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.khushu-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.milestone-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.milestone-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 8px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.5;
+  font-size: 0.7rem;
+}
+
+.milestone-chip.unlocked {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(217, 180, 74, 0.24), rgba(16, 185, 129, 0.22));
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
+}
+
+.milestone-ico {
+  font-size: 1.15rem;
+}
+
+.worship-shortcuts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}

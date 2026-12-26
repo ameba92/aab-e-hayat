@@ -14,6 +14,7 @@ import {
 import { getHijriDate, loadHijriOffset } from '../utils/hijriCalendar'
 import { JUMMAH_SUNNAHS } from '../data/dailyWorshipData'
 import DailyWorshipHub from './DailyWorshipHub.vue'
+import PersonalToolsPanel from './PersonalToolsPanel.vue'
 
 const props = defineProps({
   location: { type: Object, required: true },
@@ -550,11 +551,11 @@ onUnmounted(() => {
       </button>
       <button type="button" class="dash-subnav-btn" :class="{ active: subTab === 'tasbeeh' }" @click="subTab = 'tasbeeh'">
         <i class="pi pi-circle"></i>
-        <span>تسبیح</span>
+        <span>تسبیح و رمضان</span>
       </button>
-      <button type="button" class="dash-subnav-btn" :class="{ active: subTab === 'ramadan' }" @click="subTab = 'ramadan'">
-        <i class="pi pi-moon"></i>
-        <span>رمضان</span>
+      <button type="button" class="dash-subnav-btn" :class="{ active: subTab === 'tools' }" @click="subTab = 'tools'">
+        <i class="pi pi-calculator"></i>
+        <span>دعا و زکوٰۃ</span>
       </button>
     </div>
 
@@ -564,6 +565,11 @@ onUnmounted(() => {
       :mode="subTab"
       @notify="(m) => emit('notify', m)"
       @hijri-changed="(off) => (hijriOffset = off)"
+    />
+
+    <PersonalToolsPanel
+      v-else-if="subTab === 'tools'"
+      @notify="(m) => emit('notify', m)"
     />
 
     <!-- ==================== TAB 1: NAMAZ & CUSTOM AZAN ALARMS ==================== -->
@@ -738,44 +744,7 @@ onUnmounted(() => {
       </div>
     </template>
 
-    <!-- ==================== TAB 2: RAMADAN SEHRI & IFTAR COMPANION ==================== -->
-    <template v-else-if="subTab === 'ramadan'">
-      <div class="sanctuary-panel hero-resume-banner">
-        <div class="hero-resume-copy">
-          <div class="hero-eyebrow">
-            <i class="pi pi-moon"></i>
-            <span>رمضان المبارک سحر و افطار • {{ location.label_ur }}</span>
-          </div>
-          <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
-            <h2 class="hero-quote" style="font-size: 1.45rem; margin: 0">
-              {{ ramadanCountdown.label }}
-            </h2>
-            <Tag :value="ramadanCountdownText" severity="warn" rounded style="font-size: 1.05rem; padding: 6px 16px" />
-          </div>
-        </div>
-        <div class="hero-actions">
-          <Button label="آٹو GPS" icon="pi pi-map-marker" size="small" @click="emit('detect-gps')" />
-        </div>
-      </div>
-
-      <div class="ramadan-twin-grid">
-        <div class="sanctuary-panel panel-section ramadan-time-card">
-          <div class="hero-eyebrow"><i class="pi pi-moon"></i> سحری کا اختتام (Sehri Ends)</div>
-          <div class="ramadan-big-time">{{ fajrPrayer.formatted }}</div>
-          <p class="dua-arabic">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</p>
-          <p class="dua-urdu">اور میں نے ماہِ رمضان کے کل کے روزے کی نیت کی۔</p>
-        </div>
-
-        <div class="sanctuary-panel panel-section ramadan-time-card iftar">
-          <div class="hero-eyebrow"><i class="pi pi-sun"></i> افطار کا وقت (Iftar Time)</div>
-          <div class="ramadan-big-time">{{ maghribPrayer.formatted }}</div>
-          <p class="dua-arabic">اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</p>
-          <p class="dua-urdu">اے اللہ! میں نے تیرے ہی لیے روزہ رکھا، تجھ پر ایمان لایا، تجھ پر بھروسہ کیا اور تیرے رزق سے افطار کیا۔</p>
-        </div>
-      </div>
-    </template>
-
-    <!-- ==================== TAB 3: DIGITAL TASBEEH COUNTER ==================== -->
+    <!-- ==================== TAB 2: TASBEEH & RAMADAN COMPANION ==================== -->
     <template v-else>
       <div class="sanctuary-panel tasbeeh-stage">
         <div class="tasbeeh-preset-grid">
@@ -834,6 +803,38 @@ onUnmounted(() => {
             aria-label="کلک آواز"
           />
           <Button label="ری سیٹ" icon="pi pi-refresh" size="small" severity="danger" text @click="resetTasbeeh" />
+        </div>
+      </div>
+
+      <!-- Ramadan Sehri & Iftar Section -->
+      <div class="sanctuary-panel hero-resume-banner">
+        <div class="hero-resume-copy">
+          <div class="hero-eyebrow">
+            <i class="pi pi-moon"></i>
+            <span>رمضان المبارک سحر و افطار • {{ location.label_ur }}</span>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+            <h2 class="hero-quote" style="font-size: 1.4rem; margin: 0">
+              {{ ramadanCountdown.label }}
+            </h2>
+            <Tag :value="ramadanCountdownText" severity="warn" rounded style="font-size: 1rem; padding: 6px 14px" />
+          </div>
+        </div>
+      </div>
+
+      <div class="ramadan-twin-grid">
+        <div class="sanctuary-panel panel-section ramadan-time-card">
+          <div class="hero-eyebrow"><i class="pi pi-moon"></i> سحری کا اختتام</div>
+          <div class="ramadan-big-time">{{ fajrPrayer.formatted }}</div>
+          <p class="dua-arabic">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</p>
+          <p class="dua-urdu">اور میں نے ماہِ رمضان کے کل کے روزے کی نیت کی۔</p>
+        </div>
+
+        <div class="sanctuary-panel panel-section ramadan-time-card iftar">
+          <div class="hero-eyebrow"><i class="pi pi-sun"></i> افطار کا وقت</div>
+          <div class="ramadan-big-time">{{ maghribPrayer.formatted }}</div>
+          <p class="dua-arabic">اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</p>
+          <p class="dua-urdu">اے اللہ! میں نے تیرے ہی لیے روزہ رکھا، تجھ پر ایمان لایا، تجھ پر بھروسہ کیا اور تیرے رزق سے افطار کیا۔</p>
         </div>
       </div>
     </template>

@@ -52,6 +52,9 @@ class AabEHayatFirebaseMessagingService : FirebaseMessagingService() {
 
     fun isFirebaseConfigured(context: Context): Boolean {
       return try {
+        if (FirebaseApp.getApps(context).isEmpty()) {
+          FirebaseApp.initializeApp(context)
+        }
         FirebaseApp.getApps(context).isNotEmpty()
       } catch (_: Throwable) {
         false
@@ -62,6 +65,7 @@ class AabEHayatFirebaseMessagingService : FirebaseMessagingService() {
       if (!isFirebaseConfigured(context)) return
       try {
         val fm = FirebaseMessaging.getInstance()
+        fm.isAutoInitEnabled = true
         val topics = listOf("all_users", "beta_testers", "ramadan_alerts")
         for (topic in topics) {
           if (enabled) fm.subscribeToTopic(topic) else fm.unsubscribeFromTopic(topic)
@@ -75,7 +79,7 @@ class AabEHayatFirebaseMessagingService : FirebaseMessagingService() {
           }
         }
       } catch (_: Throwable) {
-        // Ignore safely when google-services.json has not been provided yet
+        // Ignore safely if offline
       }
     }
 
