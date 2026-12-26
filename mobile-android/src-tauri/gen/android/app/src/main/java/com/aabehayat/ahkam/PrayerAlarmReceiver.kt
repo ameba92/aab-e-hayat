@@ -26,18 +26,34 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
     val reqCode = intent.getIntExtra("req_code", 2101)
     val isTest = intent.getBooleanExtra("is_test", false)
 
-    val title = if (isTest) {
-      "آبِ حیات — ٹیسٹ اذان الارم ✓"
-    } else {
-      "نمازِ $prayerNameUr کا وقت ہو گیا — آبِ حیات"
+    val isPreAlert = prayerKey.startsWith("pre_")
+    val title = when {
+      isTest -> "آبِ حیات — ٹیسٹ اذان الارم ✓"
+      isPreAlert -> "نمازِ $prayerNameUr میں 10 منٹ باقی — آبِ حیات"
+      else -> "نمازِ $prayerNameUr کا وقت ہو گیا — آبِ حیات"
     }
-    val body = if (locationLabel.isNotEmpty()) {
-      "$timeLabel • $locationLabel — حیّ علی الصّلوٰۃ"
-    } else {
-      "$timeLabel — حیّ علی الصّلوٰۃ"
+    val body = when {
+      isPreAlert -> if (locationLabel.isNotEmpty()) {
+        "وضو اور تیاری کر لیں • $timeLabel ($locationLabel)"
+      } else {
+        "وضو اور نماز کی تیاری کر لیں • $timeLabel"
+      }
+      locationLabel.isNotEmpty() -> "$timeLabel • $locationLabel — حیّ علی الصّلوٰۃ"
+      else -> "$timeLabel — حیّ علی الصّلوٰۃ"
     }
 
-    showPrayerNotification(context, reqCode, title, body)
+    if (isPreAlert) {
+      PushNotificationManager.showPushNotification(
+        context = context,
+        channelId = PushNotificationManager.CHANNEL_DAILY,
+        notifId = reqCode,
+        title = title,
+        body = body,
+        actionUrl = null
+      )
+    } else {
+      showPrayerNotification(context, reqCode, title, body)
+    }
 
     if (!isTest && hour in 0..23 && minute in 0..59) {
       val cal = Calendar.getInstance().apply {
@@ -250,7 +266,12 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
           "dhuhr" to 2102,
           "asr" to 2103,
           "maghrib" to 2104,
-          "isha" to 2105
+          "isha" to 2105,
+          "pre_fajr" to 2111,
+          "pre_dhuhr" to 2112,
+          "pre_asr" to 2113,
+          "pre_maghrib" to 2114,
+          "pre_isha" to 2115
         )
         for (i in 0 until arr.length()) {
           val obj = arr.getJSONObject(i)

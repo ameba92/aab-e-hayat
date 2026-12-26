@@ -9,7 +9,8 @@ import InputText from 'primevue/inputtext'
 import Select from 'primevue/select'
 import ToggleSwitch from 'primevue/toggleswitch'
 import Tag from 'primevue/tag'
-import { APP_VERSION } from '../utils/telemetry'
+import { APP_BUILD_CODE, APP_VERSION, APP_VERSION_LABEL } from '../utils/telemetry'
+import { getHijriDate, loadHijriOffset } from '../utils/hijriCalendar'
 
 const props = defineProps({
   commandments: { type: Array, required: true },
@@ -20,7 +21,8 @@ const props = defineProps({
   moods: { type: Array, required: true },
   announcements: { type: Array, default: () => [] },
   otaMeta: { type: Object, default: null },
-  otaSyncing: { type: Boolean, default: false }
+  otaSyncing: { type: Boolean, default: false },
+  fontScale: { type: Number, default: 1.0 }
 })
 
 const emit = defineEmits([
@@ -35,8 +37,18 @@ const emit = defineEmits([
   'select-background',
   'set-bg-mode',
   'sync-ota',
+  'update-font-scale',
+  'open-worship',
   'notify'
 ])
+
+const hijriToday = computed(() => getHijriDate(new Date(), loadHijriOffset()))
+const fontScaleOptions = [
+  { label: 'چھوٹا', value: 0.88 },
+  { label: 'درمیانہ', value: 1.0 },
+  { label: 'بڑا', value: 1.16 },
+  { label: 'بہت بڑا', value: 1.32 }
+]
 
 // Internal Dashboard sub-tabs: overview | topics | list | alerts
 const dashSection = ref('overview')
@@ -550,12 +562,79 @@ function onRowClick(event) {
         <p v-else style="margin: 0; color: var(--text-muted); font-size: 0.88rem">فی الحال کوئی نیا اعلان موجود نہیں ہے۔</p>
       </div>
 
+      <!-- Daily Worship Quick Shortcuts + Hijri Date -->
+      <div class="sanctuary-panel panel-section">
+        <div class="section-heading">
+          <h3 class="section-title">
+            <i class="pi pi-sparkles"></i>
+            روزمرہ عبادات • {{ hijriToday.formattedUr }}
+          </h3>
+        </div>
+        <div class="worship-shortcuts">
+          <button type="button" class="worship-shortcut-card" @click="emit('open-worship', 'azkar')">
+            <i class="pi pi-sun"></i>
+            <strong>مسنون اذکار و دعائیں</strong>
+            <span>صبح و شام کاؤنٹر</span>
+          </button>
+          <button type="button" class="worship-shortcut-card" @click="emit('open-worship', 'asma')">
+            <i class="pi pi-star"></i>
+            <strong>99 اسماء الحسنیٰ</strong>
+            <span>معنی اور تلفظ</span>
+          </button>
+          <button type="button" class="worship-shortcut-card" @click="emit('open-worship', 'tracker')">
+            <i class="pi pi-check-square"></i>
+            <strong>نماز و عمل ٹریکر</strong>
+            <span>ہجری کیلنڈر اور گراف</span>
+          </button>
+        </div>
+      </div>
+
       <!-- 1-Tap Beta Feedback & Bug Report -->
       <div class="sanctuary-panel panel-section">
         <div class="section-heading">
           <h3 class="section-title">
+            <i class="pi pi-search-plus"></i>
+            اردو خط کا سائز (بزرگوں کے لیے آسان مطالعہ)
+          </h3>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px">
+          <Button
+            v-for="opt in fontScaleOptions"
+            :key="opt.value"
+            :label="opt.label"
+            size="small"
+            :severity="Math.abs(fontScale - opt.value) < 0.05 ? 'warn' : 'secondary'"
+            :outlined="Math.abs(fontScale - opt.value) >= 0.05"
+            @click="emit('update-font-scale', opt.value)"
+          />
+        </div>
+        <div class="prayer-time-card" style="justify-content: center; text-align: center">
+          <span class="worship-urdu-text" style="color: #fcfaf2">لوگوں سے اچھی بات کہو — (سورۃ البقرۃ، آیت 83)</span>
+        </div>
+      </div>
+
+      <!-- App Version & Build Info Card -->
+      <div class="sanctuary-panel panel-section">
+        <div class="section-heading">
+          <h3 class="section-title">
+            <i class="pi pi-info-circle"></i>
+            ایپ کی معلومات (App Info)
+          </h3>
+          <Tag :value="`v${APP_VERSION_LABEL}`" severity="success" rounded />
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; font-size: 0.82rem; color: var(--text-secondary)">
+          <div><strong>ایپ نام:</strong> آبِ حیات (Aab-e-Hayat)</div>
+          <div><strong>ورژن نمبر:</strong> {{ APP_VERSION_LABEL }} (Build {{ APP_BUILD_CODE }})</div>
+          <div><strong>پیکیج:</strong> <span style="direction: ltr; display: inline-block">com.aabehayat.ahkam</span></div>
+          <div><strong>حیثیت:</strong> 100% مفت • آف لائن • OTA فعال</div>
+        </div>
+      </div>
+
+      <div class="sanctuary-panel panel-section">
+        <div class="section-heading">
+          <h3 class="section-title">
             <i class="pi pi-comments"></i>
-            بیٹا رائے / مسئلہ بتائیں (Beta Feedback • v{{ APP_VERSION }})
+            بیٹا رائے / مسئلہ بتائیں (Beta Feedback • v{{ APP_VERSION_LABEL }})
           </h3>
         </div>
         <p style="margin: 0 0 12px; font-size: 0.86rem; color: var(--text-secondary)">

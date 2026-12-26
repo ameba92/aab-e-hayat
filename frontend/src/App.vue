@@ -54,6 +54,46 @@ const updateBannerDismissed = ref(false)
 const remoteAnnouncements = ref([])
 const otaMeta = ref(getOtaMeta())
 const otaSyncing = ref(false)
+const worshipSubTab = ref('namaz')
+
+const FONT_SCALE_KEY = 'aab_e_hayat_font_scale_v1'
+const FONT_SCALE_STEPS = [0.88, 1.0, 1.16, 1.32]
+function loadFontScale() {
+  try {
+    const val = Number(localStorage.getItem(FONT_SCALE_KEY))
+    if (Number.isFinite(val) && val >= 0.8 && val <= 1.45) return val
+  } catch {
+    // ignore
+  }
+  return 1.0
+}
+const fontScale = ref(loadFontScale())
+
+function setFontScale(scale) {
+  fontScale.value = scale
+  try {
+    localStorage.setItem(FONT_SCALE_KEY, String(scale))
+  } catch {
+    // ignore
+  }
+}
+
+function cycleFontScale() {
+  const idx = FONT_SCALE_STEPS.findIndex((s) => Math.abs(s - fontScale.value) < 0.05)
+  const next = FONT_SCALE_STEPS[(idx + 1) % FONT_SCALE_STEPS.length]
+  setFontScale(next)
+  const labels = { 0.88: 'چھوٹا', 1.0: 'درمیانہ', 1.16: 'بڑا', 1.32: 'بہت بڑا (بزرگوں کے لیے)' }
+  toast.add({
+    severity: 'info',
+    summary: `اردو خط کا سائز: ${labels[next] || ''}`,
+    life: 1600
+  })
+}
+
+function openWorshipSection(sectionKey) {
+  worshipSubTab.value = sectionKey
+  switchTab('namaz')
+}
 
 // Shared persistent location for Qibla & Namaz Timings
 const LOC_STORAGE_KEY = 'aab_e_hayat_location_v1'
@@ -503,7 +543,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="app-shell">
+  <div class="app-shell" :style="{ '--urdu-scale': fontScale }">
     <Toast position="top-center" style="margin-top: 66px" />
 
     <!-- Luminous Per-Commandment Unique Islamic Background -->
@@ -618,6 +658,8 @@ onUnmounted(() => {
         :deckTitle="swipeDeckTitle"
         :isFiltered="swipeFilter.type !== 'all'"
         :showArabic="showArabic"
+        :fontScale="fontScale"
+        @cycle-font-scale="cycleFontScale"
         @toggle-favorite="handleToggleFavorite"
         @toggle-practiced="handleTogglePracticed"
         @toggle-arabic="handleToggleArabic"
@@ -631,6 +673,7 @@ onUnmounted(() => {
       <PrayerTimesView
         v-else-if="activeTab === 'namaz'"
         :location="userLocation"
+        :initialSubTab="worshipSubTab"
         @update-location="handleUpdateLocation"
         @detect-gps="handleDetectGps"
         @next-prayer-updated="(label) => syncHomeWidget(label)"
@@ -656,7 +699,10 @@ onUnmounted(() => {
         :announcements="remoteAnnouncements"
         :otaMeta="otaMeta"
         :otaSyncing="otaSyncing"
+        :fontScale="fontScale"
         @sync-ota="runOtaSync(true)"
+        @update-font-scale="setFontScale"
+        @open-worship="openWorshipSection"
         @open-in-swipe="openInSwipe"
         @start-category-swipe="startCategorySwipe"
         @start-mood-swipe="startMoodSwipe"

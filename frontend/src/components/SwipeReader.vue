@@ -12,7 +12,8 @@ const props = defineProps({
   currentId: { type: Number, required: true },
   deckTitle: { type: String, default: 'احکامِ قرآن 100' },
   isFiltered: { type: Boolean, default: false },
-  showArabic: { type: Boolean, default: false }
+  showArabic: { type: Boolean, default: false },
+  fontScale: { type: Number, default: 1.0 }
 })
 
 const emit = defineEmits([
@@ -20,6 +21,7 @@ const emit = defineEmits([
   'toggle-favorite',
   'toggle-practiced',
   'toggle-arabic',
+  'cycle-font-scale',
   'save-note',
   'open-share',
   'clear-filter',
@@ -317,6 +319,15 @@ onUnmounted(() => {
           size="small"
           class="jump-select"
           @update:modelValue="(val) => val && emit('update:currentId', val)"
+        />
+        <Button
+          label="خط"
+          icon="pi pi-search-plus"
+          size="small"
+          :severity="fontScale > 1.05 ? 'warn' : 'secondary'"
+          outlined
+          aria-label="اردو خط کا سائز بدلیں"
+          @click="emit('cycle-font-scale')"
         />
         <Button
           icon="pi pi-sparkles"

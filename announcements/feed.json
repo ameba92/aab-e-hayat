@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "latest_version": "2.3.0",
+  "latest_version": "2.4.0",
   "announcements": [
+    {
+      "id": "welcome-v2-4-beta",
+      "title_ur": "آبِ حیات v2.4 بیٹا — مسنون اذکار، اسماء الحسنیٰ، ہجری کیلنڈر اور نماز ٹریکر!",
+      "body_ur": "اب ایپ میں صبح و شام کے مسنون اذکار، اللہ کے 99 نام، مسنون دعائیں، ہجری تاریخ، جمعہ مبارک موڈ، 10 منٹ قبل نماز یاددہانی، 5 نماز عمل ٹریکر اور اردو خط کا سائز شامل کر دیا گیا ہے۔",
+      "url": "https://ameba92.github.io/aab-e-hayat/#install",
+      "date": "2026-12-26",
+      "silent_on_first_install": false
+    },
     {
       "id": "welcome-v2-3-beta",
       "title_ur": "آبِ حیات v2.3 بیٹا — لائیو مواد اپڈیٹ (OTA)!",
       "body_ur": "اب احکامِ قرآن میں کوئی بھی نئی اصلاح یا بہتری بغیر نئی ایپ ڈاؤن لوڈ کیے خودکار طور پر آپ کے موبائل میں اپڈیٹ ہو جایا کرے گی۔",
       "url": "https://github.com/ameba92/aab-e-hayat/releases/latest",
       "date": "2026-12-26",
-      "silent_on_first_install": false
-    },
-    {
-      "id": "welcome-v2-2-beta",
-      "title_ur": "آبِ حیات v2.2 بیٹا میں خوش آمدید!",
-      "body_ur": "اب آپ کو روزانہ حکمِ روز، اہم اسلامی مواقع اور نئی اپڈیٹس کے پش نوٹیفکیشن براہِ راست موصول ہوں گے۔ جزاکم اللہ خیراً!",
-      "url": "https://github.com/ameba92/aab-e-hayat/releases/latest",
-      "date": "2026-12-25",
       "silent_on_first_install": true
     }
   ]

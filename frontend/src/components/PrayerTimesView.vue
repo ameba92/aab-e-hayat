@@ -11,17 +11,56 @@ import {
   CITIES,
   calculatePrayerTimes
 } from '../utils/prayerTimes'
+import { getHijriDate, loadHijriOffset } from '../utils/hijriCalendar'
+import { JUMMAH_SUNNAHS } from '../data/dailyWorshipData'
+import DailyWorshipHub from './DailyWorshipHub.vue'
 
 const props = defineProps({
-  location: { type: Object, required: true }
+  location: { type: Object, required: true },
+  initialSubTab: { type: String, default: 'namaz' }
 })
 
 const emit = defineEmits(['update-location', 'detect-gps', 'notify', 'next-prayer-updated'])
 
 const SETTINGS_KEY = 'aab_e_hayat_namaz_settings_v2'
 const TASBEEH_KEY = 'aab_e_hayat_tasbeeh_v1'
+const JUMMAH_KEY = 'aab_e_hayat_jummah_v1'
 
-const subTab = ref('namaz') // 'namaz' | 'ramadan' | 'tasbeeh'
+const subTab = ref(props.initialSubTab || 'namaz') // 'namaz' | 'azkar' | 'asma' | 'tracker' | 'tasbeeh' | 'ramadan'
+watch(
+  () => props.initialSubTab,
+  (val) => {
+    if (val) subTab.value = val
+  }
+)
+
+const hijriOffset = ref(loadHijriOffset())
+const hijriToday = computed(() => getHijriDate(now.value, hijriOffset.value))
+const showJummahPanel = ref(new Date().getDay() === 5)
+
+function loadJummahChecks() {
+  try {
+    const raw = localStorage.getItem(JUMMAH_KEY)
+    if (raw) return JSON.parse(raw)
+  } catch {
+    // ignore
+  }
+  return {}
+}
+const jummahChecks = ref(loadJummahChecks())
+function toggleJummahSunnah(key) {
+  jummahChecks.value = { ...jummahChecks.value, [key]: !jummahChecks.value[key] }
+  navigator.vibrate?.(12)
+  try {
+    localStorage.setItem(JUMMAH_KEY, JSON.stringify(jummahChecks.value))
+  } catch {
+    // ignore
+  }
+}
+function openDuroodTasbeeh() {
+  selectZikrPreset('durood')
+  subTab.value = 'tasbeeh'
+}
 
 const AZAN_OPTIONS = [
   { key: 'makkah', label_ur: 'اذانِ مکہ مکرمہ (مسجد الحرام)', file: '/audio/azan_makkah.mp3' },
@@ -44,7 +83,7 @@ function loadSettings() {
     const raw = localStorage.getItem(SETTINGS_KEY) || localStorage.getItem('aab_e_hayat_namaz_settings_v1')
     if (raw) {
       const parsed = JSON.parse(raw)
-      return { azanSound: 'makkah', ...parsed }
+      return { azanSound: 'makkah', preAlert10Min: true, ...parsed }
     }
   } catch {
     // ignore
@@ -53,6 +92,7 @@ function loadSettings() {
     method: 'karachi',
     asr: 'hanafi',
     leadMinutes: 0,
+    preAlert10Min: true,
     azanSound: 'makkah',
     alarms: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true }
   }
@@ -313,21 +353,35 @@ function persistSettings() {
 }
 
 function syncNativeAlarms() {
-  const payload = prayers.value
-    .filter((p) => p.alertable)
-    .map((p) => {
-      let totalMins = p.h24 * 60 + p.minute - (settings.value.leadMinutes || 0)
-      if (totalMins < 0) totalMins += 24 * 60
-      return {
-        key: p.key,
-        name_ur: p.name_ur,
-        name_en: p.name_en,
-        hour: Math.floor(totalMins / 60),
-        minute: totalMins % 60,
-        enabled: !!settings.value.alarms[p.key],
-        time_label: p.formatted
-      }
+  const alertable = prayers.value.filter((p) => p.alertable)
+  const payload = alertable.map((p) => {
+    let totalMins = p.h24 * 60 + p.minute - (settings.value.leadMinutes || 0)
+    if (totalMins < 0) totalMins += 24 * 60
+    return {
+      key: p.key,
+      name_ur: p.name_ur,
+      name_en: p.name_en,
+      hour: Math.floor(totalMins / 60),
+      minute: totalMins % 60,
+      enabled: !!settings.value.alarms[p.key],
+      time_label: p.formatted
+    }
+  })
+
+  // Optional gentle 10-minute Pre-Namaz reminder alarms
+  for (const p of alertable) {
+    let preMins = p.h24 * 60 + p.minute - 10
+    if (preMins < 0) preMins += 24 * 60
+    payload.push({
+      key: `pre_${p.key}`,
+      name_ur: p.name_ur,
+      name_en: p.name_en,
+      hour: Math.floor(preMins / 60),
+      minute: preMins % 60,
+      enabled: !!settings.value.preAlert10Min && !!settings.value.alarms[p.key],
+      time_label: p.formatted
     })
+  }
 
   emit(
     'next-prayer-updated',
@@ -433,25 +487,87 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="dashboard-grid" aria-label="نماز، رمضان اور تسبیح">
-    <!-- Clean 3-Way Sub-Navigation: Namaz | Ramadan | Tasbeeh -->
-    <div class="dash-subnav" role="tablist">
+  <section class="dashboard-grid" aria-label="نماز، اذکار، اسماء الحسنیٰ، رمضان اور تسبیح">
+    <!-- Live Hijri Date Strip & Jummah Quick Toggle -->
+    <div class="sanctuary-panel hijri-strip">
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+        <i class="pi pi-calendar" style="color: var(--gold-soft)"></i>
+        <strong style="color: var(--gold-soft); font-size: 0.9rem">{{ hijriToday.formattedUr }}</strong>
+        <Tag v-if="hijriToday.isFriday" value="جمعہ مبارک ✨" severity="success" rounded />
+        <Tag v-else-if="hijriToday.sunnahFastHint" value="مسنون روزہ" severity="warn" rounded />
+      </div>
+      <Button
+        :label="showJummahPanel ? 'جمعہ موڈ بند' : 'جمعہ موڈ'"
+        icon="pi pi-star"
+        size="small"
+        severity="warn"
+        :outlined="!showJummahPanel"
+        @click="showJummahPanel = !showJummahPanel"
+      />
+    </div>
+
+    <!-- Jummah Mubarak Mode Panel (Auto-open on Fridays, toggleable any day) -->
+    <div v-if="showJummahPanel" class="sanctuary-panel panel-section jummah-banner">
+      <div class="section-heading">
+        <h3 class="section-title">
+          <i class="pi pi-star-fill" style="color: var(--gold-soft)"></i>
+          جمعہ مبارک — مسنون اعمال اور درودِ پاک ﷺ
+        </h3>
+        <Button label="درودِ پاک تسبیح" icon="pi pi-circle" size="small" severity="warn" @click="openDuroodTasbeeh" />
+      </div>
+      <div class="amal-grid">
+        <button
+          v-for="s in JUMMAH_SUNNAHS"
+          :key="s.key"
+          type="button"
+          class="amal-pill"
+          :class="{ done: !!jummahChecks[s.key] }"
+          @click="toggleJummahSunnah(s.key)"
+        >
+          <i :class="jummahChecks[s.key] ? 'pi pi-check-circle' : 'pi pi-circle'"></i>
+          <span>{{ s.label_ur }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean 6-Way Worship Sub-Navigation -->
+    <div class="worship-subnav" role="tablist">
       <button type="button" class="dash-subnav-btn" :class="{ active: subTab === 'namaz' }" @click="subTab = 'namaz'">
         <i class="pi pi-clock"></i>
         <span>اوقات و اذان</span>
       </button>
-      <button type="button" class="dash-subnav-btn" :class="{ active: subTab === 'ramadan' }" @click="subTab = 'ramadan'">
-        <i class="pi pi-moon"></i>
-        <span>رمضان سحر/افطار</span>
+      <button type="button" class="dash-subnav-btn" :class="{ active: subTab === 'azkar' }" @click="subTab = 'azkar'">
+        <i class="pi pi-sun"></i>
+        <span>اذکار و دعائیں</span>
+      </button>
+      <button type="button" class="dash-subnav-btn" :class="{ active: subTab === 'asma' }" @click="subTab = 'asma'">
+        <i class="pi pi-sparkles"></i>
+        <span>اسماء الحسنیٰ</span>
+      </button>
+      <button type="button" class="dash-subnav-btn" :class="{ active: subTab === 'tracker' }" @click="subTab = 'tracker'">
+        <i class="pi pi-check-square"></i>
+        <span>عمل و کیلنڈر</span>
       </button>
       <button type="button" class="dash-subnav-btn" :class="{ active: subTab === 'tasbeeh' }" @click="subTab = 'tasbeeh'">
         <i class="pi pi-circle"></i>
-        <span>تسبیح کاؤنٹر</span>
+        <span>تسبیح</span>
+      </button>
+      <button type="button" class="dash-subnav-btn" :class="{ active: subTab === 'ramadan' }" @click="subTab = 'ramadan'">
+        <i class="pi pi-moon"></i>
+        <span>رمضان</span>
       </button>
     </div>
 
+    <!-- ==================== NEW DAILY WORSHIP TABS ==================== -->
+    <DailyWorshipHub
+      v-if="subTab === 'azkar' || subTab === 'asma' || subTab === 'tracker'"
+      :mode="subTab"
+      @notify="(m) => emit('notify', m)"
+      @hijri-changed="(off) => (hijriOffset = off)"
+    />
+
     <!-- ==================== TAB 1: NAMAZ & CUSTOM AZAN ALARMS ==================== -->
-    <template v-if="subTab === 'namaz'">
+    <template v-else-if="subTab === 'namaz'">
       <div class="sanctuary-panel hero-resume-banner">
         <div class="hero-resume-copy">
           <div class="hero-eyebrow">
@@ -520,6 +636,16 @@ onUnmounted(() => {
             آج کے اوقاتِ نماز اور الارم
           </h3>
           <Tag value="عین وقت پر الارم فعال" severity="success" rounded />
+        </div>
+
+        <div class="prayer-time-card" style="margin-bottom: 12px; border-color: rgba(243, 215, 125, 0.35)">
+          <div>
+            <div style="font-weight: 700; font-size: 0.94rem; color: var(--gold-soft)">نماز سے 10 منٹ پہلے یاددہانی</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted)">
+              وضو اور تیاری کے لیے ہر فعال نماز سے 10 منٹ قبل ہلکا نوٹیفکیشن
+            </div>
+          </div>
+          <ToggleSwitch v-model="settings.preAlert10Min" @change="requestAlertPermission" aria-label="10 منٹ قبل یاددہانی" />
         </div>
 
         <div class="prayer-cards-grid">
