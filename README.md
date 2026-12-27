@@ -40,11 +40,11 @@ Anyone can download and install the complete signed Android APK directly — **a
 
 1. **Choose & Download your Android APK (`v2.7.0-beta`):**
 
-| Build Variant | Best For | GitHub Release Download | Direct Repo Mirror |
-| :--- | :--- | :--- | :--- |
-| **ARM Universal** *(Recommended)* | Works on **all** 64-bit & 32-bit ARM Android phones (`35.23 MB`) | [Aab-e-Hayat-2.7.0-arm-universal.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.0-beta/Aab-e-Hayat-2.7.0-arm-universal.apk) | [releases/Aab-e-Hayat-2.7.0-arm-universal.apk](releases/Aab-e-Hayat-2.7.0-arm-universal.apk) |
-| **ARM-v8 (`arm64-v8a`)** | Modern 64-bit Android phones (`20.41 MB`) | [Aab-e-Hayat-2.7.0-arm-v8.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.0-beta/Aab-e-Hayat-2.7.0-arm-v8.apk) | [releases/Aab-e-Hayat-2.7.0-arm-v8.apk](releases/Aab-e-Hayat-2.7.0-arm-v8.apk) |
-| **ARM-v7 (`armeabi-v7a`)** | Older 32-bit Android phones (`17.54 MB`) | [Aab-e-Hayat-2.7.0-arm-v7.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.0-beta/Aab-e-Hayat-2.7.0-arm-v7.apk) | [releases/Aab-e-Hayat-2.7.0-arm-v7.apk](releases/Aab-e-Hayat-2.7.0-arm-v7.apk) |
+| Build Variant | Best For | Direct Signed APK Download (GitHub CDN) |
+| :--- | :--- | :--- |
+| **ARM Universal** *(Recommended)* | Works on **all** 64-bit & 32-bit ARM Android phones (`35.23 MB`) | [Download Aab-e-Hayat-2.7.0-arm-universal.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.0-beta/Aab-e-Hayat-2.7.0-arm-universal.apk) |
+| **ARM-v8 (`arm64-v8a`)** | Modern 64-bit Android phones (`20.41 MB`) | [Download Aab-e-Hayat-2.7.0-arm-v8.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.0-beta/Aab-e-Hayat-2.7.0-arm-v8.apk) |
+| **ARM-v7 (`armeabi-v7a`)** | Older 32-bit Android phones (`17.54 MB`) | [Download Aab-e-Hayat-2.7.0-arm-v7.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.0-beta/Aab-e-Hayat-2.7.0-arm-v7.apk) |
 
    - **Official Website:** [ameba92.github.io/aab-e-hayat](https://ameba92.github.io/aab-e-hayat/)
 2. Open the downloaded `.apk` file on your Android phone (Android 7.0 or newer).
