@@ -47,6 +47,7 @@ Anyone can download and install the complete signed Android APK directly — **a
 | **ARM-v7 (`armeabi-v7a`)** | Older 32-bit Android phones (`15.98 MB`) | [Download Aab-e-Hayat-2.7.1-arm-v7.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.1-beta/Aab-e-Hayat-2.7.1-arm-v7.apk) |
 
    - **Official Website:** [ameba92.github.io/aab-e-hayat](https://ameba92.github.io/aab-e-hayat/) • **Privacy Policy:** [privacy.html](https://ameba92.github.io/aab-e-hayat/privacy.html)
+   - **Firebase Beta Tester Link (Auto-Updates via Google App Tester):** [Join Aab-e-Hayat Beta](https://appdistribution.firebase.dev/i/dddd2c5664599fe3)
    - **Verified SHA-256 Checksums:** [SHA256SUMS.txt](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.1-beta/SHA256SUMS.txt) • **Auto-Updates:** Add `https://github.com/ameba92/aab-e-hayat` in [Obtainium](https://obtainium.imranr.dev/)
    - **Store Submission & Free Distribution Kit:** See [STORE_SUBMISSION_GUIDE.md](STORE_SUBMISSION_GUIDE.md) (Samsung Galaxy Store, Amazon Appstore, Huawei AppGallery, F-Droid, itch.io, Firebase App Distribution & Play Protect Appeals)
 2. Open the downloaded `.apk` file on your Android phone (Android 7.0 or newer).

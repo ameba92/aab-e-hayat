@@ -42,11 +42,10 @@ This kit contains everything required to publish **Aab-e-Hayat (`com.aabehayat.a
 2. **Official HTTPS Website (GitHub Pages):** `https://ameba92.github.io/aab-e-hayat/` (with live 5-Ahkam interactive demo + EN/Urdu toggle + Privacy Policy).
 3. **Obtainium Auto-Updates:** Users can add `https://github.com/ameba92/aab-e-hayat` in [Obtainium](https://obtainium.imranr.dev/) (one-tap link is live on the website!) to receive automatic background updates straight from GitHub Releases.
 
-### B. Firebase App Distribution ($0 — Already Inside Your Existing Firebase Project!)
-No Google Play Console account required!
-1. Open [Firebase App Distribution (`aab-e-hayat-e3131`)](https://console.firebase.google.com/project/aab-e-hayat-e3131/appdistribution).
-2. Click **Get started**, upload `releases/Aab-e-Hayat-2.7.1-arm-universal.apk`.
-3. Create a tester group (e.g., `beta-testers`) or create a **Public Invite Link** so anyone can install & receive automatic beta update notifications via Google's official App Tester app.
+### B. Firebase App Distribution ($0 — LIVE!)
+- **Public Beta Tester Invite Link:** `https://appdistribution.firebase.dev/i/dddd2c5664599fe3`
+- **Tester Group:** `beta-testers` (connected to `v2.7.1-beta (2007001)`).
+- Anyone who opens that link joins via Google's official Firebase App Tester and automatically gets notified for every future build you upload.
 
 ### C. Samsung Galaxy Store ($0 Registration — Reaches All Samsung Phones Without Sideload Prompts!)
 1. Register free at [Samsung Galaxy Store Seller Portal](https://seller.samsungapps.com/).
