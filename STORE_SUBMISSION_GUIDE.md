@@ -47,10 +47,8 @@ This kit contains everything required to publish **Aab-e-Hayat (`com.aabehayat.a
 - **Tester Group:** `beta-testers` (connected to `v2.7.1-beta (2007001)`).
 - Anyone who opens that link joins via Google's official Firebase App Tester and automatically gets notified for every future build you upload.
 
-### C. Samsung Galaxy Store ($0 Registration — Reaches All Samsung Phones Without Sideload Prompts!)
-1. Register free at [Samsung Galaxy Store Seller Portal](https://seller.samsungapps.com/).
-2. Click **Add New App → Android**, upload `Aab-e-Hayat-2.7.1-arm-universal.apk`.
-3. Paste text from `fastlane/metadata/android/en-US/`, upload `docs/screenshots/app-icon.png` & the 5 showcase screenshots, set Privacy Policy URL to `https://ameba92.github.io/aab-e-hayat/privacy.html`, and submit for Samsung's free review (typically 2–4 business days).
+### C. Samsung Galaxy Store ($0 — Requires Corporate D-U-N-S® Number for Android Apps)
+- Note: Samsung Galaxy Store restricts Private (individual) accounts to non-Android content (Watch faces/themes). Submitting Android apps requires upgrading to a **Corporate Commercial Distribution Seller** with a verified **D-U-N-S® number** at [seller.samsungapps.com](https://seller.samsungapps.com/).
 
 ### D. Amazon Appstore ($0 Registration)
 1. Register free at [Amazon Developer Console](https://developer.amazon.com/apps-and-games/console/apps/list.html).
@@ -64,9 +62,9 @@ This kit contains everything required to publish **Aab-e-Hayat (`com.aabehayat.a
 - `LICENSE` (MIT) and `fastlane/metadata/android/en-US/` are already added in the repo.
 - **Note for F-Droid:** F-Droid builds from source without proprietary Google Play Services / Firebase binaries (`com.google.gms.google-services`). Notice `mobile-android/src-tauri/gen/android/app/build.gradle.kts` ALREADY conditionally applies `google-services` ONLY when `google-services.json` exists — for full F-Droid FOSS compliance, an `foss` Gradle flavor omitting `firebase-messaging-ktx` can be added before submitting a merge request to [fdroiddata](https://gitlab.com/fdroid/fdroiddata).
 
-### G. itch.io ($0 Indie Store)
-1. Sign up free at [itch.io/developers](https://itch.io/developers) → **Create new project** (Classification: Tool / Lifestyle, Platform: Android).
-2. Upload `Aab-e-Hayat-2.7.1-arm-universal.apk` & showcase images, set pricing to **Free ($0)**.
+### G. itch.io ($0 Indie Store — LIVE!)
+- **Public Store Page:** `https://ameba92.itch.io/aab-e-hayat`
+- Published with `Aab-e-Hayat-2.7.1-arm-universal.apk` (Android), cover poster, all 5 showcase screenshots, MIT links, Privacy Policy, and verified SHA-256 checksum.
 
 ---
 
