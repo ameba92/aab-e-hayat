@@ -1,0 +1,3 @@
+ade8e5677d9786408f4dad3623526df57a3e77778d4a362372f9c0e417f69912  Aab-e-Hayat-2.7.1-arm-universal.apk
+58e6503fb4bee223ad2ce3ff67491dfbf5fe4e1396d34994cd4b7fb4be7b8c9f  Aab-e-Hayat-2.7.1-arm-v8.apk
+e6bbebf563f2b86ac7e27537462001cdcdaa8ecadca36ea2d067074ef07bb334  Aab-e-Hayat-2.7.1-arm-v7.apk

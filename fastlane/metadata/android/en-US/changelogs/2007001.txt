@@ -1,0 +1,5 @@
+• Cleaner top title bar (Theme toggle only; all 100 per-commandment backgrounds enabled by default)
+• Improved Midone Clean Daylight font contrast across all screens
+• Optional 100 English translations (EN toggle next to عربی, OFF by default)
+• Bilingual Share Studio (UR / EN / Both), English/Urdu/Surah search, Tasbeeh-e-Fatimah (33→33→34), Auto-Tahajjud & Light/Dark Home Widget sync
+• Slimmer signed APKs (down 3.1 MB)

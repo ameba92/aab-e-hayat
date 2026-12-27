@@ -46,7 +46,9 @@ Anyone can download and install the complete signed Android APK directly — **a
 | **ARM-v8 (`arm64-v8a`)** | Modern 64-bit Android phones (`18.85 MB`) | [Download Aab-e-Hayat-2.7.1-arm-v8.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.1-beta/Aab-e-Hayat-2.7.1-arm-v8.apk) |
 | **ARM-v7 (`armeabi-v7a`)** | Older 32-bit Android phones (`15.98 MB`) | [Download Aab-e-Hayat-2.7.1-arm-v7.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.1-beta/Aab-e-Hayat-2.7.1-arm-v7.apk) |
 
-   - **Official Website:** [ameba92.github.io/aab-e-hayat](https://ameba92.github.io/aab-e-hayat/)
+   - **Official Website:** [ameba92.github.io/aab-e-hayat](https://ameba92.github.io/aab-e-hayat/) • **Privacy Policy:** [privacy.html](https://ameba92.github.io/aab-e-hayat/privacy.html)
+   - **Verified SHA-256 Checksums:** [SHA256SUMS.txt](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.1-beta/SHA256SUMS.txt) • **Auto-Updates:** Add `https://github.com/ameba92/aab-e-hayat` in [Obtainium](https://obtainium.imranr.dev/)
+   - **Store Submission & Free Distribution Kit:** See [STORE_SUBMISSION_GUIDE.md](STORE_SUBMISSION_GUIDE.md) (Samsung Galaxy Store, Amazon Appstore, Huawei AppGallery, F-Droid, itch.io, Firebase App Distribution & Play Protect Appeals)
 2. Open the downloaded `.apk` file on your Android phone (Android 7.0 or newer).
 3. If prompted, allow **"Install from this source"** in Android settings and tap **Install**.
 4. Open **آبِ حیات** — everything works immediately offline!
