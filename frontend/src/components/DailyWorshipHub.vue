@@ -459,7 +459,7 @@ function changeHijriOffset(delta) {
         <div style="font-size: 1.45rem; font-weight: 700; color: var(--gold-soft); margin: 4px 0">
           {{ hijriToday.formattedUr }}
         </div>
-        <div v-if="hijriToday.sunnahFastHint" style="font-size: 0.82rem; color: #6ee7b7; margin-top: 4px">
+        <div v-if="hijriToday.sunnahFastHint" style="font-size: 0.82rem; color: var(--accent-emerald); margin-top: 4px">
           🌙 {{ hijriToday.sunnahFastHint }}
         </div>
       </div>
@@ -467,12 +467,12 @@ function changeHijriOffset(delta) {
       <div style="display: flex; flex-direction: column; gap: 8px">
         <div v-for="ev in upcomingEvents.slice(0, 6)" :key="ev.name_ur" class="prayer-time-card">
           <div>
-            <div style="font-weight: 700; font-size: 0.92rem; color: #fcfaf2">{{ ev.name_ur }}</div>
+            <div style="font-weight: 700; font-size: 0.92rem; color: var(--text-primary)">{{ ev.name_ur }}</div>
             <div style="font-size: 0.76rem; color: var(--text-muted)">{{ ev.note_ur }}</div>
           </div>
           <div style="text-align: left">
             <Tag :value="ev.dateUr" severity="warn" rounded />
-            <div style="font-size: 0.72rem; color: #6ee7b7; margin-top: 3px">
+            <div style="font-size: 0.72rem; color: var(--accent-emerald); margin-top: 3px">
               {{ ev.daysApprox === 0 ? 'آج!' : `تقریباً ${ev.daysApprox} دن باقی` }}
             </div>
           </div>

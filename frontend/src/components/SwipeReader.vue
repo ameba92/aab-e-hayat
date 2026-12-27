@@ -588,11 +588,11 @@ onUnmounted(() => {
         </div>
 
         <!-- Card Footer -->
-        <div class="card-meta-row" style="font-size: 0.76rem; color: rgba(247, 244, 235, 0.85)">
+        <div class="card-meta-row card-footer-meta" style="font-size: 0.76rem; color: var(--text-secondary)">
           <span>
             <i
               :class="currentItem.is_practiced ? 'pi pi-verified' : 'pi pi-check-circle'"
-              :style="{ color: currentItem.is_practiced ? '#f3d77d' : '#34d399', marginLeft: '4px' }"
+              :style="{ color: currentItem.is_practiced ? 'var(--gold-soft)' : 'var(--accent-emerald)', marginLeft: '4px' }"
             ></i>
             {{ currentItem.is_practiced ? 'آج عمل کیا ✓' : 'مطالعہ میں شامل' }}
           </span>

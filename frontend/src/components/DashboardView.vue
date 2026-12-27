@@ -241,10 +241,10 @@ function onRowClick(event) {
       <button type="button" class="kpi-card clickable" @click="emit('go-favorites')">
         <div style="text-align: right">
           <div class="kpi-label">پسندیدہ احکام</div>
-          <div class="kpi-value" style="color: #fda4af">{{ stats.favorites_count }}</div>
+          <div class="kpi-value" style="color: var(--accent-rose)">{{ stats.favorites_count }}</div>
           <div class="kpi-sub">دیکھنے کے لیے ٹیپ کریں</div>
         </div>
-        <div class="kpi-icon-box" style="color: #fda4af; border-color: rgba(244, 63, 94, 0.35)">
+        <div class="kpi-icon-box" style="color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.35)">
           <i class="pi pi-heart-fill"></i>
         </div>
       </button>
@@ -252,7 +252,7 @@ function onRowClick(event) {
       <button type="button" class="kpi-card clickable" @click="openFilteredList('practiced')">
         <div style="text-align: right">
           <div class="kpi-label">آج عمل کیا</div>
-          <div class="kpi-value" style="color: #f3d77d">{{ stats.practiced_count || 0 }}</div>
+          <div class="kpi-value" style="color: var(--gold-soft)">{{ stats.practiced_count || 0 }}</div>
           <div class="kpi-sub">عملی فہرست</div>
         </div>
         <div class="kpi-icon-box">
@@ -263,10 +263,10 @@ function onRowClick(event) {
       <button type="button" class="kpi-card clickable" @click="openFilteredList('notes')">
         <div style="text-align: right">
           <div class="kpi-label">مطالعہ و نوٹس</div>
-          <div class="kpi-value" style="color: #6ee7b7">{{ stats.read_count }}</div>
+          <div class="kpi-value" style="color: var(--accent-emerald)">{{ stats.read_count }}</div>
           <div class="kpi-sub">نوٹس: {{ stats.notes_count || 0 }}</div>
         </div>
-        <div class="kpi-icon-box" style="color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35)">
+        <div class="kpi-icon-box" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.35)">
           <i class="pi pi-book"></i>
         </div>
       </button>
@@ -281,9 +281,9 @@ function onRowClick(event) {
           readonly
           :size="64"
           valueTemplate="{value}%"
-          valueColor="#e5c158"
-          rangeColor="rgba(255,255,255,0.14)"
-          textColor="#fcfaf2"
+          :valueColor="uiTheme === 'midone' ? '#0f766e' : '#e5c158'"
+          :rangeColor="uiTheme === 'midone' ? '#e2e8f0' : 'rgba(255,255,255,0.14)'"
+          :textColor="uiTheme === 'midone' ? '#0f172a' : '#fcfaf2'"
         />
       </button>
     </div>
@@ -431,56 +431,6 @@ function onRowClick(event) {
             </div>
           </div>
         </div>
-
-        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08)">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap">
-            <span style="font-size: 0.86rem; color: var(--gold-soft); font-weight: 600">
-              <i class="pi pi-image" style="margin-left: 5px"></i>
-              پسِ منظر (100 منفرد تصاویر)
-            </span>
-            <Button
-              :label="bgMode === 'per_commandment' ? 'ہر حکم کا منفرد ✓' : 'منفرد آن کریں'"
-              size="small"
-              :severity="bgMode === 'per_commandment' ? 'success' : 'secondary'"
-              :outlined="bgMode !== 'per_commandment'"
-              @click="emit('set-bg-mode', bgMode === 'per_commandment' ? 'fixed' : 'per_commandment')"
-            />
-          </div>
-
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
-            <button
-              v-for="bg in backgrounds"
-              :key="bg.file"
-              type="button"
-              @click="emit('select-background', bg.file)"
-              :style="{
-                cursor: 'pointer',
-                padding: '6px',
-                borderRadius: '12px',
-                background: 'rgba(255,255,255,0.04)',
-                border:
-                  bgMode === 'fixed' && activeBackground === bg.file
-                    ? '1.5px solid #f3d77d'
-                    : '1px solid rgba(255,255,255,0.1)',
-                color: '#f7f4eb',
-                fontFamily: 'var(--font-ui)',
-                textAlign: 'center'
-              }"
-            >
-              <div
-                :style="{
-                  height: '38px',
-                  borderRadius: '8px',
-                  backgroundImage: `url(/backgrounds/${bg.file})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  marginBottom: '5px'
-                }"
-              ></div>
-              <div style="font-size: 0.72rem">{{ bg.label }}</div>
-            </button>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -564,7 +514,7 @@ function onRowClick(event) {
               :href="msg.url"
               target="_blank"
               rel="noopener"
-              style="color: #6ee7b7; font-size: 0.8rem; font-weight: 600"
+              style="color: var(--accent-emerald); font-size: 0.8rem; font-weight: 600"
             >
               تفصیل دیکھیں ←
             </a>
@@ -657,7 +607,7 @@ function onRowClick(event) {
           />
         </div>
         <div class="prayer-time-card" style="justify-content: center; text-align: center">
-          <span class="worship-urdu-text" style="color: #fcfaf2">لوگوں سے اچھی بات کہو — (سورۃ البقرۃ، آیت 83)</span>
+          <span class="worship-urdu-text" style="color: var(--text-primary)">لوگوں سے اچھی بات کہو — (سورۃ البقرۃ، آیت 83)</span>
         </div>
       </div>
 

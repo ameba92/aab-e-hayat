@@ -841,13 +841,13 @@ onUnmounted(() => {
         <!-- Illuminated Haptic Tap Circle -->
         <button type="button" class="tasbeeh-tap-ring" @click="tapTasbeeh" aria-label="تسبیح گنیں">
           <svg class="tasbeeh-svg" viewBox="0 0 220 220" aria-hidden="true">
-            <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10" />
+            <circle cx="110" cy="110" r="96" fill="none" class="tasbeeh-ring-track" stroke-width="10" />
             <circle
               cx="110"
               cy="110"
               r="96"
               fill="none"
-              stroke="#f3d77d"
+              class="tasbeeh-ring-progress"
               stroke-width="10"
               stroke-linecap="round"
               :stroke-dasharray="2 * Math.PI * 96"
@@ -860,7 +860,7 @@ onUnmounted(() => {
             <span class="tasbeeh-target-sub">
               از {{ displayTapTarget }}<template v-if="isFatimahMode"> ({{ tasbeeh.count }}/100)</template>
             </span>
-            <span style="font-size: 0.76rem; color: #6ee7b7; margin-top: 4px">ٹیپ کریں</span>
+            <span style="font-size: 0.76rem; color: var(--accent-emerald); margin-top: 4px">ٹیپ کریں</span>
           </div>
         </button>
 

@@ -309,11 +309,11 @@ onUnmounted(() => {
         </div>
         <div class="qibla-metric-box">
           <span class="kpi-label">بیت اللہ سے فاصلہ</span>
-          <strong style="color: #6ee7b7">{{ qibla.distanceKm.toLocaleString() }} km</strong>
+          <strong style="color: var(--accent-emerald)">{{ qibla.distanceKm.toLocaleString() }} km</strong>
         </div>
         <div class="qibla-metric-box">
           <span class="kpi-label">کمپاس دقت</span>
-          <strong :style="{ color: calibrationAccuracy >= 2 ? '#6ee7b7' : '#fda4af' }">
+          <strong :style="{ color: calibrationAccuracy >= 2 ? 'var(--accent-emerald)' : 'var(--accent-rose)' }">
             {{ accuracyLabelUr }}
           </strong>
         </div>
@@ -337,7 +337,7 @@ onUnmounted(() => {
         />
       </div>
 
-      <p v-if="sensorError" style="margin: 0; color: #fda4af; font-size: 0.84rem">{{ sensorError }}</p>
+      <p v-if="sensorError" style="margin: 0; color: var(--accent-rose); font-size: 0.84rem">{{ sensorError }}</p>
       <p style="margin: 0; color: var(--text-muted); font-size: 0.78rem; text-align: center">
         نوٹ: درست نتیجے کے لیے اپنا شہر یا GPS لازمی منتخب کریں اور فون کو ہموار رکھ کر ہلکا سا 8 کی شکل میں کیلیبریٹ کریں۔
       </p>

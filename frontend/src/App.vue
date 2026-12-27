@@ -304,10 +304,10 @@ const activeCommandment = computed(() => {
 })
 
 const resolvedBackdropUrl = computed(() => {
-  if (bgMode.value === 'per_commandment' && activeCommandment.value?.bg_image) {
+  if (activeCommandment.value?.bg_image) {
     return `/backgrounds/cards/${activeCommandment.value.bg_image}`
   }
-  return `/backgrounds/${activeBackground.value}`
+  return '/backgrounds/cards/bg-001.webp'
 })
 
 const shareTargetBgUrl = computed(() => {
@@ -676,27 +676,6 @@ onUnmounted(() => {
           >
             <i :class="uiTheme === 'midone' ? 'pi pi-moon' : 'pi pi-sun'"></i>
           </button>
-          <div class="bg-switcher" aria-label="پس منظر منتخب کریں">
-            <button
-              type="button"
-              class="bg-mode-btn"
-              :class="{ active: bgMode === 'per_commandment' }"
-              title="ہر حکم کا اپنا پسِ منظر"
-              @click="handleSetBgMode('per_commandment')"
-            >
-              <i class="pi pi-images"></i>
-            </button>
-            <button
-              v-for="bg in backgrounds"
-              :key="bg.file"
-              type="button"
-              class="bg-thumb"
-              :class="{ active: bgMode === 'fixed' && activeBackground === bg.file }"
-              :style="{ backgroundImage: `url(/backgrounds/${bg.file})` }"
-              :aria-label="bg.label"
-              @click="handleSelectBackground(bg.file)"
-            ></button>
-          </div>
         </div>
       </nav>
     </header>
@@ -706,11 +685,11 @@ onUnmounted(() => {
       <!-- Non-intrusive In-App Update Banner -->
       <div
         v-if="updateInfo?.updateAvailable && !updateBannerDismissed"
-        class="sanctuary-panel"
+        class="sanctuary-panel update-banner-strip"
         style="margin-bottom: 12px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-color: rgba(243, 215, 125, 0.7); background: linear-gradient(135deg, rgba(217, 180, 74, 0.22), rgba(16, 185, 129, 0.22))"
       >
-        <div style="display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: #fcfaf2">
-          <i class="pi pi-download" style="color: #f3d77d"></i>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--text-primary)">
+          <i class="pi pi-download" style="color: var(--gold-soft)"></i>
           <span>نیا ورژن <strong>v{{ updateInfo.latestVersion }}</strong> دستیاب ہے! (موجودہ: v{{ APP_VERSION }})</span>
         </div>
         <div style="display: flex; align-items: center; gap: 6px">
@@ -724,7 +703,7 @@ onUnmounted(() => {
           </a>
           <button
             type="button"
-            style="border: none; background: transparent; color: #c5d4ce; cursor: pointer; padding: 4px"
+            style="border: none; background: transparent; color: var(--text-muted); cursor: pointer; padding: 4px"
             aria-label="بند کریں"
             @click="updateBannerDismissed = true"
           >

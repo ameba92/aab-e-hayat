@@ -10,6 +10,8 @@
   --text-primary: #fcfaf2;
   --text-secondary: #d8e5e0;
   --text-muted: #a4bdb4;
+  --accent-emerald: #6ee7b7;
+  --accent-rose: #fda4af;
   --rose-fav: #f43f5e;
   --font-urdu: 'Noto Nastaliq Urdu', 'Amiri', 'Noto Naskh Arabic', serif;
   --font-ui: 'Noto Naskh Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -1627,12 +1629,30 @@ html[dir='rtl'] .p-paginator-last svg {
 [data-ui-theme='midone'] {
   --text-primary: #0f172a;
   --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-muted: #475569;
   --gold-soft: #0f766e;
+  --accent-emerald: #047857;
+  --accent-rose: #be123c;
   --glass-bg: #ffffff;
   --glass-bg-card: rgba(255, 255, 255, 0.94);
   --glass-border: #cbd5e1;
   color: #0f172a;
+}
+
+.tasbeeh-ring-track {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+
+.tasbeeh-ring-progress {
+  stroke: #f3d77d;
+}
+
+[data-ui-theme='midone'] .tasbeeh-ring-track {
+  stroke: #cbd5e1;
+}
+
+[data-ui-theme='midone'] .tasbeeh-ring-progress {
+  stroke: #0f766e;
 }
 
 [data-ui-theme='midone'] .bg-overlay {
@@ -1841,6 +1861,154 @@ html[dir='rtl'] .p-paginator-last svg {
 [data-ui-theme='midone'] .p-select {
   background: #f8fafc !important;
   border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+/* v2.7.1 Complete Midone Daylight Font & Surface Contrast Fixes */
+[data-ui-theme='midone'] .mobile-cmd-text,
+[data-ui-theme='midone'] .fav-card-text,
+[data-ui-theme='midone'] .tasbeeh-preset-ar,
+[data-ui-theme='midone'] .worship-urdu-text,
+[data-ui-theme='midone'] .dua-urdu,
+[data-ui-theme='midone'] .table-urdu-cell,
+[data-ui-theme='midone'] .asma-urdu,
+[data-ui-theme='midone'] .card-footer-meta {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+[data-ui-theme='midone'] .tasbeeh-target-sub,
+[data-ui-theme='midone'] .kpi-label,
+[data-ui-theme='midone'] .kpi-sub,
+[data-ui-theme='midone'] .asma-en,
+[data-ui-theme='midone'] .asma-num,
+[data-ui-theme='midone'] .week-bar-day {
+  color: #475569 !important;
+}
+
+[data-ui-theme='midone'] .week-bar-val {
+  color: #047857 !important;
+}
+
+[data-ui-theme='midone'] .week-bar-track,
+[data-ui-theme='midone'] .surah-bar-track {
+  background: #e2e8f0 !important;
+}
+
+[data-ui-theme='midone'] .action-pill-btn {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+[data-ui-theme='midone'] .action-pill-btn.is-fav {
+  background: #fff1f2 !important;
+  border-color: #fda4af !important;
+  color: #be123c !important;
+}
+
+[data-ui-theme='midone'] .action-pill-btn.is-practiced {
+  background: #ecfdf5 !important;
+  border-color: #6ee7b7 !important;
+  color: #047857 !important;
+}
+
+[data-ui-theme='midone'] .action-pill-btn.is-share {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1e3a5f !important;
+}
+
+[data-ui-theme='midone'] .note-preview-pill {
+  background: #f0fdfa !important;
+  border-color: #99f6e4 !important;
+  color: #0f766e !important;
+}
+
+[data-ui-theme='midone'] .qibla-metric-box {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .compass-outer {
+  background: radial-gradient(circle, #ffffff 0%, #f1f5f9 75%, #e2e8f0 100%) !important;
+  border-color: #94a3b8 !important;
+}
+
+[data-ui-theme='midone'] .compass-center-hub {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .cardinal {
+  color: #334155 !important;
+}
+
+[data-ui-theme='midone'] .cardinal.n {
+  color: #be123c !important;
+}
+
+[data-ui-theme='midone'] .ramadan-hero,
+[data-ui-theme='midone'] .ramadan-time-card,
+[data-ui-theme='midone'] .jummah-banner {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .p-datatable {
+  --p-datatable-header-cell-background: #f1f5f9;
+  --p-datatable-row-background: #ffffff;
+  --p-datatable-row-hover-background: #f0fdfa;
+  --p-datatable-border-color: #e2e8f0;
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .p-datatable th,
+[data-ui-theme='midone'] .p-datatable td {
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .p-toast .p-toast-message {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+
+[data-ui-theme='midone'] .p-button-outlined,
+[data-ui-theme='midone'] .p-button-text {
+  color: #1e3a5f !important;
+}
+
+[data-ui-theme='midone'] .p-button-outlined.p-button-secondary {
+  border-color: #94a3b8 !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .p-button-outlined.p-button-danger,
+[data-ui-theme='midone'] .p-button-text.p-button-danger {
+  color: #be123c !important;
+}
+
+[data-ui-theme='midone'] .p-select-option {
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .p-dialog-content,
+[data-ui-theme='midone'] .p-dialog-header,
+[data-ui-theme='midone'] .p-dialog-footer {
+  color: #0f172a !important;
+}
+
+[data-ui-theme='midone'] .update-banner-strip {
+  background: linear-gradient(135deg, #f0fdfa, #eff6ff) !important;
+  border-color: #99f6e4 !important;
+  color: #0f172a !important;
 }
 
 /* ==================== v2.7.0 ENGLISH TRANSLATION CARD & TAHAJJUD ==================== */

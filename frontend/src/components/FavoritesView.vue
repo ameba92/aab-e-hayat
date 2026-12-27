@@ -43,7 +43,7 @@ const favorites = computed(() => {
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
         <div>
           <h2 class="section-title" style="font-size: 1.2rem">
-            <i class="pi pi-heart-fill" style="color: #fda4af"></i>
+            <i class="pi pi-heart-fill" style="color: var(--accent-rose)"></i>
             پسندیدہ احکام ({{ allFavorites.length }})
           </h2>
           <p style="margin: 4px 0 0; color: var(--text-secondary); font-size: 0.84rem">

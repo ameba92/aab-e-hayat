@@ -106,7 +106,7 @@ function finishOnboarding() {
     <div v-if="step === 1" style="display: flex; flex-direction: column; gap: 12px">
       <div style="text-align: center">
         <i class="pi pi-map-marker" style="font-size: 2rem; color: #34d399; margin-bottom: 6px"></i>
-        <h3 style="margin: 0 0 4px; color: #fcfaf2">1. اپنا شہر منتخب کریں</h3>
+        <h3 style="margin: 0 0 4px; color: var(--text-primary)">1. اپنا شہر منتخب کریں</h3>
         <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted)">
           درست اوقاتِ نماز اور قبلہ کی سمت کے لیے اپنا شہر چنیں یا GPS استعمال کریں۔
         </p>
@@ -132,7 +132,7 @@ function finishOnboarding() {
     <!-- Step 2: Notifications & Azan Permission -->
     <div v-else-if="step === 2" style="display: flex; flex-direction: column; gap: 12px; text-align: center">
       <i class="pi pi-bell" style="font-size: 2rem; color: var(--gold-soft)"></i>
-      <h3 style="margin: 0; color: #fcfaf2">2. اذان اور روزانہ یاددہانی فعال کریں</h3>
+      <h3 style="margin: 0; color: var(--text-primary)">2. اذان اور روزانہ یاددہانی فعال کریں</h3>
       <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.8">
         اوقاتِ نماز کی اذان، 10 منٹ قبل تیاری اور روزانہ حکمِ قرآن کے پیغامات بروقت حاصل کرنے کے لیے نوٹیفکیشن کی اجازت دیں۔
       </p>
@@ -147,8 +147,8 @@ function finishOnboarding() {
     <!-- Step 3: Comfortable Urdu Font Size -->
     <div v-else style="display: flex; flex-direction: column; gap: 12px">
       <div style="text-align: center">
-        <i class="pi pi-search-plus" style="font-size: 2rem; color: #6ee7b7"></i>
-        <h3 style="margin: 4px 0; color: #fcfaf2">3. اردو خط کا آرام دہ سائز چنیں</h3>
+        <i class="pi pi-search-plus" style="font-size: 2rem; color: var(--accent-emerald)"></i>
+        <h3 style="margin: 4px 0; color: var(--text-primary)">3. اردو خط کا آرام دہ سائز چنیں</h3>
         <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted)">
           آپ اسے کسی بھی وقت پڑھتے ہوئے تبدیل کر سکتے ہیں۔
         </p>
@@ -186,7 +186,7 @@ function finishOnboarding() {
       </div>
 
       <div class="prayer-time-card" style="justify-content: center; text-align: center; padding: 14px">
-        <span class="worship-urdu-text" style="color: #fcfaf2; font-weight: 700">
+        <span class="worship-urdu-text" style="color: var(--text-primary); font-weight: 700">
           لوگوں سے اچھی بات کہو — (سورۃ البقرۃ، آیت 83)
         </span>
       </div>
