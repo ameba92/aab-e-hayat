@@ -65,9 +65,10 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/widget_subtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="احکامِ قرآن 100"
+            android:text="احکامِ قرآن"
             android:textColor="#9CBAB0"
             android:textSize="10sp" />
     </LinearLayout>

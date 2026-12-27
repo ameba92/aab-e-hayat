@@ -1842,3 +1842,129 @@ html[dir='rtl'] .p-paginator-last svg {
   background: #f8fafc !important;
   border-color: #cbd5e1 !important;
 }
+
+/* ==================== v2.7.0 ENGLISH TRANSLATION CARD & TAHAJJUD ==================== */
+.commandment-en-box {
+  direction: ltr;
+  text-align: center;
+  margin: 4px auto 8px;
+  max-width: 96%;
+  padding: 8px 13px;
+  border-radius: 13px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(110, 231, 183, 0.32);
+}
+
+.commandment-en-text {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: calc(0.92rem * var(--urdu-scale, 1));
+  font-weight: 600;
+  line-height: 1.5;
+  color: #d1fae5;
+}
+
+.commandment-en-ref {
+  display: inline-block;
+  margin-top: 3px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f3d77d;
+  opacity: 0.9;
+}
+
+[data-ui-theme='midone'] .commandment-en-box {
+  background: #f0fdfa !important;
+  border-color: #99f6e4 !important;
+}
+
+[data-ui-theme='midone'] .commandment-en-text {
+  color: #0f766e !important;
+}
+
+[data-ui-theme='midone'] .commandment-en-ref {
+  color: #1e3a5f !important;
+}
+
+.tahajjud-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(217, 180, 74, 0.14));
+  border: 1px solid rgba(243, 215, 125, 0.36);
+}
+
+[data-ui-theme='midone'] .tahajjud-card {
+  background: #f0fdfa !important;
+  border-color: #99f6e4 !important;
+  color: #0f172a !important;
+}
+
+.fatimah-stage-pills {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.fatimah-stage-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-muted);
+}
+
+.fatimah-stage-pill.active {
+  background: rgba(217, 180, 74, 0.24);
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
+}
+
+.fatimah-stage-pill.done {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+[data-ui-theme='midone'] .fatimah-stage-pill {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+[data-ui-theme='midone'] .fatimah-stage-pill.active {
+  background: #1e3a5f;
+  border-color: #1e3a5f;
+  color: #ffffff;
+}
+
+[data-ui-theme='midone'] .fatimah-stage-pill.done {
+  background: #ecfdf5;
+  border-color: #0f766e;
+  color: #065f46;
+}
+
+@media (max-width: 390px) {
+  .swipe-header-bar.design-a-bar {
+    padding: 5px 6px;
+    gap: 4px;
+  }
+  .design-a-pill {
+    padding: 2px 7px;
+    font-size: 0.72rem;
+  }
+  .design-a-btn {
+    padding: 3px 5.5px;
+    font-size: 0.7rem;
+  }
+}

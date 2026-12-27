@@ -255,3 +255,22 @@ export function calculatePrayerTimes({
     { key: 'isha', name_ur: 'عشاء', name_en: 'Isha', icon: 'pi pi-star', alertable: true, ...formatTime12h(raw.isha) }
   ]
 }
+
+// Offline Last-Third of the Night (Tahajjud) window between Maghrib and Fajr
+export function calculateTahajjudWindow(prayersList) {
+  const fajr = prayersList.find((p) => p.key === 'fajr')
+  const maghrib = prayersList.find((p) => p.key === 'maghrib')
+  if (!fajr || !maghrib) return null
+
+  const maghribMins = maghrib.h24 * 60 + maghrib.minute
+  const fajrMins = fajr.h24 * 60 + fajr.minute
+  const nightMins = (24 * 60 - maghribMins) + fajrMins
+  const tahajjudStartMins = (maghribMins + Math.round((nightMins * 2) / 3)) % (24 * 60)
+
+  const start = formatTime12h(tahajjudStartMins / 60)
+  return {
+    startFormatted: start.formatted,
+    endFormatted: fajr.formatted,
+    nightHours: (nightMins / 60).toFixed(1)
+  }
+}

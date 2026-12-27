@@ -7,13 +7,13 @@
 
 **A serene, 100% offline, completely free & ad-free Islamic Android companion designed to bring the timeless guidance of the Holy Quran into everyday life.**
 
-[![Download Universal APK](https://img.shields.io/badge/Download%20APK-ARM%20Universal%20(v2.6.0--beta)-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ameba92/aab-e-hayat/releases/download/v2.6.0-beta/Aab-e-Hayat-2.6.0-arm-universal.apk)
+[![Download Universal APK](https://img.shields.io/badge/Download%20APK-ARM%20Universal%20(v2.7.0--beta)-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.0-beta/Aab-e-Hayat-2.7.0-arm-universal.apk)
 &nbsp;
 [![Official Landing Page](https://img.shields.io/badge/Website-ameba92.github.io%2Faab--e--hayat-059669?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ameba92.github.io/aab-e-hayat/)
 &nbsp;
-[![All 3 APK Variants](https://img.shields.io/badge/All%203%20Builds-arm--v8%20%7C%20arm--v7%20%7C%20universal-D4AF37?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ameba92/aab-e-hayat/releases/tag/v2.6.0-beta)
+[![All 3 APK Variants](https://img.shields.io/badge/All%203%20Builds-arm--v8%20%7C%20arm--v7%20%7C%20universal-D4AF37?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ameba92/aab-e-hayat/releases/tag/v2.7.0-beta)
 
-[![Status](https://img.shields.io/badge/Release-v2.6.0--beta-D4AF37?style=flat-square)](https://github.com/ameba92/aab-e-hayat/releases/tag/v2.6.0-beta)
+[![Status](https://img.shields.io/badge/Release-v2.7.0--beta-D4AF37?style=flat-square)](https://github.com/ameba92/aab-e-hayat/releases/tag/v2.7.0-beta)
 [![100% Offline](https://img.shields.io/badge/Works-100%25%20Offline-059669?style=flat-square)](#)
 [![Zero Ads](https://img.shields.io/badge/Ads-None%20%E2%80%A2%20Free%20Forever-10B981?style=flat-square)](#)
 [![Android](https://img.shields.io/badge/Android-7.0%2B%20(ARM64)-3DDC84?logo=android&style=flat-square)](#)
@@ -30,7 +30,7 @@ Instead of cluttered menus, distracting pop-up ads, or walls of dense text, **Aa
 
 Whether you want to control your anger, honor your parents, maintain honesty in business, find comfort during moments of despair, check accurate prayer times with real Azan alerts, find the exact Qibla direction, or do quiet Zikr on a digital Tasbeeh — **Aab-e-Hayat brings it all together in one private, lightweight, 100% offline companion.**
 
-> **Public Beta (`v2.6.0-beta`):** Now includes a 1-tap **Midone Clean Daylight Theme (`میڈون کلین`)** alongside the classic **Emerald Sanctuary (`زمرد محراب`)**, plus single-line **احکامِ قرآن** menu, **Khushu Mode**, **Auto-Play Audio**, **100-Day Challenge**, **Personal Dua Journal**, **Offline Zakat Calculator**, **Masnoon Azkar**, **99 Names of Allah**, and **Reliable Push Notifications**! Visit the **[Official App Page](https://ameba92.github.io/aab-e-hayat/)**, install it, and share your feedback via [GitHub Issues](https://github.com/ameba92/aab-e-hayat/issues).
+> **Public Beta (`v2.7.0-beta`):** Now includes **100 exact English Translations** with an optional **`EN`** toggle next to **`عربی`** (both OFF by default, single clean reference), **Bilingual Share Studio (`UR` / `EN` / `Both`)**, **English/Urdu/Surah Search**, **Tasbeeh-e-Fatimah (`33 → 33 → 34`) Auto-Flow**, **Offline Auto-Tahajjud (Last Third of Night) Time**, **Theme-Synced Light/Dark Home Widget**, plus 1-tap **Midone Clean Daylight Theme (`میڈون کلین`)** alongside the classic **Emerald Sanctuary (`زمرد محراب`)**! Try the live 5-Ahkam interactive demo at the **[Official App Page](https://ameba92.github.io/aab-e-hayat/)**, install it, and share your feedback via [GitHub Issues](https://github.com/ameba92/aab-e-hayat/issues).
 
 ---
 
@@ -38,13 +38,13 @@ Whether you want to control your anger, honor your parents, maintain honesty in 
 
 Anyone can download and install the complete signed Android APK directly — **all 100 commandments, backgrounds, fonts, Azkar, 99 Names, Zakat Calculator, Qibla compass, and Azan alarms work offline immediately:**
 
-1. **Choose & Download your Android APK (`v2.6.0-beta`):**
+1. **Choose & Download your Android APK (`v2.7.0-beta`):**
 
 | Build Variant | Best For | GitHub Release Download | Direct Repo Mirror |
 | :--- | :--- | :--- | :--- |
-| **ARM Universal** *(Recommended)* | Works on **all** 64-bit & 32-bit ARM Android phones | [Aab-e-Hayat-2.6.0-arm-universal.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.6.0-beta/Aab-e-Hayat-2.6.0-arm-universal.apk) | [releases/Aab-e-Hayat-2.6.0-arm-universal.apk](releases/Aab-e-Hayat-2.6.0-arm-universal.apk) |
-| **ARM-v8 (`arm64-v8a`)** | Modern 64-bit Android phones *(smaller download)* | [Aab-e-Hayat-2.6.0-arm-v8.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.6.0-beta/Aab-e-Hayat-2.6.0-arm-v8.apk) | [releases/Aab-e-Hayat-2.6.0-arm-v8.apk](releases/Aab-e-Hayat-2.6.0-arm-v8.apk) |
-| **ARM-v7 (`armeabi-v7a`)** | Older 32-bit Android phones *(smaller download)* | [Aab-e-Hayat-2.6.0-arm-v7.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.6.0-beta/Aab-e-Hayat-2.6.0-arm-v7.apk) | [releases/Aab-e-Hayat-2.6.0-arm-v7.apk](releases/Aab-e-Hayat-2.6.0-arm-v7.apk) |
+| **ARM Universal** *(Recommended)* | Works on **all** 64-bit & 32-bit ARM Android phones (`35.23 MB`) | [Aab-e-Hayat-2.7.0-arm-universal.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.0-beta/Aab-e-Hayat-2.7.0-arm-universal.apk) | [releases/Aab-e-Hayat-2.7.0-arm-universal.apk](releases/Aab-e-Hayat-2.7.0-arm-universal.apk) |
+| **ARM-v8 (`arm64-v8a`)** | Modern 64-bit Android phones (`20.41 MB`) | [Aab-e-Hayat-2.7.0-arm-v8.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.0-beta/Aab-e-Hayat-2.7.0-arm-v8.apk) | [releases/Aab-e-Hayat-2.7.0-arm-v8.apk](releases/Aab-e-Hayat-2.7.0-arm-v8.apk) |
+| **ARM-v7 (`armeabi-v7a`)** | Older 32-bit Android phones (`17.54 MB`) | [Aab-e-Hayat-2.7.0-arm-v7.apk](https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.0-beta/Aab-e-Hayat-2.7.0-arm-v7.apk) | [releases/Aab-e-Hayat-2.7.0-arm-v7.apk](releases/Aab-e-Hayat-2.7.0-arm-v7.apk) |
 
    - **Official Website:** [ameba92.github.io/aab-e-hayat](https://ameba92.github.io/aab-e-hayat/)
 2. Open the downloaded `.apk` file on your Android phone (Android 7.0 or newer).

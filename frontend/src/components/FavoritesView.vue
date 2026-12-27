@@ -27,7 +27,10 @@ const favorites = computed(() => {
   return allFavorites.value.filter(
     (c) =>
       c.text_ur.toLowerCase().includes(q) ||
+      (c.text_en || '').toLowerCase().includes(q) ||
+      (c.surah_en || '').toLowerCase().includes(q) ||
       c.reference_ur.toLowerCase().includes(q) ||
+      (c.reference_en || '').toLowerCase().includes(q) ||
       String(c.id) === q
   )
 })
@@ -70,7 +73,7 @@ const favorites = computed(() => {
       <InputText
         v-if="allFavorites.length > 2"
         v-model="searchQuery"
-        placeholder="پسندیدہ احکام میں تلاش کریں..."
+        placeholder="اردو، English یا سورۃ سے تلاش کریں..."
         size="small"
         style="width: 100%; margin-top: 12px"
       />

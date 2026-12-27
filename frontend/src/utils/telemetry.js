@@ -1,9 +1,9 @@
 // Privacy-first anonymous install/DAU counter & in-app update checker for Aab-e-Hayat
 // Zero personal data collected: no name, email, GPS, notes, or favorites ever leave the device.
 
-export const APP_VERSION = '2.6.0'
-export const APP_VERSION_LABEL = '2.6.0-beta'
-export const APP_BUILD_CODE = 2006000
+export const APP_VERSION = '2.7.0'
+export const APP_VERSION_LABEL = '2.7.0-beta'
+export const APP_BUILD_CODE = 2007000
 const COUNTER_NS = 'aab-e-hayat-ameba92'
 const FEED_URL =
   'https://raw.githubusercontent.com/ameba92/aab-e-hayat/main/announcements/feed.json'

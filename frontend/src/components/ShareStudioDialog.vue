@@ -10,7 +10,8 @@ const props = defineProps({
   visible: { type: Boolean, default: false },
   commandment: { type: Object, default: null },
   bgUrl: { type: String, required: true },
-  showArabic: { type: Boolean, default: true }
+  showArabic: { type: Boolean, default: true },
+  showEnglish: { type: Boolean, default: false }
 })
 
 const emit = defineEmits(['update:visible', 'notify'])
@@ -20,13 +21,28 @@ const formatOptions = [
   { label: 'اسٹوری (9:16)', value: 'story' },
   { label: 'پوسٹ (1:1)', value: 'square' }
 ]
+const shareLang = ref('ur') // 'ur' | 'en' | 'both'
+const shareLangOptions = [
+  { label: 'اردو', value: 'ur' },
+  { label: 'EN', value: 'en' },
+  { label: 'اردو + EN', value: 'both' }
+]
 const previewUrl = ref('')
 const renderedBlob = ref(null)
 const renderedDataUrl = ref('')
 
+watch(
+  () => props.visible,
+  (v) => {
+    if (v && props.showEnglish && shareLang.value === 'ur') {
+      shareLang.value = 'both'
+    }
+  }
+)
+
 const hijriStr = computed(() => getHijriDate(new Date(), loadHijriOffset()).formattedUr)
 
-// Always includes BOTH Arabic Ayah & Urdu Commandment + Hijri Date + Reference + App Watermark
+// Includes Arabic Ayah + selected Urdu/English Commandment + Hijri Date + Reference + App Watermark
 const shareText = computed(() => {
   if (!props.commandment) return ''
   const lines = [
@@ -35,8 +51,17 @@ const shareText = computed(() => {
   if (props.commandment.arabic_ayah) {
     lines.push(`\n﴿ ${props.commandment.arabic_ayah} ﴾`)
   }
-  lines.push(`\n"${props.commandment.text_ur}"`)
-  lines.push(`\n📖 حوالہ: ${props.commandment.reference_ur}`)
+  if (shareLang.value === 'ur' || shareLang.value === 'both') {
+    lines.push(`\n"${props.commandment.text_ur}"`)
+  }
+  if ((shareLang.value === 'en' || shareLang.value === 'both') && props.commandment.text_en) {
+    lines.push(`\n"${props.commandment.text_en}"`)
+  }
+  const refLine =
+    shareLang.value === 'en' && props.commandment.reference_en
+      ? `📖 Reference: ${props.commandment.reference_en}`
+      : `📖 حوالہ: ${props.commandment.reference_ur}`
+  lines.push(`\n${refLine}`)
   lines.push(`\n— Aab-e-Hayat | آبِ حیات • https://ameba92.github.io/aab-e-hayat/`)
   return lines.join('')
 })
@@ -128,36 +153,59 @@ async function renderPoster() {
     ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', W / 2, topY + (isStory ? 132 : 94))
 
     // 5. Arabic Quranic Ayah (always rendered on shared poster)
-    let cursorY = isStory ? 620 : 370
+    const isBoth = shareLang.value === 'both' && !!props.commandment.text_en
+    const isEnOnly = shareLang.value === 'en' && !!props.commandment.text_en
+    let cursorY = isStory ? (isBoth ? 540 : 620) : (isBoth ? 320 : 370)
     if (props.commandment.arabic_ayah) {
       ctx.fillStyle = '#f3d77d'
-      ctx.font = `700 ${isStory ? 50 : 40}px "Amiri", serif`
+      ctx.font = `700 ${isStory ? (isBoth ? 44 : 50) : (isBoth ? 34 : 40)}px "Amiri", serif`
       const arLines = wrapText(ctx, `﴿ ${props.commandment.arabic_ayah} ﴾`, W - 200)
       for (const line of arLines) {
         ctx.fillText(line, W / 2, cursorY)
-        cursorY += isStory ? 82 : 62
+        cursorY += isStory ? (isBoth ? 70 : 82) : (isBoth ? 50 : 62)
       }
-      cursorY += isStory ? 56 : 36
+      cursorY += isStory ? (isBoth ? 42 : 56) : (isBoth ? 24 : 36)
     }
 
-    // 6. Main Urdu Commandment
-    ctx.fillStyle = '#fcfaf2'
+    // 6. Main Urdu and/or English Commandment
     ctx.shadowColor = 'rgba(0, 0, 0, 0.6)'
     ctx.shadowBlur = 18
-    ctx.font = `600 ${isStory ? 60 : 48}px "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif`
-    const urLines = wrapText(ctx, props.commandment.text_ur, W - 210)
-    const lineStep = isStory ? 128 : 98
-    for (const line of urLines) {
-      ctx.fillText(line, W / 2, cursorY)
-      cursorY += lineStep
+    if (!isEnOnly) {
+      ctx.direction = 'rtl'
+      ctx.fillStyle = '#fcfaf2'
+      ctx.font = `600 ${isStory ? (isBoth ? 52 : 60) : (isBoth ? 40 : 48)}px "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif`
+      const urLines = wrapText(ctx, props.commandment.text_ur, W - 210)
+      const lineStep = isStory ? (isBoth ? 106 : 128) : (isBoth ? 78 : 98)
+      for (const line of urLines) {
+        ctx.fillText(line, W / 2, cursorY)
+        cursorY += lineStep
+      }
+    }
+
+    if ((isEnOnly || isBoth) && props.commandment.text_en) {
+      if (isBoth) cursorY += isStory ? 24 : 14
+      ctx.direction = 'ltr'
+      ctx.fillStyle = isEnOnly ? '#fcfaf2' : '#a7f3d0'
+      ctx.font = `700 ${isStory ? (isEnOnly ? 52 : 38) : (isEnOnly ? 42 : 30)}px "Plus Jakarta Sans", "Inter", sans-serif`
+      const enLines = wrapText(ctx, props.commandment.text_en, W - 200)
+      const enStep = isStory ? (isEnOnly ? 72 : 54) : (isEnOnly ? 58 : 42)
+      for (const line of enLines) {
+        ctx.fillText(line, W / 2, cursorY)
+        cursorY += enStep
+      }
     }
     ctx.shadowBlur = 0
 
-    // 7. Golden Reference Pill
-    const refY = Math.min(H - (isStory ? 340 : 210), cursorY + (isStory ? 64 : 38))
-    ctx.font = `600 ${isStory ? 36 : 30}px "Noto Naskh Arabic", serif`
-    const refW = Math.min(W - 180, ctx.measureText(props.commandment.reference_ur).width + 96)
-    const refH = isStory ? 76 : 64
+    // 7. Golden Reference Pill (Always single reference — no duplicate!)
+    const refText =
+      isEnOnly && props.commandment.reference_en
+        ? props.commandment.reference_en
+        : props.commandment.reference_ur
+    ctx.direction = isEnOnly ? 'ltr' : 'rtl'
+    const refY = Math.min(H - (isStory ? 290 : 195), cursorY + (isStory ? 56 : 34))
+    ctx.font = `600 ${isStory ? 34 : 28}px "Noto Naskh Arabic", "Plus Jakarta Sans", serif`
+    const refW = Math.min(W - 150, ctx.measureText(refText).width + 88)
+    const refH = isStory ? 72 : 60
     ctx.fillStyle = 'rgba(217, 180, 74, 0.22)'
     ctx.strokeStyle = 'rgba(243, 215, 125, 0.68)'
     ctx.lineWidth = 2
@@ -167,7 +215,7 @@ async function renderPoster() {
     ctx.stroke()
 
     ctx.fillStyle = '#f3d77d'
-    ctx.fillText(props.commandment.reference_ur, W / 2, refY + 2)
+    ctx.fillText(refText, W / 2, refY + 2)
 
     // 8. BOTTOM-LEFT App Watermark (Explicit user requirement)
     const wmX = pad + 42
@@ -216,7 +264,7 @@ async function renderPoster() {
 }
 
 watch(
-  () => [props.visible, props.commandment?.id, format.value, props.bgUrl],
+  () => [props.visible, props.commandment?.id, format.value, shareLang.value, props.bgUrl],
   () => {
     if (props.visible) nextTick(() => renderPoster())
   }
@@ -338,8 +386,15 @@ async function copyFormatted() {
     @update:visible="(v) => emit('update:visible', v)"
   >
     <div v-if="commandment" class="share-studio-body">
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
-        <Tag :value="`حکم #${commandment.id} • اردو + عربی پوسٹر`" severity="warn" rounded />
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+        <SelectButton
+          v-model="shareLang"
+          :options="shareLangOptions"
+          optionLabel="label"
+          optionValue="value"
+          size="small"
+          :allowEmpty="false"
+        />
         <SelectButton
           v-model="format"
           :options="formatOptions"

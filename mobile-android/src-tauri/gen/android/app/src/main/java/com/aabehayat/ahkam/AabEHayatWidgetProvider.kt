@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.widget.RemoteViews
 
 class AabEHayatWidgetProvider : AppWidgetProvider() {
@@ -39,6 +40,13 @@ class AabEHayatWidgetProvider : AppWidgetProvider() {
       refreshAll(context)
     }
 
+    fun setWidgetTheme(context: Context, uiTheme: String) {
+      val normalized = if (uiTheme == "midone") "midone" else "primevue"
+      val prefs = context.getSharedPreferences(WIDGET_PREFS, Context.MODE_PRIVATE)
+      prefs.edit().putString("ui_theme", normalized).apply()
+      refreshAll(context)
+    }
+
     fun refreshAll(context: Context) {
       val manager = AppWidgetManager.getInstance(context)
       val component = ComponentName(context, AabEHayatWidgetProvider::class.java)
@@ -61,8 +69,20 @@ class AabEHayatWidgetProvider : AppWidgetProvider() {
         ?: "سورۃ البقرۃ، آیت 83"
       val nextPrayer = prefs.getString("next_prayer_label", "اوقاتِ نماز")
         ?: "اوقاتِ نماز"
+      val isMidone = prefs.getString("ui_theme", "primevue") == "midone"
 
       val views = RemoteViews(context.packageName, R.layout.widget_aab_e_hayat)
+      views.setInt(
+        R.id.widget_root,
+        "setBackgroundResource",
+        if (isMidone) R.drawable.widget_bg_midone else R.drawable.widget_bg
+      )
+      views.setTextColor(R.id.widget_brand, Color.parseColor(if (isMidone) "#1E3A5F" else "#F3D77D"))
+      views.setTextColor(R.id.widget_next_prayer, Color.parseColor(if (isMidone) "#0F766E" else "#6EE7B7"))
+      views.setTextColor(R.id.widget_commandment, Color.parseColor(if (isMidone) "#0F172A" else "#FCFAF2"))
+      views.setTextColor(R.id.widget_reference, Color.parseColor(if (isMidone) "#0F766E" else "#E5C158"))
+      views.setTextColor(R.id.widget_subtitle, Color.parseColor(if (isMidone) "#64748B" else "#9CBAB0"))
+
       views.setTextViewText(R.id.widget_brand, "آبِ حیات • حکم #$dailyId")
       views.setTextViewText(R.id.widget_next_prayer, nextPrayer)
       views.setTextViewText(R.id.widget_commandment, textUr)

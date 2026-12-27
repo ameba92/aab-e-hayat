@@ -13,6 +13,7 @@ const props = defineProps({
   deckTitle: { type: String, default: 'احکامِ قرآن 100' },
   isFiltered: { type: Boolean, default: false },
   showArabic: { type: Boolean, default: false },
+  showEnglish: { type: Boolean, default: false },
   fontScale: { type: Number, default: 1.0 }
 })
 
@@ -21,6 +22,7 @@ const emit = defineEmits([
   'toggle-favorite',
   'toggle-practiced',
   'toggle-arabic',
+  'toggle-english',
   'cycle-font-scale',
   'save-note',
   'open-share',
@@ -157,7 +159,8 @@ const progressValue = computed(() => {
 
 const jumpOptions = computed(() =>
   props.deck.map((item) => ({
-    label: `#${item.id} — ${item.surah_ur}`,
+    label: `#${item.id} — ${item.surah_ur}${item.surah_en ? ` (${item.surah_en})` : ''}`,
+    searchText: `#${item.id} ${item.text_ur} ${item.text_en || ''} ${item.surah_ur} ${item.surah_en || ''} ${item.reference_ur} ${item.reference_en || ''}`,
     value: item.id
   }))
 )
@@ -347,6 +350,16 @@ onUnmounted(() => {
         <button
           type="button"
           class="design-a-btn"
+          :class="{ active: showEnglish }"
+          aria-label="انگریزی ترجمہ آن یا آف کریں"
+          title="English Translation"
+          @click="emit('toggle-english')"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          class="design-a-btn"
           :class="{ active: autoPlayActive }"
           :aria-label="autoPlayActive ? 'آٹو پلے روکیں' : 'آٹو پلے تلاوت'"
           title="آٹو پلے"
@@ -398,8 +411,9 @@ onUnmounted(() => {
           :options="jumpOptions"
           optionLabel="label"
           optionValue="value"
+          :filterFields="['label', 'searchText']"
           filter
-          placeholder="حکم نمبر یا عبارت تلاش کریں..."
+          placeholder="حکم نمبر، اردو، English یا سورۃ تلاش کریں..."
           style="width: 100%"
           @update:modelValue="(val) => { if (val) { emit('update:currentId', val); jumpDialogVisible = false } }"
         />
@@ -418,6 +432,8 @@ onUnmounted(() => {
       <div class="khushu-top-bar">
         <span class="design-a-pill">حکم {{ currentItem.id }} / {{ deck.length }}</span>
         <div style="display: flex; gap: 6px">
+          <button type="button" class="design-a-btn" :class="{ active: showArabic }" @click="emit('toggle-arabic')">عربی</button>
+          <button type="button" class="design-a-btn" :class="{ active: showEnglish }" @click="emit('toggle-english')">EN</button>
           <button type="button" class="design-a-btn" :class="{ active: autoPlayActive }" @click="toggleAutoPlay">
             <i :class="autoPlayActive ? 'pi pi-stop' : 'pi pi-play'"></i>
           </button>
@@ -434,6 +450,9 @@ onUnmounted(() => {
           ﴿ {{ currentItem.arabic_ayah }} ﴾
         </p>
         <h1 class="commandment-urdu" style="margin: 12px 0">{{ currentItem.text_ur }}</h1>
+        <div v-if="showEnglish && currentItem.text_en" class="commandment-en-box" style="margin-bottom: 12px">
+          <p class="commandment-en-text">{{ currentItem.text_en }}</p>
+        </div>
         <div class="reference-ribbon">
           <i class="pi pi-book"></i>
           <span>{{ currentItem.reference_ur }}</span>
@@ -546,6 +565,10 @@ onUnmounted(() => {
           </p>
 
           <h1 class="commandment-urdu">{{ currentItem.text_ur }}</h1>
+
+          <div v-if="showEnglish && currentItem.text_en" class="commandment-en-box">
+            <p class="commandment-en-text">{{ currentItem.text_en }}</p>
+          </div>
 
           <div class="reference-ribbon">
             <i class="pi pi-book"></i>

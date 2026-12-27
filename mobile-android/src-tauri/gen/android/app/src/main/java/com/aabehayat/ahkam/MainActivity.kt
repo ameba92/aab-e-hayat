@@ -383,6 +383,11 @@ class AabEHayatBridge(private val activity: MainActivity) {
   }
 
   @JavascriptInterface
+  fun setWidgetTheme(theme: String) {
+    AabEHayatWidgetProvider.setWidgetTheme(activity, theme)
+  }
+
+  @JavascriptInterface
   fun schedulePrayerAlarms(prayersJson: String, locationLabel: String) {
     PrayerAlarmReceiver.scheduleFromJson(activity, prayersJson, locationLabel)
   }

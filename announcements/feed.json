@@ -1,7 +1,15 @@
 {
   "schema_version": 1,
-  "latest_version": "2.6.0",
+  "latest_version": "2.7.0",
   "announcements": [
+    {
+      "id": "welcome-v2-7-beta",
+      "title_ur": "آبِ حیات v2.7 بیٹا — انگریزی ترجمہ (EN)، تسبیحِ فاطمہ اور تہجد کا وقت!",
+      "body_ur": "اب عربی بٹن کے ساتھ انگریزی (EN) ترجمہ، دو لسانی شیئر پوسٹر (اردو+EN)، انگریزی و سورۃ تلاش، تسبیحِ فاطمہ (33←33←34)، تہجد کا وقت، اور لائٹ/ڈارک ہوم وجٹ شامل کر دیا گیا ہے۔",
+      "url": "https://ameba92.github.io/aab-e-hayat/#install",
+      "date": "2026-12-27",
+      "silent_on_first_install": false
+    },
     {
       "id": "welcome-v2-6-beta",
       "title_ur": "آبِ حیات v2.6 بیٹا — نیا روشن میڈون کلین تھیم (Daylight Mode)!",

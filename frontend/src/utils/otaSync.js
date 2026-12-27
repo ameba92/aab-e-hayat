@@ -62,9 +62,12 @@ export function mergeOtaIntoCommandments(baseItems, otaItems) {
       ...item,
       arabic_ayah: fresh.arabic_ayah ?? item.arabic_ayah,
       text_ur: fresh.text_ur ?? item.text_ur,
+      text_en: fresh.text_en ?? item.text_en,
       surah_ur: fresh.surah_ur ?? item.surah_ur,
+      surah_en: fresh.surah_en ?? item.surah_en,
       ayah: fresh.ayah ?? item.ayah,
       reference_ur: fresh.reference_ur ?? item.reference_ur,
+      reference_en: fresh.reference_en ?? item.reference_en,
       category: fresh.category ?? item.category,
       category_ur: fresh.category_ur ?? item.category_ur,
       moods: Array.isArray(fresh.moods) ? fresh.moods : item.moods,
@@ -73,8 +76,10 @@ export function mergeOtaIntoCommandments(baseItems, otaItems) {
 
     if (
       updated.text_ur !== item.text_ur ||
+      updated.text_en !== item.text_en ||
       updated.arabic_ayah !== item.arabic_ayah ||
       updated.reference_ur !== item.reference_ur ||
+      updated.reference_en !== item.reference_en ||
       updated.surah_ur !== item.surah_ur ||
       updated.ayah !== item.ayah ||
       updated.category_ur !== item.category_ur

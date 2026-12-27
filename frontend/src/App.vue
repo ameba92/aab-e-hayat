@@ -47,6 +47,15 @@ const swipeFilter = ref({ type: 'all', value: null })
 const activeBackground = ref('bg-emerald-sanctuary.jpg')
 const bgMode = ref('per_commandment')
 const showArabic = ref(false) // Disabled by default as requested
+const SHOW_EN_KEY = 'aab_e_hayat_show_english_v1'
+function loadShowEnglish() {
+  try {
+    return localStorage.getItem(SHOW_EN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+const showEnglish = ref(loadShowEnglish()) // Disabled by default as requested
 
 const shareVisible = ref(false)
 const shareTarget = ref(null)
@@ -112,6 +121,7 @@ function setUiTheme(theme) {
   } catch {
     // ignore
   }
+  syncHomeWidget()
   toast.add({
     severity: 'success',
     summary: uiTheme.value === 'midone' ? 'میڈون کلین تھیم فعال ✓' : 'زمرد محراب تھیم فعال ✓',
@@ -341,6 +351,9 @@ function syncHomeWidget(customNextPrayer = null) {
     nextLabel = `${next.name_ur} • ${next.formatted}`
   }
   try {
+    if (typeof window.AabEHayatNative?.setWidgetTheme === 'function') {
+      window.AabEHayatNative.setWidgetTheme(uiTheme.value)
+    }
     window.AabEHayatNative.updateHomeWidget(daily.id, daily.text_ur, daily.reference_ur, nextLabel)
   } catch {
     // ignore
@@ -482,6 +495,15 @@ async function handleToggleArabic() {
     await api.savePreferences({ show_arabic: showArabic.value })
   } catch {
     // keep local
+  }
+}
+
+function handleToggleEnglish() {
+  showEnglish.value = !showEnglish.value
+  try {
+    localStorage.setItem(SHOW_EN_KEY, showEnglish.value ? '1' : '0')
+  } catch {
+    // ignore
   }
 }
 
@@ -722,11 +744,13 @@ onUnmounted(() => {
         :deckTitle="swipeDeckTitle"
         :isFiltered="swipeFilter.type !== 'all'"
         :showArabic="showArabic"
+        :showEnglish="showEnglish"
         :fontScale="fontScale"
         @cycle-font-scale="cycleFontScale"
         @toggle-favorite="handleToggleFavorite"
         @toggle-practiced="handleTogglePracticed"
         @toggle-arabic="handleToggleArabic"
+        @toggle-english="handleToggleEnglish"
         @save-note="handleSaveNote"
         @open-share="openShare"
         @clear-filter="clearFilter"
@@ -827,6 +851,7 @@ onUnmounted(() => {
       :commandment="shareTarget"
       :bgUrl="shareTargetBgUrl"
       :showArabic="showArabic"
+      :showEnglish="showEnglish"
       @notify="(msg) => toast.add({ ...msg, life: 2400 })"
     />
 

@@ -207,9 +207,12 @@ const filteredCommandments = computed(() => {
     if (!q) return true
     return (
       c.text_ur.toLowerCase().includes(q) ||
+      (c.text_en || '').toLowerCase().includes(q) ||
       (c.arabic_ayah || '').toLowerCase().includes(q) ||
       c.surah_ur.toLowerCase().includes(q) ||
+      (c.surah_en || '').toLowerCase().includes(q) ||
       c.reference_ur.toLowerCase().includes(q) ||
+      (c.reference_en || '').toLowerCase().includes(q) ||
       (c.note || '').toLowerCase().includes(q) ||
       String(c.id) === q
     )
@@ -703,7 +706,7 @@ function onRowClick(event) {
         <div class="explorer-filters">
           <InputText
             v-model="searchQuery"
-            placeholder="تلاش کریں (حکم، سورت، نمبر)..."
+            placeholder="اردو، English، سورت یا حکم نمبر تلاش کریں..."
             size="small"
             style="flex: 1; min-width: 180px"
           />

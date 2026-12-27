@@ -9,7 +9,8 @@ import {
   ASR_JURISTICS,
   CALC_METHODS,
   CITIES,
-  calculatePrayerTimes
+  calculatePrayerTimes,
+  calculateTahajjudWindow
 } from '../utils/prayerTimes'
 import { getHijriDate, loadHijriOffset } from '../utils/hijriCalendar'
 import { JUMMAH_SUNNAHS } from '../data/dailyWorshipData'
@@ -70,7 +71,14 @@ const AZAN_OPTIONS = [
   { key: 'default', label_ur: 'موبائل ڈیفالٹ الارم', file: null }
 ]
 
+const FATIMAH_STAGES = [
+  { key: 'subhan', arabic: 'سُبْحَانَ اللَّهِ', urdu: 'تسبیحِ فاطمہ — مرحلہ 1 از 3 (اللہ پاک ہے)', limit: 33, start: 0 },
+  { key: 'hamd', arabic: 'الْحَمْدُ لِلَّهِ', urdu: 'تسبیحِ فاطمہ — مرحلہ 2 از 3 (تمام تعریفیں اللہ کے لیے)', limit: 33, start: 33 },
+  { key: 'akbar', arabic: 'اللَّهُ أَكْبَرُ', urdu: 'تسبیحِ فاطمہ — مرحلہ 3 از 3 (اللہ سب سے بڑا ہے)', limit: 34, start: 66 }
+]
+
 const ZIKR_PRESETS = [
+  { key: 'fatimah', arabic: 'تسبیحِ فاطمہ ؓ', urdu: '33 سبحان اللہ ← 33 الحمدللہ ← 34 اللہ اکبر', target: 100, autoFlow: true },
   { key: 'subhanallah', arabic: 'سُبْحَانَ اللَّهِ', urdu: 'اللہ پاک ہے', target: 33 },
   { key: 'alhamdulillah', arabic: 'الْحَمْدُ لِلَّهِ', urdu: 'تمام تعریفیں اللہ کے لیے ہیں', target: 33 },
   { key: 'allahuakbar', arabic: 'اللَّهُ أَكْبَرُ', urdu: 'اللہ سب سے بڑا ہے', target: 34 },
@@ -151,6 +159,7 @@ const prayers = computed(() =>
 
 const fajrPrayer = computed(() => prayers.value.find((p) => p.key === 'fajr') || prayers.value[0])
 const maghribPrayer = computed(() => prayers.value.find((p) => p.key === 'maghrib') || prayers.value[4])
+const tahajjudWindow = computed(() => calculateTahajjudWindow(prayers.value))
 
 const nextPrayerInfo = computed(() => {
   const curSecs =
@@ -214,8 +223,30 @@ const activeZikr = computed(
   () => ZIKR_PRESETS.find((z) => z.key === tasbeeh.value.presetKey) || ZIKR_PRESETS[0]
 )
 
+const isFatimahMode = computed(() => !!activeZikr.value.autoFlow)
+
+const fatimahStage = computed(() => {
+  const c = tasbeeh.value.count
+  if (c < 33) return { idx: 0, ...FATIMAH_STAGES[0], localCount: c }
+  if (c < 66) return { idx: 1, ...FATIMAH_STAGES[1], localCount: c - 33 }
+  return { idx: 2, ...FATIMAH_STAGES[2], localCount: c - 66 }
+})
+
+const displayZikrArabic = computed(() =>
+  isFatimahMode.value ? fatimahStage.value.arabic : activeZikr.value.arabic
+)
+const displayZikrUrdu = computed(() =>
+  isFatimahMode.value ? fatimahStage.value.urdu : activeZikr.value.urdu
+)
+const displayTapCount = computed(() =>
+  isFatimahMode.value ? fatimahStage.value.localCount : tasbeeh.value.count
+)
+const displayTapTarget = computed(() =>
+  isFatimahMode.value ? fatimahStage.value.limit : activeZikr.value.target
+)
+
 const tasbeehPct = computed(() =>
-  Math.min(100, Math.round((tasbeeh.value.count / activeZikr.value.target) * 100))
+  Math.min(100, Math.round((displayTapCount.value / displayTapTarget.value) * 100))
 )
 
 const tasbeehDashOffset = computed(() => {
@@ -254,8 +285,18 @@ function tapTasbeeh() {
     playClickTone(true)
     emit('notify', {
       severity: 'success',
-      summary: 'ماشاءاللہ! ایک تسبیح مکمل ہو گئی',
+      summary: isFatimahMode.value
+        ? 'ماشاءاللہ! مکمل تسبیحِ فاطمہ ؓ (100) ادا ہو گئی ✨'
+        : 'ماشاءاللہ! ایک تسبیح مکمل ہو گئی',
       detail: `${activeZikr.value.arabic} (${activeZikr.value.target})`
+    })
+  } else if (isFatimahMode.value && (tasbeeh.value.count === 33 || tasbeeh.value.count === 66)) {
+    navigator.vibrate?.([28, 45, 28])
+    playClickTone(true)
+    emit('notify', {
+      severity: 'info',
+      summary: tasbeeh.value.count === 33 ? 'اب الْحَمْدُ لِلَّهِ (33 بار) شروع کریں' : 'اب اللَّهُ أَكْبَرُ (34 بار) شروع کریں',
+      detail: 'تسبیحِ فاطمہ ؓ خودکار اگلے مرحلے پر منتقل ہو گئی'
     })
   } else {
     navigator.vibrate?.(12)
@@ -688,6 +729,26 @@ onUnmounted(() => {
             </div>
           </div>
         </div>
+
+        <!-- Auto-Tahajjud (Last Third of the Night) Offline Calculation -->
+        <div v-if="tahajjudWindow" class="tahajjud-card">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div class="kpi-icon-box" style="width: 38px; height: 38px; font-size: 1rem">
+              <i class="pi pi-moon"></i>
+            </div>
+            <div>
+              <div style="font-size: 0.96rem; font-weight: 700; color: var(--gold-soft)">
+                تہجد کا بہترین وقت (رات کا آخری تہائی حصہ)
+              </div>
+              <div style="font-size: 0.74rem; color: var(--text-muted)">
+                Last Third of Night • مغرب سے فجر تک خودکار حساب
+              </div>
+            </div>
+          </div>
+          <div style="direction: ltr; font-weight: 700; font-size: 0.96rem; color: var(--gold-soft)">
+            {{ tahajjudWindow.startFormatted }} — {{ tahajjudWindow.endFormatted }}
+          </div>
+        </div>
       </div>
 
       <!-- Location & Fiqh Settings -->
@@ -762,8 +823,19 @@ onUnmounted(() => {
         </div>
 
         <div style="text-align: center">
-          <div class="tasbeeh-active-arabic">{{ activeZikr.arabic }}</div>
-          <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px">{{ activeZikr.urdu }}</div>
+          <div class="tasbeeh-active-arabic">{{ displayZikrArabic }}</div>
+          <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px">{{ displayZikrUrdu }}</div>
+          <div v-if="isFatimahMode" class="fatimah-stage-pills">
+            <span class="fatimah-stage-pill" :class="{ active: fatimahStage.idx === 0, done: fatimahStage.idx > 0 }">
+              سبحان اللہ (33)
+            </span>
+            <span class="fatimah-stage-pill" :class="{ active: fatimahStage.idx === 1, done: fatimahStage.idx > 1 }">
+              الحمدللہ (33)
+            </span>
+            <span class="fatimah-stage-pill" :class="{ active: fatimahStage.idx === 2 }">
+              اللہ اکبر (34)
+            </span>
+          </div>
         </div>
 
         <!-- Illuminated Haptic Tap Circle -->
@@ -784,8 +856,10 @@ onUnmounted(() => {
             />
           </svg>
           <div class="tasbeeh-ring-inner">
-            <span class="tasbeeh-big-count">{{ tasbeeh.count }}</span>
-            <span class="tasbeeh-target-sub">از {{ activeZikr.target }}</span>
+            <span class="tasbeeh-big-count">{{ displayTapCount }}</span>
+            <span class="tasbeeh-target-sub">
+              از {{ displayTapTarget }}<template v-if="isFatimahMode"> ({{ tasbeeh.count }}/100)</template>
+            </span>
             <span style="font-size: 0.76rem; color: #6ee7b7; margin-top: 4px">ٹیپ کریں</span>
           </div>
         </button>
