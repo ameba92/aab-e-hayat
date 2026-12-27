@@ -81,5 +81,6 @@ If Google Play Protect ever flags a sideloaded install:
    - **Package name:** `com.aabehayat.ahkam`
    - **Direct APK URL:** `https://github.com/ameba92/aab-e-hayat/releases/download/v2.7.1-beta/Aab-e-Hayat-2.7.1-arm-universal.apk`
    - **APK SHA-256:** `ade8e5677d9786408f4dad3623526df57a3e77778d4a362372f9c0e417f69912`
+   - **VirusTotal Scan Report (0 / 67 Clean):** `https://www.virustotal.com/gui/file/ade8e5677d9786408f4dad3623526df57a3e77778d4a362372f9c0e417f69912/detection`
    - **Privacy Policy:** `https://ameba92.github.io/aab-e-hayat/privacy.html`
    - **Summary:** *"Open-source (MIT), offline-first Islamic educational & prayer-time Android application with zero ads, zero tracking SDKs, and minimal permissions. Source code publicly verifiable at https://github.com/ameba92/aab-e-hayat."*
