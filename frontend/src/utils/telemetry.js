@@ -21,12 +21,15 @@ function todayKey() {
 
 async function pingCounter(counterName) {
   try {
-    await fetch(`https://api.counterapi.dev/v1/${COUNTER_NS}/${counterName}/up`, {
-      method: 'GET',
-      mode: 'cors',
-      cache: 'no-store'
-    })
-    return true
+    const res = await fetch(
+      `https://abacus.jasoncameron.dev/hit/${COUNTER_NS}/${encodeURIComponent(counterName)}`,
+      {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store'
+      }
+    )
+    return res.ok
   } catch {
     return false
   }

@@ -795,7 +795,13 @@
       renderSim();
     }
 
-    function simNext() { if (sim.idx < DEMO_AHKAM.length - 1) { sim.idx++; renderSim(); } }
+    function simNext() {
+      if (sim.idx < DEMO_AHKAM.length - 1) {
+        sim.idx++;
+        renderSim();
+        fetch('https://abacus.jasoncameron.dev/hit/aab-e-hayat-ameba92/web-demo-swipes', { mode: 'cors', keepalive: true }).catch(() => {});
+      }
+    }
     function simPrev() { if (sim.idx > 0) { sim.idx--; renderSim(); } }
     function simToggleFav(id) { sim.favs.has(id) ? sim.favs.delete(id) : sim.favs.add(id); renderSim(); }
     function simTogglePrac(id) { sim.practiced.has(id) ? sim.practiced.delete(id) : sim.practiced.add(id); renderSim(); }
@@ -1074,12 +1080,26 @@
       setSiteLang(saved === 'ur' ? 'ur' : 'en');
       renderSim();
 
-      // Anonymous download click counter
+      // Privacy-first anonymous landing page analytics (Abacus API, zero personal data)
       const NS = 'aab-e-hayat-ameba92';
-      document.querySelectorAll('a[href$=".apk"]').forEach((link) => {
-        link.addEventListener('click', () => {
-          fetch(`https://api.counterapi.dev/v1/${NS}/web-apk-clicks/up`, { mode: 'cors', keepalive: true }).catch(() => {});
-        });
+      const hit = (key) =>
+        fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${encodeURIComponent(key)}`, { mode: 'cors', keepalive: true }).catch(() => {});
+
+      try {
+        if (!sessionStorage.getItem('aab_web_pv_v1')) {
+          sessionStorage.setItem('aab_web_pv_v1', '1');
+          hit('web-page-views');
+        }
+        const dt = new Date();
+        const today = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        if (localStorage.getItem('aab_web_dau_v1') !== today) {
+          localStorage.setItem('aab_web_dau_v1', today);
+          hit(`web-dau-${today}`);
+        }
+      } catch {}
+
+      document.querySelectorAll('a[href$=".apk"], a[href*="appdistribution.firebase.dev"], a[href*="itch.io"]').forEach((link) => {
+        link.addEventListener('click', () => hit('web-apk-clicks'));
       });
     })();
   </script>
